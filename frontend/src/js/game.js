@@ -70,7 +70,6 @@ function createScene(){
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
       data = await startGame();
-      fillBoard(data,scene);
       renderResult(data);
     }
     
@@ -87,12 +86,6 @@ function createScene(){
     });
 
     renderloop();
-}
-
-
-
-function fillBoard(data,scene){
-
 }
 
 function renderResult(data){
