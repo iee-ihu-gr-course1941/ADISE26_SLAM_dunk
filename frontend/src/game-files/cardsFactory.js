@@ -40,7 +40,7 @@ export function createCards(assetId,x,y,z){
     return cards[assetId](x,y,z);
   }
   else{
-    console.log("Card does not exist");
+    console.warn("Card does not exist");
     return undefined;
   }
 }

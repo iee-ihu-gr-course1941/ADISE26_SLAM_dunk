@@ -65,7 +65,7 @@ export function createPieces(assetId,color,x,y,z){
     return pieces[assetId](color,x,y,z);
   }
   else{
-    console.log("Not a piece of the game");
+    console.warn("Not a piece of the game");
     return undefined;
   }
 }
