@@ -2,9 +2,11 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks';
 import { createGrid } from '../game-files/createBoardGrid';
+import { startGame } from '../game-files/gameTools';
 import { createAmbientLights, createSun } from '../game-files/lighting';
 
 function createScene(){
+  let data = null;
   //to div mesa sto opoio tha einai to game scene mas
   //einai anejarthto apo alla divs pou tuxon na mpoune mesa sto game scene
     const canvas = document.querySelector("canvas.render");
@@ -17,6 +19,10 @@ function createScene(){
         RED: "#C41E3A", //Red player piece color
         BLUE: "#1565C0", //Blue player piece color
     };
+    
+    //Button event listeners kai ids edo
+    const startGameButton = document.getElementById("start-game-button");
+    startGameButton.addEventListener("click",handleStartGame);
     
     //Gia thn dhmiourgeia mias skhnhs kanoume ena neo instance tou scene object
     const scene = new THREE.Scene();
@@ -58,7 +64,32 @@ function createScene(){
     scene.add(ambience);
     scene.add(sun);
 
-  
+    function handleStartGame(){
+      data = startGame();
+      //Hud fields 
+      const gameMode = data.mode;
+      const gameStatus = data.status;
+      document.getElementById("game-status").textContent = gameStatus;
+      document.getElementById("game-mode").textContent = gameMode;
+      const playingCurrently = data.current_turn;
+      const player1 = playingCurrently === data.player1_id;
+      const textCurrenltyPlaying = document.getElementById("currently-playing-text");
+      const orb = document.getElementById("currently-playing-orb");
+      let name = player1 ? data.player1_id : data.player2_id;
+      textCurrenltyPlaying.textContent = "Playing: " + name;
+      if(player1){
+        orb.classList.add("banner-color-blue");
+      }
+      else{
+        orb.classList.add("banner-color-red");
+      }
+      document.getElementById("playerred-username").innerHTML = data.player1_id;
+      document.getElementById("playerblue-username").innerHTML = data.player2_id;
+    }
+
+    
+
+
     const renderloop = () => {
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous
       renderer.render(scene, camera);
@@ -73,6 +104,8 @@ function createScene(){
 
     renderloop();
 }
+
+
 
 window.createScene = createScene;
 window.addEventListener('DOMContentLoaded', () => {
