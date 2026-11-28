@@ -3,18 +3,20 @@ const DELETE_LOBBY_ENDPOINT = "http://127.0.0.1:8000/api/v1/lobbies"; //delete a
 
 let listOfLobbies;
 let errorTimeout = null;
+let errorMessage = null;
 let exists;
 window.initializeLobbies = initializeLobbies;
 const storedUser = sessionStorage.getItem("token"); 
 let token = JSON.parse(storedUser);
 
 function initializeLobbies(){
-  listOfLobbies = document.getElementById("list-lobbies");
-  if(!listOfLobbies){
+  listOfLobbies = $("#list-lobbies");
+  if(listOfLobbies.length === 0){
     return;
   }
   $("#create-lobby-button").click(createLobby);
   $("#delete-lobby-button").click(deleteLobby);
+  getLobbies();
 }
 
 function getLobbies(){
@@ -66,7 +68,7 @@ function show_error_message(data){
       //Svisto kai bale to exists false, dhladh oti pleon den uparxei
   }
   
-  let errorMessage = document.createElement("div");
+  errorMessage = document.createElement("div");
   exists = true;//metablhth gia na doume an uparxei to errormessage div mesa sto DOM
   //profanos otan to dhmiourgoume to thetoume iso me true
   var x = data.responseJSON;
@@ -74,7 +76,7 @@ function show_error_message(data){
   errorMessage.classList.add("error-message");
   listOfLobbies.append(errorMessage);
   //Setaroume 2 deuterolepta timer event oste na kanoume remove to error message
-  errorTimeoute = setTimeout(() => {
+  errorTimeout = setTimeout(() => {
     errorMessage.remove();
     errorTimeout = null;
   }, 2000);
