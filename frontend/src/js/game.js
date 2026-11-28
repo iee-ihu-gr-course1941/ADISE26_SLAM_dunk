@@ -2,11 +2,14 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks';
 import { createGrid } from '../game-files/createBoardGrid';
-import { startGame } from '../game-files/gameTools';
+
 import { createAmbientLights, createSun } from '../game-files/lighting';
+const START_GAME_ENDPOINT = "http://127.0.0.1:8000/api/v1/game/start";
+let tokenApps = sessionStorage.getItem("token");
+let token = JSON.parse(tokenApps);
+let data = null;
 
 function createScene(){
-  let data = null;
   //to div mesa sto opoio tha einai to game scene mas
   //einai anejarthto apo alla divs pou tuxon na mpoune mesa sto game scene
     const canvas = document.querySelector("canvas.render");
@@ -22,7 +25,7 @@ function createScene(){
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
-    startGameButton.addEventListener("click",handleStartGame);
+    startGameButton.addEventListener("click",startGame);
     
     //Gia thn dhmiourgeia mias skhnhs kanoume ena neo instance tou scene object
     const scene = new THREE.Scene();
@@ -64,31 +67,6 @@ function createScene(){
     scene.add(ambience);
     scene.add(sun);
 
-    function handleStartGame(){
-      data = startGame();
-      //Hud fields 
-      const gameMode = data.mode;
-      const gameStatus = data.status;
-      document.getElementById("game-status").textContent = gameStatus;
-      document.getElementById("game-mode").textContent = gameMode;
-      const playingCurrently = data.current_turn;
-      const player1 = playingCurrently === data.player1_id;
-      const textCurrenltyPlaying = document.getElementById("currently-playing-text");
-      const orb = document.getElementById("currently-playing-orb");
-      let name = player1 ? data.player1_id : data.player2_id;
-      textCurrenltyPlaying.textContent = "Playing: " + name;
-      if(player1){
-        orb.classList.add("banner-color-blue");
-      }
-      else{
-        orb.classList.add("banner-color-red");
-      }
-      document.getElementById("playerred-username").innerHTML = data.player1_id;
-      document.getElementById("playerblue-username").innerHTML = data.player2_id;
-    }
-
-    
-
 
     const renderloop = () => {
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous
@@ -103,6 +81,47 @@ function createScene(){
     });
 
     renderloop();
+}
+
+async function startGame(){
+  try{
+    const response = await fetch(START_GAME_ENDPOINT,{
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json",
+      },
+    });
+    if(!response.ok){
+      throw new Error("Failed to load game state");
+    }
+    data = await response.json();
+    console.log(data);
+    renderResult(data);
+  } catch(error){
+    console.log(error);
+  }
+}
+
+function renderResult(data){
+      const gameMode = data.game.mode;
+      const gameStatus = data.game.status;
+      document.getElementById("game-status").textContent = gameStatus;
+      document.getElementById("game-mode").textContent = gameMode;
+      const playingCurrently = data.game.current_turn;
+      const player1 = playingCurrently === data.game.player1_id;
+      const textCurrenltyPlaying = document.getElementById("currently-playing-text");
+      const orb = document.getElementById("currently-playing-orb");
+      let name = player1 ? data.game.player1_id : data.game.player2_id;
+      textCurrenltyPlaying.textContent = "Playing: " + name;
+      if(player1){
+        orb.classList.add("banner-color-blue");
+      }
+      else{
+        orb.classList.add("banner-color-red");
+      }
+      document.getElementById("playerblue-username").innerHTML = data.game.player1_id;
+      document.getElementById("playerred-username").innerHTML = data.game.player2_id;
 }
 
 
