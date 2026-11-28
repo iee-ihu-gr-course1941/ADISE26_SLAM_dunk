@@ -2,7 +2,7 @@ import * as THREE from 'three';
 console.log(THREE);
 
 const pieces = {
-    "pawn-master":(color,x,y,z) => {
+    "pawn-master":(color,x,y,z, piece_code, game_id, owner, is_alive) => {
       const master = new THREE.Group();
       const hitboxGeometry = new THREE.ConeGeometry(0.4,2,32);
       const hitboxMaterial = new THREE.MeshBasicMaterial({
@@ -26,11 +26,15 @@ const pieces = {
           y: y,
           z: z,
           name: "master",
-          draggable: true
+          draggable: true,
+          game_id: game_id,
+          owner: owner,
+          piece_code: piece_code,
+          is_alive: is_alive
       };
       return master;
     },
-    "pawn-student":(color,x,y,z) => {
+    "pawn-student":(color,x,y,z, piece_code, game_id, owner, is_alive) => {
       const student = new THREE.Group();
       const hitboxGeometry = new THREE.ConeGeometry(0.4,2,32);
       const hitboxMaterial = new THREE.MeshBasicMaterial({
@@ -54,15 +58,19 @@ const pieces = {
           y: y,
           z: z,
           name: "student",
-          draggable: true
+          draggable: true,
+          game_id: game_id,
+          owner: owner,
+          piece_code: piece_code,
+          is_alive: is_alive
       };
       return student;
     }
 };
 
-export function createPieces(assetId,color,x,y,z){
+export function createPieces(assetId,color,x,y,z, piece_code, game_id, owner, is_alive){
   if(assetId in pieces){
-    return pieces[assetId](color,x,y,z);
+    return pieces[assetId](color,x,y,z,piece_code, game_id, owner, is_alive);
   }
   else{
     console.warn("Not a piece of the game");
