@@ -7,7 +7,6 @@ const MOVE_ENDPOINT = "";
 let tokenApps = sessionStorage.getItem("token");
 let token = JSON.parse(tokenApps);
 console.log(token);
-let data = null;
 
 export async function startGame(){
   try{

@@ -25,7 +25,7 @@ function createScene(){
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
-    startGameButton.addEventListener("click",startGame);
+    startGameButton.addEventListener("click",handleStartGame);
     
     //Gia thn dhmiourgeia mias skhnhs kanoume ena neo instance tou scene object
     const scene = new THREE.Scene();
@@ -67,7 +67,12 @@ function createScene(){
     scene.add(ambience);
     scene.add(sun);
 
-
+    async function handleStartGame(){
+      data = await startGame();
+      fillBoard(data,scene);
+      renderResult(data);
+    }
+    
     const renderloop = () => {
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous
       renderer.render(scene, camera);
@@ -83,24 +88,10 @@ function createScene(){
     renderloop();
 }
 
-async function startGame(){
-  try{
-    const response = await fetch(START_GAME_ENDPOINT,{
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/json",
-      },
-    });
-    if(!response.ok){
-      throw new Error("Failed to load game state");
-    }
-    data = await response.json();
-    console.log(data);
-    renderResult(data);
-  } catch(error){
-    console.log(error);
-  }
+
+
+function fillBoard(data,scene){
+  
 }
 
 function renderResult(data){
@@ -123,8 +114,6 @@ function renderResult(data){
       document.getElementById("playerblue-username").innerHTML = data.game.player1_id;
       document.getElementById("playerred-username").innerHTML = data.game.player2_id;
 }
-
-
 
 window.createScene = createScene;
 window.addEventListener('DOMContentLoaded', () => {
