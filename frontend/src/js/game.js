@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
-import { startGame } from '../game-files/gameTools.js';
+import { selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces } from '../game-files/pieceFactory.js';
 
@@ -91,9 +91,23 @@ function createScene(){
           draggables.add(pawn);
           scene.add(pawn);
         }
+      window.addEventListener("pointerdown",handleSelectItem);//Function gia otan kapoios epilegei to pioni pou thelei na paijei
+      //prosoxh prepei na mporei na epilejei mono ta dika tou pionia
+      //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
+      window.addEventListener("pointerdown",handleSelectCard);//Function gia otan kapoios epilegei thn karta pou thelei na paijei
+      //prosoxh prepei na mporei na epilejei mono dikes tou kartes
+      //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
     }
 
-    window.addEventListener("pointerdown",)
+    function handleSelectItem(event){
+      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently);
+    }
+
+    function handleSelectCard(event){
+
+    }
+
+    
 
     
     

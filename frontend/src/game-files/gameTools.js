@@ -29,5 +29,9 @@ export async function startGame(){
   }
 }
 
+export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
+
+}
+
 
 
