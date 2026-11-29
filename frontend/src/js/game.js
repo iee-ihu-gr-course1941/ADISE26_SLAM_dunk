@@ -72,6 +72,7 @@ function createScene(){
 
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
+      startGameButton.disabled = true;
       data = await startGame();
       renderResult(data);
         for(const piece of Object.values(data.game.pieces)){
