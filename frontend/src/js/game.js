@@ -80,8 +80,8 @@ function createScene(){
           const piece_owner = piece.owner;
           const game_id = piece.game_id;
           const is_alive = piece.is_alive;
-          const model = piece.type === "master" ? "pawn_master" : "pawn-student";
-          const piece_y = piece.type === "master" ? 1 : 0.5;
+          const model = piece.type === 'master' ? "pawn-master" : "pawn-student";
+          const piece_y = piece.type === 'master' ? 1 : 0.5;
           const pawn = createPieces(model,colorForPlayer,piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
           pieces.add(pawn.userData.piece_code);
           draggables.add(pawn);
