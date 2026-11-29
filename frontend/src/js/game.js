@@ -1,12 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { createBoardBlocks } from '../game-files/createBoardBlocks';
-import { createGrid } from '../game-files/createBoardGrid';
-
-import { createAmbientLights, createSun } from '../game-files/lighting';
-const START_GAME_ENDPOINT = "http://127.0.0.1:8000/api/v1/game/start";
-let tokenApps = sessionStorage.getItem("token");
-let token = JSON.parse(tokenApps);
+import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
+import { createGrid } from '../game-files/createBoardGrid.js';
+import { startGame } from '../game-files/gameTools.js';
+import { createAmbientLights, createSun } from '../game-files/lighting.js';
 let data = null;
 
 function createScene(){
