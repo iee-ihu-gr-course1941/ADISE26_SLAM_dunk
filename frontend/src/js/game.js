@@ -18,6 +18,8 @@ function createScene(){
         RED: "#C41E3A", //Red player piece color
         BLUE: "#1565C0", //Blue player piece color
     };
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
     const draggables = new Set(); //Set gia ta pionia pou einai paralhla kai draggable
     const pieces = new Set();    //Set gia to poia pionia exoume balei mesa sthn skhnh
     const COLOR = {
@@ -25,6 +27,7 @@ function createScene(){
       2: PAWNS_COLOR.RED
     }
     let data = null;
+    let selected = null;
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
@@ -89,6 +92,8 @@ function createScene(){
           scene.add(pawn);
         }
     }
+
+    window.addEventListener("pointerdown",)
 
     
     
