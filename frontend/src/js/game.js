@@ -4,7 +4,7 @@ import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
 import { startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
-let data = null;
+import { createPieces } from '../game-files/pieceFactory.js';
 
 function createScene(){
   //to div mesa sto opoio tha einai to game scene mas
@@ -13,12 +13,18 @@ function createScene(){
     if(!canvas){
       return;
     }
-    console.log(canvas);
   //XRHSHMA CONSTANTS EDO PANO
     const PAWNS_COLOR = {
         RED: "#C41E3A", //Red player piece color
         BLUE: "#1565C0", //Blue player piece color
     };
+    const draggables = new Set(); //Set gia ta pionia pou einai paralhla kai draggable
+    const pieces = new Set();    //Set gia to poia pionia exoume balei mesa sthn skhnh
+    const COLOR = {
+      1: PAWNS_COLOR.BLUE, //Enum gia ta xromata
+      2: PAWNS_COLOR.RED
+    }
+    let data = null;
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
@@ -68,7 +74,22 @@ function createScene(){
       startGameButton.removeEventListener("click",handleStartGame);
       data = await startGame();
       renderResult(data);
+        for(const piece of Object.values(data.game.pieces)){
+          const colorForPlayer = COLOR[piece.owner];
+          const piece_code = piece.piece_code;
+          const piece_owner = piece.owner;
+          const game_id = piece.game_id;
+          const is_alive = piece.is_alive;
+          const model = piece.type === "master" ? "pawn_master" : "pawn-student";
+          const piece_y = piece.type === "master" ? 1 : 0.5;
+          const pawn = createPieces(model,colorForPlayer,piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
+          pieces.add(pawn.userData.piece_code);
+          draggables.add(pawn);
+          scene.add(pawn);
+        }
     }
+
+    
     
     const renderloop = () => {
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous

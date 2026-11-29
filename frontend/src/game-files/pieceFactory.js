@@ -11,7 +11,7 @@ const pieces = {
       });
       const hitbox = new THREE.Mesh(hitboxGeometry,hitboxMaterial);
       master.add(hitbox);
-      const masterPawnGeometry = new THREE.ConeGeometry();
+      const masterPawnGeometry = new THREE.ConeGeometry(0.3,2,32);
       const masterPawnMaterial = new THREE.MeshStandardMaterial({
           color: color,
           side: THREE.DoubleSide
@@ -36,14 +36,14 @@ const pieces = {
     },
     "pawn-student":(color,x,y,z, piece_code, game_id, owner, is_alive) => {
       const student = new THREE.Group();
-      const hitboxGeometry = new THREE.ConeGeometry(0.4,2,32);
+      const hitboxGeometry = new THREE.ConeGeometry(0.4,1,32);
       const hitboxMaterial = new THREE.MeshBasicMaterial({
         visible: true,
         wireframe: true
       });
       const hitbox = new THREE.Mesh(hitboxGeometry,hitboxMaterial);
       student.add(hitbox);
-      const studentPawnGeometry = new THREE.ConeGeometry();
+      const studentPawnGeometry = new THREE.ConeGeometry(0.3,1,32);
       const studentPawnMaterial = new THREE.MeshStandardMaterial({
           color: color,
           side: THREE.DoubleSide
