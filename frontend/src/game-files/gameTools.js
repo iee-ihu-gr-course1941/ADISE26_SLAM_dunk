@@ -7,6 +7,7 @@ const MOVE_ENDPOINT = "";
 let tokenApps = sessionStorage.getItem("token");
 let token = JSON.parse(tokenApps);
 let data = null;
+let draggable = null;
 console.log(token);
 
 export async function startGame(){
@@ -30,7 +31,27 @@ export async function startGame(){
 }
 
 export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
-
+  if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
+    draggable = null;
+    return;
+  }
+  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse,camera);
+  const found = raycaster.intersectObjects(scene.children); //Leme ston raycaster na epistrepsei enan pinaka me ola ta paidia tou scene (dhladh ola ta objects) epano sta opoia petuxe to ray
+  //tajinomimeno apo to pio kontino (poio xtuphse to array proto)
+  if(found.length === 0){ //profanos an to mhkos tou pinaka found einai 0, den kaname kanena object raycast, ara epistrefoume ejo apo to function
+    return null;
+  }
+  let obj = found[0].object; //to object mas dinei prosbasi sto threejs object, profanos theloume to 1o pou kaname raycast mias pou einai to pio kontino
+  while(obj && !obj.userData.draggable){ //psaxnoume gia ena object to opoio na einai epishs draggable, epeidh sto piece factory kaname ta pionia draggable, ara eimaste sigouroi oti mono ta pionia tha piasei
+    obj = obj.parent; //pane ena epipedo pio pano sthn anazhthsh
+  }
+  if(!obj){
+    return null; //An meta apo thn anazhthsh ftaseis null, eftases sthn korufh olon, dhladh to scene kai meta to scene deixnei null, ara den brikes kati
+  }
+  draggable = obj;
+  return draggable;
 }
 
 
