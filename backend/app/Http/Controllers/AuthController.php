@@ -103,7 +103,6 @@ class AuthController extends Controller
         if (!env('FRONTEND_URL')) {
             return response()->json([
                 'token' => $user->api_token,
-                'user'  => $user->load('leaderboard'),
             ]);
         }
 
