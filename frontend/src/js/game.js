@@ -7,10 +7,10 @@ import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
 import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
-import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
-import { createInfoScroll } from '../game-files/infoScroll.js';
-import { createSounds, createSoundEffect, playSoundEffect } from '../game-files/sounds.js';
 import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
+import { createInfoScroll } from '../game-files/infoScroll.js';
+import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
+import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
 
 //τα αρχεια του game βρισκονται στον φακελο public
 const ASSETS = import.meta.env.BASE_URL;
@@ -196,8 +196,8 @@ function createScene(){
       if(!selected || !selectedCard || !data){
         return;
       }
-      for(const move of data.legal_moves){
-        if(move.piece_code === selected.userData.piece_code && move.card_id === selectedCard.userData.card_id){
+      for(const legal_moves of data.legal_moves){
+        if(legal_moves.card_id === selectedCard.userData.card_id && selected.userData.piece_code === legal_moves.piece_code){
           createHighlightSquares(move.x, move.y, scene, selected.userData.x, selected.userData.z);
         }
       }

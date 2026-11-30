@@ -57,12 +57,13 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
   }
   //An to object draggable pou pathsame den anhkei se auton pou paizei auth thn stigmh, dhladh den einai to pioni tou
   //Mhn ton afhseis na to epilejei
+  
+  draggable = obj;
   if(draggable.userData.owner !== playingCurrently){
     console.log("A Warrior without honor is not welcomed to play");
     draggable = null;
     return;
   }
-  draggable = obj;
   console.log(draggable);
   highlightSelectedPawn(draggable,true);
   return draggable;
