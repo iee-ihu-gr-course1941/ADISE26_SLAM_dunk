@@ -299,6 +299,57 @@ a.prototype-link {
   background-color: #276a2b;
 }
 
+.find-lobby-button,
+.cpu-button,
+.profile-button,
+.lobbies-back-button,
+.arrow-back-button,
+.arrow-front-button {
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.find-lobby-button,
+.cpu-button,
+.profile-button,
+.lobbies-back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.find-lobby-button:hover,
+.cpu-button:hover,
+.profile-button:hover,
+.lobbies-back-button:hover {
+  filter: brightness(1.1);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.profile-text {
+  pointer-events: none;
+}
+
+.lobbies-back-button {
+  position: absolute;
+  left: 840px;
+  top: 57px;
+  width: 300px;
+  height: 108px;
+  border: 1px solid rgba(7, 6, 6, 1);
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
+  font-family: var(--font-family-inter);
+  font-size: 50px;
+  color: var(--text-black);
+  text-decoration: none;
+}
+
 #list-lobbies-div{
   position: absolute;
   top: 220px;
