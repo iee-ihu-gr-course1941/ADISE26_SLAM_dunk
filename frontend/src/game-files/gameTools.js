@@ -68,6 +68,13 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
   return draggable;
 }
 
+export function movePawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
+  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse,camera);
+  const found = raycaster.intersectObjects(scene.children, true);
+}
+
 function highlightSelectedPawn(obj, on){
   obj.traverse((child) => {
     if(!child.isMesh || !child.material){
