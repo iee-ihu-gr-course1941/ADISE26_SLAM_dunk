@@ -7,6 +7,7 @@ import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
 import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
+import { returnConfirm } from '../game-files/confirm.js';
 import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
 import { createInfoScroll } from '../game-files/infoScroll.js';
 import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
@@ -50,8 +51,9 @@ function createScene(){
     const startGameButton = document.getElementById("start-game-button");
     startGameButton.addEventListener("click",handleStartGame);
 
-    const leaveGameButton = document.getElementById("leave-game-button");
-    //leaveGameButton.addEventListener("click",openConfirmation);
+    const leaveGameButton = document.getElementById("leave-lobby-button");
+    leaveGameButton.addEventListener("click",openConfirmation);
+    const Confirm = returnConfirm();
     
     //Gia thn dhmiourgeia mias skhnhs kanoume ena neo instance tou scene object
     const scene = new THREE.Scene();
@@ -234,6 +236,17 @@ function createScene(){
         playSoundEffect(cardFlipSound);
       }
       showLegalMoves();
+    }
+
+    function openConfirmation(){
+      Confirm.open({
+        title: "Exit Game",
+        message: "By clicking this button after the game has already begun you forfeit, meaning you lose the game and your opponent get the win, do you still wish to leave?",
+        okText: "Yes",
+        cancelText: "Cancel",
+        onOk: () => console.log("ok"),
+        onCancel: () => console.log("cancel"),
+      })
     }
 
     const renderloop = () => {

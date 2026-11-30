@@ -19,7 +19,7 @@ const Confirm = {
               </div>
             </div>
         `;
-      const template = document.getElementById("template");
+      const template = document.createElement("template");
       template.innerHTML = html;
       const confirmEl = template.content.querySelector(".confirm");
       const btnClose = template.content.querySelector(".confirm__close");
@@ -52,7 +52,7 @@ const Confirm = {
         document.body.appendChild(template.content);
         console.log(options);
   },
-    close(confirmEl) {
+  _close(confirmEl) {
         confirmEl.classList.add("confirm--close");
         confirmEl.addEventListener("animationend", () => {
             document.body.removeChild(confirmEl);
