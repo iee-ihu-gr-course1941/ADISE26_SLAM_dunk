@@ -72,3 +72,59 @@
     display: flex;
     justify-content: flex-end;
 }
+
+.confirm__button {
+    padding: 0.4em 0.8em;
+    border: 2px solid #ff0000;
+    border-radius: 5px;
+    background: #ff0000;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    font-family: sans-serif;
+    margin-left: 0.6em;
+    cursor: pointer;
+    outline: none;
+}
+
+.confirm__button--fill {
+    background: #ff0000;
+    color: #ffffffff;
+}
+
+.confirm__button:focus {
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.confirm__titlebar {
+    background: #222222;
+    color: #ffffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@keyframes confirm---open {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes confirm---close {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes confirm__window---open {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
