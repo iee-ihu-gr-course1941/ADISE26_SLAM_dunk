@@ -26,9 +26,9 @@ export function createHighlightSquares(x, z, scene, px, pz) {
         moveSquareGeometry,
         playerSquareMaterial,
     );
-    moveSquare.position.set(x,0,z);
-    moveSquare.userData = {legal_move: true};
-    playerSquare.position.set(px,0,pz);
+    moveSquare.position.set(x, 0, z);
+    moveSquare.userData = { legal_move: true };
+    playerSquare.position.set(px, 0, pz);
     moveSquare.rotateX(DEG_PI_OVER_TWO_ROTATION);
     playerSquare.rotateX(DEG_PI_OVER_TWO_ROTATION);
     highlightSquares.push(moveSquare);
