@@ -49,6 +49,9 @@ function createScene(){
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
     startGameButton.addEventListener("click",handleStartGame);
+
+    const leaveGameButton = document.getElementById("leave-game-button");
+    //leaveGameButton.addEventListener("click",openConfirmation);
     
     //Gia thn dhmiourgeia mias skhnhs kanoume ena neo instance tou scene object
     const scene = new THREE.Scene();
@@ -219,14 +222,14 @@ function createScene(){
       }
       const clickedCard = found[0].object;
       if(selectedCard){
-        selectedCard.position.y = selectedCard.position.y - 0.5;
-        selectedCard.rotateY(-(Math.PI/9));
+        selectedCard.position.y = selectedCard.position.y - 0.25;
+        selectedCard.rotateY(-(Math.PI/10));
         setCardHighlight(selectedCard, false);
       }
       selectedCard = selectedCard === clickedCard ? null : clickedCard;
       if(selectedCard){
-        selectedCard.position.y = selectedCard.position.y + 0.5;
-        selectedCard.rotateY(Math.PI/9);
+        selectedCard.position.y = selectedCard.position.y + 0.25;
+        selectedCard.rotateY(Math.PI/10);
         setCardHighlight(selectedCard, true);
         playSoundEffect(cardFlipSound);
       }
