@@ -33,6 +33,7 @@ export async function startGame(){
 
 export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
+    highlightSelectedPawn(draggable,false);
     draggable = null;
     return;
   }
@@ -42,7 +43,7 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(mouse,camera);
-  const found = raycaster.intersectObjects(scene.children, true); //Leme ston raycaster na epistrepsei enan pinaka me ola ta paidia tou scene (dhladh ola ta objects) epano sta opoia petuxe to ray
+  const found = raycaster.intersectObjects(draggables, true); //Leme ston raycaster na epistrepsei enan pinaka me ola ta paidia tou scene (dhladh ola ta objects) epano sta opoia petuxe to ray
   //tajinomimeno apo to pio kontino (poio xtuphse to array proto)
   if(found.length === 0){ //profanos an to mhkos tou pinaka found einai 0, den kaname kanena object raycast, ara epistrefoume ejo apo to function
     return null;
@@ -56,14 +57,25 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
   }
   draggable = obj;
   console.log(draggable);
+  highlightSelectedPawn(draggable,true);
   return draggable;
 }
 
-export function hoverPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
-  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(mouse,camera);
-  const found = raycaster.intersectObjects(scene.children, true);
+function highlightSelectedPawn(obj, on){
+  obj.traverse((child) => {
+    if(!child.isMesh || !child.material){
+      return;
+    }
+    if(child.material.emissive){
+      child.material.emissive.setHex(on ? 0x998538 : 0x000001);
+    }
+    else{
+      if(child.userData._origColor === undefined){
+        child.userData._origColor = child.material.color.getHex();
+      }
+      child.material.color.setHex(on ? 0x998538 : child.userData._origColor);
+    }
+  });
 }
 
 

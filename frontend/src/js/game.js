@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
-import { hoverPawn, selectedPawn, startGame } from '../game-files/gameTools.js';
+import { selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces } from '../game-files/pieceFactory.js';
 
@@ -20,7 +20,7 @@ function createScene(){
     };
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
-    const draggables = new Set(); //Set gia ta pionia pou einai paralhla kai draggable
+    const draggables = []; //Set gia ta pionia pou einai paralhla kai draggable
     const pieces = new Set();    //Set gia to poia pionia exoume balei mesa sthn skhnh
     const COLOR = {
       1: PAWNS_COLOR.BLUE, //Enum gia ta xromata
@@ -95,13 +95,12 @@ function createScene(){
           const piece_y = piece.type === PAWN_TYPES.master.height ? 1 : 0.5;
           const pawn = createPieces(model,colorForPlayer,piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
           pieces.add(pawn.userData.piece_code);
-          draggables.add(pawn);
+          draggables.push(pawn);
           scene.add(pawn);
         }
       window.addEventListener("pointerdown",handleSelectItem);//Function gia otan kapoios epilegei to pioni pou thelei na paijei
       //prosoxh prepei na mporei na epilejei mono ta dika tou pionia
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
-      window.addEventListener("mousemove",handleHoverPawn); //Function gia otan kapoios kanei hover pano apo ena pioni
       window.addEventListener("pointerdown",handleSelectCard);//Function gia otan kapoios epilegei thn karta pou thelei na paijei
       //prosoxh prepei na mporei na epilejei mono dikes tou kartes
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
@@ -109,10 +108,6 @@ function createScene(){
 
     function handleSelectItem(event){
       selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently);
-    }
-
-    function handleHoverPawn(event){
-      hovered = hoverPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently);
     }
 
     function handleSelectCard(event){
