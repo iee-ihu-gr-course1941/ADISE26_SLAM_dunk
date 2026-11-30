@@ -142,7 +142,7 @@ function createScene(){
           const is_alive = piece.is_alive;
           const model = piece.type === PAWN_TYPES.master.name ? "pawn-master" : "pawn-student";
           const piece_y = piece.type === PAWN_TYPES.master.height ? 1 : 0.5;
-          const pawn = createPieces(model,colorForPlayer,piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
+          const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
           pieces.add(pawn.userData.piece_code);
           draggables.push(pawn);
           scene.add(pawn);
@@ -198,7 +198,7 @@ function createScene(){
       }
       for(const legal_moves of data.legal_moves){
         if(selected.userData.piece_code === legal_moves.piece_code && legal_moves.card_id === selectedCard.userData.card_id){
-          createHighlightSquares(legal_moves.x, legal_moves.y, scene, selected.userData.x, selected.userData.z);
+          createHighlightSquares(4 - legal_moves.x, legal_moves.y, scene, selected.userData.x, selected.userData.z);
         }
       }
     }
@@ -210,9 +210,8 @@ function createScene(){
     //επιλογη καρτας (μονο του παικτη που παιζει) με glow και ηχο, οταν ξαναπαταμε την ιδια καρτα "ξε-επιλεγεται"
     function handleSelectCard(event){
       const myCards = playerCards[playingCurrently] || [];
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(mouse, camera);
       const found = raycaster.intersectObjects(myCards, false);
       if(found.length === 0){
