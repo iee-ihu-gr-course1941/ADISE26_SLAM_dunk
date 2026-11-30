@@ -208,10 +208,6 @@ function createScene(){
       }
     }
 
-    function handleMovePawn(event){
-       movePawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently);
-    }
-
     //επιλογη καρτας (μονο του παικτη που παιζει) με glow και ηχο, οταν ξαναπαταμε την ιδια καρτα "ξε-επιλεγεται"
     function handleSelectCard(event){
       const myCards = playerCards[playingCurrently] || [];
@@ -236,6 +232,11 @@ function createScene(){
         playSoundEffect(cardFlipSound);
       }
       showLegalMoves();
+      return selectedCard;
+    }
+
+    function handleMovePawn(event){
+       movePawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard);
     }
 
     function openConfirmation(){
