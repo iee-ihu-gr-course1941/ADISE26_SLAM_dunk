@@ -8,6 +8,7 @@ let tokenApps = sessionStorage.getItem("token");
 let token = JSON.parse(tokenApps);
 let data = null;
 let draggable = null;
+let hovered = null;
 console.log(token);
 
 export async function startGame(){
@@ -35,10 +36,13 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
     draggable = null;
     return;
   }
+  //O parakato kodikas einai gia na metatrepsoume tis suntetagmenes tou mouse se kanonikpoihmenes anamesa sto -1 kai 1
+  //Mhn me rotate giati douleuei mathimatika, apla douleuei
+  //An theloume na allajoume megethos tou canvas profanos to window.innerWidth/innerHeight prepei na to kanoume analogo tou megethous tou canvas mas
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(mouse,camera);
-  const found = raycaster.intersectObjects(scene.children); //Leme ston raycaster na epistrepsei enan pinaka me ola ta paidia tou scene (dhladh ola ta objects) epano sta opoia petuxe to ray
+  const found = raycaster.intersectObjects(scene.children, true); //Leme ston raycaster na epistrepsei enan pinaka me ola ta paidia tou scene (dhladh ola ta objects) epano sta opoia petuxe to ray
   //tajinomimeno apo to pio kontino (poio xtuphse to array proto)
   if(found.length === 0){ //profanos an to mhkos tou pinaka found einai 0, den kaname kanena object raycast, ara epistrefoume ejo apo to function
     return null;
@@ -51,8 +55,15 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
     return null; //An meta apo thn anazhthsh ftaseis null, eftases sthn korufh olon, dhladh to scene kai meta to scene deixnei null, ara den brikes kati
   }
   draggable = obj;
+  console.log(draggable);
   return draggable;
 }
 
+export function hoverPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
+  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse,camera);
+  const found = raycaster.intersectObjects(scene.children, true);
+}
 
 

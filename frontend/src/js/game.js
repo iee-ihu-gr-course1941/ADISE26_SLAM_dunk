@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
-import { selectedPawn, startGame } from '../game-files/gameTools.js';
+import { hoverPawn, selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces } from '../game-files/pieceFactory.js';
 
@@ -26,8 +26,14 @@ function createScene(){
       1: PAWNS_COLOR.BLUE, //Enum gia ta xromata
       2: PAWNS_COLOR.RED
     }
+    const PAWN_TYPES = {
+      master: {name: 'master',height: 1},
+      student: {name: 'student', height: 0.5}
+    }
     let data = null;
     let selected = null;
+    let hovered = null;
+    let playingCurrently = null;
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
@@ -77,6 +83,7 @@ function createScene(){
       startGameButton.removeEventListener("click",handleStartGame);
       startGameButton.disabled = true;
       data = await startGame();
+      playingCurrently = data.game.current_turn;
       renderResult(data);
         for(const piece of Object.values(data.game.pieces)){
           const colorForPlayer = COLOR[piece.owner];
@@ -84,8 +91,8 @@ function createScene(){
           const piece_owner = piece.owner;
           const game_id = piece.game_id;
           const is_alive = piece.is_alive;
-          const model = piece.type === 'master' ? "pawn-master" : "pawn-student";
-          const piece_y = piece.type === 'master' ? 1 : 0.5;
+          const model = piece.type === PAWN_TYPES.master.name ? "pawn-master" : "pawn-student";
+          const piece_y = piece.type === PAWN_TYPES.master.height ? 1 : 0.5;
           const pawn = createPieces(model,colorForPlayer,piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
           pieces.add(pawn.userData.piece_code);
           draggables.add(pawn);
@@ -94,6 +101,7 @@ function createScene(){
       window.addEventListener("pointerdown",handleSelectItem);//Function gia otan kapoios epilegei to pioni pou thelei na paijei
       //prosoxh prepei na mporei na epilejei mono ta dika tou pionia
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
+      window.addEventListener("mousemove",handleHoverPawn); //Function gia otan kapoios kanei hover pano apo ena pioni
       window.addEventListener("pointerdown",handleSelectCard);//Function gia otan kapoios epilegei thn karta pou thelei na paijei
       //prosoxh prepei na mporei na epilejei mono dikes tou kartes
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
@@ -103,14 +111,14 @@ function createScene(){
       selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently);
     }
 
+    function handleHoverPawn(event){
+      hovered = hoverPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently);
+    }
+
     function handleSelectCard(event){
 
     }
 
-    
-
-    
-    
     const renderloop = () => {
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous
       renderer.render(scene, camera);
