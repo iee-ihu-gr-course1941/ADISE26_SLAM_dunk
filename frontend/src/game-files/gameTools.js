@@ -34,6 +34,7 @@ export async function startGame(){
 export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
     highlightSelectedPawn(draggable,false);
+    draggable.position.y = draggable.position.y - 0.5;
     draggable = null;
     return;
   }
@@ -64,7 +65,7 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
     draggable = null;
     return;
   }
-  console.log(draggable);
+  draggable.position.y = draggable.position.y + 0.5;
   highlightSelectedPawn(draggable,true);
   return draggable;
 }

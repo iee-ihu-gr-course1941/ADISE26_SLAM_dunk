@@ -38,8 +38,8 @@ function createScene(){
       2: PAWNS_COLOR.RED
     }
     const PAWN_TYPES = {
-      master: {name: 'master',height: 1},
-      student: {name: 'student', height: 0.5}
+      master: {name: 'master',height: 1, factoryName: "pawn-master"},
+      student: {name: 'student', height: 0.5, factoryName: "pawn-student"}
     }
     let data = null;
     let selected = null;
@@ -140,8 +140,8 @@ function createScene(){
           const piece_owner = piece.owner;
           const game_id = piece.game_id;
           const is_alive = piece.is_alive;
-          const model = piece.type === PAWN_TYPES.master.name ? "pawn-master" : "pawn-student";
-          const piece_y = piece.type === PAWN_TYPES.master.height ? 1 : 0.5;
+          const model = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.factoryName : PAWN_TYPES.student.factoryName;
+          const piece_y = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.height : PAWN_TYPES.student.height;
           const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
           pieces.add(pawn.userData.piece_code);
           draggables.push(pawn);
@@ -219,10 +219,14 @@ function createScene(){
       }
       const clickedCard = found[0].object;
       if(selectedCard){
+        selectedCard.position.y = selectedCard.position.y - 0.5;
+        selectedCard.rotateY(-(Math.PI/9));
         setCardHighlight(selectedCard, false);
       }
       selectedCard = selectedCard === clickedCard ? null : clickedCard;
       if(selectedCard){
+        selectedCard.position.y = selectedCard.position.y + 0.5;
+        selectedCard.rotateY(Math.PI/9);
         setCardHighlight(selectedCard, true);
         playSoundEffect(cardFlipSound);
       }
