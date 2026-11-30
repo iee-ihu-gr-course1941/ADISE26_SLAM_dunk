@@ -5,6 +5,8 @@ const highlightSquares = [];
 export function deleteHightlightSquares(scene) {
     for (const mesh of highlightSquares) {
         scene.remove(mesh);
+        mesh.geometry.dispose();
+        mesh.material.dispose();
     }
     highlightSquares.length = 0;
 }
@@ -25,13 +27,12 @@ export function createHighlightSquares(x, z, scene, px, pz) {
         playerSquareMaterial,
     );
     moveSquare.position.set(x, 0, z);
+    moveSquare.userData = { legal_move: true };
     playerSquare.position.set(px, 0, pz);
     moveSquare.rotateX(DEG_PI_OVER_TWO_ROTATION);
     playerSquare.rotateX(DEG_PI_OVER_TWO_ROTATION);
     highlightSquares.push(moveSquare);
     highlightSquares.push(playerSquare);
-    highlightSquares.userData = { legal_move: true };
-    console.log(highlightSquares.userData);
     scene.add(moveSquare);
     scene.add(playerSquare);
 }

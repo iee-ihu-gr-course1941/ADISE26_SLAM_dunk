@@ -7,10 +7,10 @@ import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
 import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
-import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
-import { createInfoScroll } from '../game-files/infoScroll.js';
-import { createSounds, createSoundEffect, playSoundEffect } from '../game-files/sounds.js';
 import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
+import { createInfoScroll } from '../game-files/infoScroll.js';
+import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
+import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
 
 //τα αρχεια του game βρισκονται στον φακελο public
 const ASSETS = import.meta.env.BASE_URL;
@@ -38,8 +38,8 @@ function createScene(){
       2: PAWNS_COLOR.RED
     }
     const PAWN_TYPES = {
-      master: {name: 'master',height: 1},
-      student: {name: 'student', height: 0.5}
+      master: {name: 'master',height: 1, factoryName: "pawn-master"},
+      student: {name: 'student', height: 0.5, factoryName: "pawn-student"}
     }
     let data = null;
     let selected = null;
@@ -49,6 +49,9 @@ function createScene(){
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
     startGameButton.addEventListener("click",handleStartGame);
+
+    const leaveGameButton = document.getElementById("leave-game-button");
+    //leaveGameButton.addEventListener("click",openConfirmation);
     
     //Gia thn dhmiourgeia mias skhnhs kanoume ena neo instance tou scene object
     const scene = new THREE.Scene();
@@ -140,9 +143,9 @@ function createScene(){
           const piece_owner = piece.owner;
           const game_id = piece.game_id;
           const is_alive = piece.is_alive;
-          const model = piece.type === PAWN_TYPES.master.name ? "pawn-master" : "pawn-student";
-          const piece_y = piece.type === PAWN_TYPES.master.height ? 1 : 0.5;
-          const pawn = createPieces(model,colorForPlayer,piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
+          const model = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.factoryName : PAWN_TYPES.student.factoryName;
+          const piece_y = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.height : PAWN_TYPES.student.height;
+          const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
           pieces.add(pawn.userData.piece_code);
           draggables.push(pawn);
           scene.add(pawn);
@@ -196,9 +199,9 @@ function createScene(){
       if(!selected || !selectedCard || !data){
         return;
       }
-      for(const move of data.legal_moves){
-        if(move.piece_code === selected.userData.piece_code && move.card_id === selectedCard.userData.card_id){
-          createHighlightSquares(move.x, move.y, scene, selected.userData.x, selected.userData.z);
+      for(const legal_moves of data.legal_moves){
+        if(selected.userData.piece_code === legal_moves.piece_code && legal_moves.card_id === selectedCard.userData.card_id){
+          createHighlightSquares(4 - legal_moves.x, legal_moves.y, scene, selected.userData.x, selected.userData.z);
         }
       }
     }
@@ -210,9 +213,8 @@ function createScene(){
     //επιλογη καρτας (μονο του παικτη που παιζει) με glow και ηχο, οταν ξαναπαταμε την ιδια καρτα "ξε-επιλεγεται"
     function handleSelectCard(event){
       const myCards = playerCards[playingCurrently] || [];
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(mouse, camera);
       const found = raycaster.intersectObjects(myCards, false);
       if(found.length === 0){
@@ -220,10 +222,14 @@ function createScene(){
       }
       const clickedCard = found[0].object;
       if(selectedCard){
+        selectedCard.position.y = selectedCard.position.y - 0.25;
+        selectedCard.rotateY(-(Math.PI/10));
         setCardHighlight(selectedCard, false);
       }
       selectedCard = selectedCard === clickedCard ? null : clickedCard;
       if(selectedCard){
+        selectedCard.position.y = selectedCard.position.y + 0.25;
+        selectedCard.rotateY(Math.PI/10);
         setCardHighlight(selectedCard, true);
         playSoundEffect(cardFlipSound);
       }

@@ -34,6 +34,7 @@ export async function startGame(){
 export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
     highlightSelectedPawn(draggable,false);
+    draggable.position.y = draggable.position.y - 0.5;
     draggable = null;
     return;
   }
@@ -57,22 +58,40 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
   }
   //An to object draggable pou pathsame den anhkei se auton pou paizei auth thn stigmh, dhladh den einai to pioni tou
   //Mhn ton afhseis na to epilejei
+  
+  draggable = obj;
   if(draggable.userData.owner !== playingCurrently){
     console.log("A Warrior without honor is not welcomed to play");
     draggable = null;
     return;
   }
-  draggable = obj;
-  console.log(draggable);
+  draggable.position.y = draggable.position.y + 0.5;
   highlightSelectedPawn(draggable,true);
   return draggable;
 }
 
 export function movePawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
+  if(!draggable){
+    return;
+  }
+  let previousX = draggable.position.x;
+  let previousZ = draggable.position.z;
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(mouse,camera);
   const found = raycaster.intersectObjects(scene.children, true);
+  if(found.length > 0){
+    for(let o of found){
+      if(!o.object.userData.legal_move){
+        continue;
+      }
+      const pos = new THREE.Vector3().copy(o.object.position).floor();
+      draggable.position.set(pos.x, draggable.position.y,pos.z);
+      draggable.userData.x = pos.x;
+      draggable.userData.z = pos.z;
+      draggable.userData.y = draggable.position.y;
+    }
+  }
 }
 
 function highlightSelectedPawn(obj, on){
