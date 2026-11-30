@@ -1,0 +1,11 @@
+Model Information:
+* title:	Prop Modelling: Scroll
+* source:	https://sketchfab.com/3d-models/prop-modelling-scroll-f200eadc5eea4183bba00d5aa9eb8e6a
+* author:	ZoeChuiYan (https://sketchfab.com/zoelofutureworks)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Prop Modelling: Scroll" (https://sketchfab.com/3d-models/prop-modelling-scroll-f200eadc5eea4183bba00d5aa9eb8e6a) by ZoeChuiYan (https://sketchfab.com/zoelofutureworks) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

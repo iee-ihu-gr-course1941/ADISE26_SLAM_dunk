@@ -5,14 +5,25 @@ import { createGrid } from '../game-files/createBoardGrid.js';
 import { movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces } from '../game-files/pieceFactory.js';
+//γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
+import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
+import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
+import { createInfoScroll } from '../game-files/infoScroll.js';
+import { createSounds, createSoundEffect, playSoundEffect } from '../game-files/sounds.js';
+import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
+
+//τα αρχεια του game βρισκονται στον φακελο public
+const ASSETS = import.meta.env.BASE_URL;
 
 function createScene(){
   //to div mesa sto opoio tha einai to game scene mas
   //einai anejarthto apo alla divs pou tuxon na mpoune mesa sto game scene
     const canvas = document.querySelector("canvas.render");
-    if(!canvas){
+    //το createScene καλειται και απο τον router για να μην φτιαχνεται η σκηνη δυο φορες
+    if(!canvas || canvas.dataset.ready){
       return;
     }
+    canvas.dataset.ready = "true";
   //XRHSHMA CONSTANTS EDO PANO
     const PAWNS_COLOR = {
         RED: "#C41E3A", //Red player piece color
@@ -62,8 +73,13 @@ function createScene(){
     const renderer = new THREE.WebGLRenderer({
         canvas: canvas,
         antialias: true,
+        alpha: true, //διαφανο φοντο ωστε να φαινεται το gradient πισω απο τη σκηνη
     });
     renderer.shadowMap.enabled = true; //ENABLE SHADOWS SOS!!!
+    //χρωματα για τις εικονες και τα μοντελα με χαμηλο exposure για να μην φαινονται πολυ ανοιχτα
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.8;
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.render(scene, camera);
 
@@ -78,6 +94,39 @@ function createScene(){
     const sun = createSun();
     scene.add(ambience);
     scene.add(sun);
+
+    //μουσικη background και ηχοι
+    const sounds = createSounds(camera, ASSETS + "audios/background-music.mp3");
+    const cardFlipSound = createSoundEffect(sounds, ASSETS + "audios/card-flip.mp3");
+
+    //η εικονα του board πανω στα μπλοκ
+    const boardTexture = new THREE.TextureLoader().load(ASSETS + "textures/board.jpg");
+    boardTexture.colorSpace = THREE.SRGBColorSpace;
+    const boardPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(5, 5),
+      new THREE.MeshStandardMaterial({ map: boardTexture }),
+    );
+    boardPlane.rotateX(-Math.PI / 2);
+    boardPlane.position.set(2, -0.01, 2); //κεντρο του board 5x5 (θεσεις 0..4)
+    boardPlane.receiveShadow = true;
+    scene.add(boardPlane);
+
+    //οι ναοι των δυο παικτων με το environment map
+    scene.add(createTempleBlocks());
+    createTempleGrids(scene);
+    loadTempleEnvironment(scene, ASSETS + "hdr/environment.hdr");
+    loadTemple(ASSETS + "models/player-temple/scene.gltf", TEMPLE_POSITIONS.player, scene);
+    loadTemple(ASSETS + "models/opponent-temple/scene.gltf", TEMPLE_POSITIONS.opponent, scene);
+
+    //παπυρος με τις οδηγιες
+    createInfoScroll(ASSETS + "models/scroll/scene.gltf", ASSETS + "hdr/environment.hdr", {
+      close: createSoundEffect(sounds, ASSETS + "audios/scroll-close.mp3"),
+      reopen: createSoundEffect(sounds, ASSETS + "audios/scroll-reopen.mp3"),
+    });
+
+    //οι καρτες του καθε παικτη (μπαινουν οταν ξεκινησει το game)
+    const playerCards = { 1: [], 2: [] };
+    let selectedCard = null;
 
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
@@ -98,6 +147,7 @@ function createScene(){
           draggables.push(pawn);
           scene.add(pawn);
         }
+      createGameCards(data.game);
       window.addEventListener("pointerdown",handleSelectItem);//Function gia otan kapoios epilegei to pioni pou thelei na paijei
       //prosoxh prepei na mporei na epilejei mono ta dika tou pionia
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
@@ -109,17 +159,85 @@ function createScene(){
 
     function handleSelectItem(event){
       selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently);
+      showLegalMoves();
+    }
+
+    //οι καρτες μπαινουν στις θεσεις τους με τις εικονες απο το id της καθε καρτας
+    function createGameCards(game){
+      const p1Card1 = cardsFactory("player1-card1", 0, 0, -3, game.p1_card1_id, true);
+      const p1Card2 = cardsFactory("player1-card2", 4, 0, -3, game.p1_card2_id, true);
+      for(const card of [p1Card1, p1Card2]){
+        card.rotateY(Math.PI / 2);
+        card.rotateZ(Math.PI / 3);
+        card.rotateX(-Math.PI / 2);
+      }
+      const p2Card1 = cardsFactory("player2-card1", 0, 0, 7, game.p2_card1_id, true);
+      const p2Card2 = cardsFactory("player2-card2", 4, 0, 7, game.p2_card2_id, true);
+      for(const card of [p2Card1, p2Card2]){
+        card.rotateY(Math.PI / 2);
+        card.rotateZ(-Math.PI / 3);
+        card.rotateX(Math.PI / 2);
+      }
+      const neutralCard = cardsFactory("card-neutral", -3, 0, 2, game.neutral_card_id, true);
+      //κραταμε το id της καθε καρτας για να βρισκουμε τις επιτρεπτες κινησεις
+      p1Card1.userData.card_id = game.p1_card1_id;
+      p1Card2.userData.card_id = game.p1_card2_id;
+      p2Card1.userData.card_id = game.p2_card1_id;
+      p2Card2.userData.card_id = game.p2_card2_id;
+      neutralCard.userData.card_id = game.neutral_card_id;
+      playerCards[1] = [p1Card1, p1Card2];
+      playerCards[2] = [p2Card1, p2Card2];
+      scene.add(p1Card1, p1Card2, p2Card1, p2Card2, neutralCard);
+    }
+
+    //highlight στα τετραγωνα που μπορει να παει το πιονι με την καρτα που εχουμε διαλεξει
+    function showLegalMoves(){
+      deleteHightlightSquares(scene);
+      if(!selected || !selectedCard || !data){
+        return;
+      }
+      for(const move of data.legal_moves){
+        if(move.piece_code === selected.userData.piece_code && move.card_id === selectedCard.userData.card_id){
+          createHighlightSquares(move.x, move.y, scene, selected.userData.x, selected.userData.z);
+        }
+      }
     }
 
     function handleMovePawn(event){
        movePawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently);
     }
 
+    //επιλογη καρτας (μονο του παικτη που παιζει) με glow και ηχο, οταν ξαναπαταμε την ιδια καρτα "ξε-επιλεγεται"
     function handleSelectCard(event){
-
+      const myCards = playerCards[playingCurrently] || [];
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const found = raycaster.intersectObjects(myCards, false);
+      if(found.length === 0){
+        return;
+      }
+      const clickedCard = found[0].object;
+      if(selectedCard){
+        setCardHighlight(selectedCard, false);
+      }
+      selectedCard = selectedCard === clickedCard ? null : clickedCard;
+      if(selectedCard){
+        setCardHighlight(selectedCard, true);
+        playSoundEffect(cardFlipSound);
+      }
+      showLegalMoves();
     }
 
     const renderloop = () => {
+      //οταν φυγουμε απο τη σελιδα του game σταματαει η μουσικη και το render
+      if(!canvas.isConnected){
+        if(sounds.backgroundSound.isPlaying){
+          sounds.backgroundSound.stop();
+        }
+        return;
+      }
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous
       renderer.render(scene, camera);
       window.requestAnimationFrame(renderloop);
