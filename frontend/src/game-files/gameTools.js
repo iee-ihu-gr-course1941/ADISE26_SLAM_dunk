@@ -70,10 +70,27 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
 }
 
 export function movePawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
+  if(!draggable){
+    return;
+  }
+  let previousX = draggable.position.x;
+  let previousZ = draggable.position.z;
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(mouse,camera);
   const found = raycaster.intersectObjects(scene.children, true);
+  if(found.length > 0){
+    for(let o of found){
+      if(!o.object.userData.legal_move){
+        continue;
+      }
+      const pos = new THREE.Vector3().copy(o.object.position).floor();
+      draggable.position.set(pos.x, draggable.position.y,pos.z);
+      draggable.userData.x = pos.x;
+      draggable.userData.z = pos.z;
+      draggable.userData.y = draggable.position.y;
+    }
+  }
 }
 
 function highlightSelectedPawn(obj, on){

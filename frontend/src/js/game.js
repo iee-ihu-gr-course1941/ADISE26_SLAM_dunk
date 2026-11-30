@@ -197,7 +197,7 @@ function createScene(){
         return;
       }
       for(const legal_moves of data.legal_moves){
-        if(legal_moves.card_id === selectedCard.userData.card_id && selected.userData.piece_code === legal_moves.piece_code){
+        if(selected.userData.piece_code === legal_moves.piece_code && legal_moves.card_id === selectedCard.userData.card_id){
           createHighlightSquares(legal_moves.x, legal_moves.y, scene, selected.userData.x, selected.userData.z);
         }
       }
