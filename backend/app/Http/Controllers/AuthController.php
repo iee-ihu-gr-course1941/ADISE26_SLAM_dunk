@@ -80,25 +80,37 @@ class AuthController extends Controller
     public function handleIeeCallback(Request $request): RedirectResponse|JsonResponse
     {
         if ($request->has('error')) {
-            return redirect()->away($this->frontendUrl('?auth_error=' . urlencode($request->query('error'))));
+            return response()->json([
+                'error'   => $request->query('error'),
+                'message' => 'Authentication was cancelled or denied by IEE.',
+            ], 400);
         }
 
         $code  = $request->query('code');
         $state = $request->query('state');
 
         if (!$code) {
-            return redirect()->away($this->frontendUrl('?auth_error=missing_code'));
+            return response()->json([
+                'error'   => 'missing_code',
+                'message' => 'Authorization code is missing. Please try logging in again.',
+            ], 400);
         }
 
         // Αν δεν υπάρχει state ή εαν ειναι undefined, ρίξε error (CSRF)
         if (!$state || $state === 'undefined' || !Cache::pull("oauth_state:{$state}")) {
-            return redirect()->away($this->frontendUrl('?auth_error=invalid_state'));
+            return response()->json([
+                'error'   => 'invalid_state',
+                'message' => 'Your login session expired or is invalid. Please try again.',
+            ], 400);
         }
 
         $ieeUser = $this->fetchIeeProfile($code);
 
         if (!$ieeUser) {
-            return redirect()->away($this->frontendUrl('?auth_error=iee_auth_failed'));
+            return response()->json([
+                'error'   => 'iee_auth_failed',
+                'message' => 'Could not verify your IEE account. Please try again later.',
+            ], 401);
         }
 
         $user = $this->upsertUserWithToken($ieeUser['iee_id'], $ieeUser['username'], $ieeUser['full_name']);
