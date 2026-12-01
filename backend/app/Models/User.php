@@ -49,8 +49,30 @@ class User extends Authenticatable
             'last_active' => 'datetime',
         ];
     }
-    public function leaderboard(): User|\Illuminate\Database\Eloquent\Relations\HasOne
+
+    // Requests sent by the user
+    public function sentFriendRequests()
     {
-        return $this->hasOne(Leaderboard::class, 'username', 'username');
+        return $this->hasMany(Friend::class, 'sender_id');
+    }
+
+    // Requests received by the user
+    public function receivedFriendRequests()
+    {
+        return $this->hasMany(Friend::class, 'receiver_id');
+    }
+
+    // All accepted friends, both sent and received
+    public function friends()
+    {
+        $sent = $this->belongsToMany(User::class, 'friends', 'sender_id', 'receiver_id')
+            ->wherePivot('status', 'accepted')
+            ->get();
+
+        $received = $this->belongsToMany(User::class, 'friends', 'receiver_id', 'sender_id')
+            ->wherePivot('status', 'accepted')
+            ->get();
+
+        return $sent->merge($received);
     }
 }
