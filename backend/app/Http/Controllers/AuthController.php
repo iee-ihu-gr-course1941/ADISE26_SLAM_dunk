@@ -187,7 +187,7 @@ class AuthController extends Controller
             minutes: 60 * 24 * 7, // 7 days
             path: '/',
             domain: config('session.domain'),
-            secure:app()->isProduction(),
+            secure:false,
             httpOnly: true,
             raw: false,
             sameSite: 'lax',
