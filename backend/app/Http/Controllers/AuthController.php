@@ -249,7 +249,7 @@ class AuthController extends Controller
     }
     private function frontendUrl(string $suffix = ''): string
     {
-        $base = rtrim((string) env('FRONTEND_URL', ''), '/');
+        $base = rtrim((string) config('app.frontend_url', ''), '/');
         if ($base === '') {
             return url('/api/v1/profile') . $suffix;
         }
