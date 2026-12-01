@@ -9,9 +9,11 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Cookie as SymfonyCookie;
 
 class AuthController extends Controller
 {
@@ -39,9 +41,8 @@ class AuthController extends Controller
         );
 
         return response()->json([
-            'token' => $user->api_token, //για postman testing. delete before deployment
             'user'  => $user->load('leaderboard'),
-        ]);
+        ])->withCookie($this->makeTokenCookie($user->api_token));;
     }
 
     /**
@@ -115,10 +116,9 @@ class AuthController extends Controller
 
         $user = $this->upsertUserWithToken($ieeUser['iee_id'], $ieeUser['username'], $ieeUser['full_name']);
 
-        return response()->json([
-            'token' => $user->api_token,
-        ]);
-
+        return redirect()
+            ->away($this->frontendUrl('/menu'))
+            ->withCookie($this->makeTokenCookie($user->api_token));
     }
 
     /**
@@ -138,7 +138,9 @@ class AuthController extends Controller
     {
         $request->user()->update(['api_token' => null]);
 
-        return response()->json(['message' => 'Logged out successfully.']);
+        return response()
+            ->json(['message' => 'Logged out successfully.'])
+            ->withoutCookie('api_token');;
     }
 
     //Methods for internal use
@@ -175,6 +177,21 @@ class AuthController extends Controller
 
             return $user;
         });
+    }
+
+    private function makeTokenCookie(string $token): SymfonyCookie
+    {
+        return Cookie::make(
+            name: 'api_token',
+            value: $token,
+            minutes: 60 * 24 * 7, // 7 days
+            path: '/',
+            domain: config('session.domain'),
+            secure:app()->isProduction(),
+            httpOnly: true,
+            raw: false,
+            sameSite: 'lax',
+        );
     }
 
     private function fetchIeeProfile(string $code): ?array

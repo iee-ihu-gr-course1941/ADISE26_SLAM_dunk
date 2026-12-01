@@ -16,11 +16,14 @@ class AuthTokenMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $token = $request->bearerToken() ?? $request->header('api_token');
+        $token = $request->cookie('api_token')
+            ?? $request->bearerToken()
+            ?? $request->header('api_token');
+
         if (!$token) {
             return response()->json([
                 'message' => 'Unauthenticated. Missing Bearer token.',
-            ], 401); // Error 401 σημαίνει Unauthorized
+            ], 401);
         }
 
         $user = User::where('api_token', $token)->first();
