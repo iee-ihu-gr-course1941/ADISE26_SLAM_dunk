@@ -1,5 +1,5 @@
-import { readResponse, showError } from "./login.js";
-const APPS_USER_PROFILE_ENDPOINT = "http://127.0.0.1:8000/api/v1/profile";
+import { readResponse } from "./login.js";
+const APPS_USER_PROFILE_ENDPOINT = "http://localhost:8000/api/v1/profile";
 let profile;
 let wins; // metablhth gia ta wins pou tha paroume apo to response tou server
 let losses; // metablhth gia ta losses pou tha paroume apo to response tou server
@@ -45,7 +45,7 @@ async function getUserInfo() {
     me = data;
     inputUserData(me);
   } catch (error) {
-    showError(error);
+    displayError(error);
   }
 }
 
@@ -57,6 +57,13 @@ function inputUserData(me) {
   losses.textContent = me.leaderboard.losses;
   full_name.textContent = me.full_name;
   iee_id.textContent = me.iee_id;
+}
+
+function displayError(error){
+  const errorMessage = document.createElement("div");
+  errorMessage.textContent = error;
+  errorMessage.classList.add("error");
+  profile.appendChild(errorMessage);
 }
 
 initializePlayerProfile();

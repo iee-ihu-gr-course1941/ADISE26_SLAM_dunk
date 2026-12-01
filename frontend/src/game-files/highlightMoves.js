@@ -1,5 +1,4 @@
 import * as THREE from "three";
-console.log(THREE);
 
 const highlightSquares = [];
 export function deleteHightlightSquares(scene) {

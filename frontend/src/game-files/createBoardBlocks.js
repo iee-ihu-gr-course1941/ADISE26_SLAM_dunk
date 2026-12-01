@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-console.log(THREE);
 
 export function createBoardBlocks(){
   const blocks = new THREE.Group();

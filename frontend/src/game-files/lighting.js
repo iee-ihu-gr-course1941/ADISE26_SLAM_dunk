@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-console.log(THREE);
 
 export function createAmbientLights(){
   const ambience = new THREE.AmbientLight("#ffffff", 0.3);

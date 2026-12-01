@@ -1,5 +1,4 @@
 import * as THREE from "three";
-console.log(THREE);
 
 export const CARD_WIDTH = 2;
 //υψος συμφωνο με την αναλογια της εικονας

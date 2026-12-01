@@ -1,13 +1,9 @@
 import * as THREE from 'three';
-console.log(THREE);
 const GET_GAME_STATE_ENDPOINT = "http://127.0.0.1:8000/api/v1/game";
 const START_GAME_ENDPOINT = "http://127.0.0.1:8000/api/v1/game/start";
-const FORFEIT_GAME_ENDPOINT = "";
 const MOVE_ENDPOINT = "http://127.0.0.1:8000/api/v1/game/move";
 let data = null;
 let draggable = null;
-let hovered = null;
-console.log(token);
 
 export async function startGame(){
   try{

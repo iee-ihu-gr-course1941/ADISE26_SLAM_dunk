@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-console.log(THREE);
 
 const pieces = {
     "pawn-master":(color,x,y,z, piece_code, game_id, owner, is_alive) => {
