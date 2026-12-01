@@ -457,8 +457,17 @@ class GameController extends Controller
 
     private function finishGame(array $game, int $winner, string $winType): array
     {
+        if($winner!==1 && $winner!==2){
+            throw new LogicException('Invalid winning player exception here');
+        }
+        //conversion of old winning side into actual users id
+        if($winner==1){
+            $winnerId = $game['player1_id'];
+        }else{
+            $winnerId = $game['player2_id'];
+        }
         $game['status'] = 'finished';
-        $game['winner_id'] = $winner;
+        $game['winner_id'] = $winnerId;
         $game['win_type'] = $winType;
         $game['turn_started_at'] = null;
         $game['turn_expires_at'] = null;
