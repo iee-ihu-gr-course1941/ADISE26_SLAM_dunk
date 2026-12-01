@@ -59,18 +59,22 @@ class AuthController extends Controller
             return redirect()->away("{$frontendUrl}/?auth_error=missing_iee_config");
         }
 
+        $state = Str::random(40);
+        Cache::put("oauth_state:{$state}", true, now()->addMinutes(5));
+
         $query = http_build_query([
             'client_id'     => $clientId,
             'redirect_uri'  => $redirectUri,
             'response_type' => 'code',
             'scope'         => $scopes,
+            'state'         => $state,
         ]);
 
         return redirect()->away("https://login.iee.ihu.gr/authorization?{$query}");
     }
 
     /**
-     * GET /api/v1/callback
+     * GET /api/v1/apps-callback
      * παίρνει το token απο το apps, και φτιάχνει token για το frontend.
      */
     public function handleIeeCallback(Request $request): RedirectResponse|JsonResponse
@@ -86,8 +90,8 @@ class AuthController extends Controller
             return redirect()->away($this->frontendUrl('?auth_error=missing_code'));
         }
 
-        // Αν το IEE γυρίσει κανονικό state το ελέγχουμε, αν γυρίσει 'undefined' το προσπερνάμε
-        if ($state && $state !== 'undefined' && !Cache::pull("oauth_state:{$state}")) {
+        // Αν δεν υπάρχει state ή εαν ειναι undefined, ρίξε error (CSRF)
+        if (!$state || $state === 'undefined' || !Cache::pull("oauth_state:{$state}")) {
             return redirect()->away($this->frontendUrl('?auth_error=invalid_state'));
         }
 
@@ -99,14 +103,10 @@ class AuthController extends Controller
 
         $user = $this->upsertUserWithToken($ieeUser['iee_id'], $ieeUser['username'], $ieeUser['full_name']);
 
-        // Αν δεν τρέχει frontend, δείξε κατευθείαν το JSON αποτέλεσμα στον browser
-        if (!env('FRONTEND_URL')) {
-            return response()->json([
-                'token' => $user->api_token,
-            ]);
-        }
+        return response()->json([
+            'token' => $user->api_token,
+        ]);
 
-        return redirect()->away($this->frontendUrl('#token=' . urlencode($user->api_token)));
     }
 
     /**
