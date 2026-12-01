@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
-import { movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
+import { getGameStatus, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
@@ -160,6 +160,8 @@ function createScene(){
       window.addEventListener("pointerdown",handleSelectCard);//Function gia otan kapoios epilegei thn karta pou thelei na paijei
       //prosoxh prepei na mporei na epilejei mono dikes tou kartes
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
+      let test = getGameStatus();
+      console.log(test);
     }
 
     function handleSelectItem(event){

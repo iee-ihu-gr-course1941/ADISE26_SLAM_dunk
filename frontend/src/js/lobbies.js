@@ -6,8 +6,6 @@ let errorTimeout = null;
 let errorMessage = null;
 let exists;
 window.initializeLobbies = initializeLobbies;
-const storedUser = sessionStorage.getItem("token"); 
-let token = JSON.parse(storedUser);
 
 function initializeLobbies(){
   listOfLobbies = $("#list-lobbies");
@@ -24,7 +22,7 @@ function getLobbies(){
     url: GET_LOBBIES_ENDPOINT,
     accepts: "application/json",
     method: 'GET',
-    headers: { Authorization: `Bearer ${token}` },
+    credentials: 'include',
     success: createLobbiesList,
     error: show_error_message
   }
@@ -37,9 +35,10 @@ function createLobby(){
   $.ajax({
     url: GET_LOBBIES_ENDPOINT,
     method: 'POST',
-    dataType: "json",
+    accepts: "application/json",
+    dataType: "application/json",
     data: sendData,
-    headers: {Authorization: `Bearer ${token}`,accepts: 'application/json'},
+    credentials: 'include',
     success: getLobbies,
     error: show_error_message
   });
@@ -49,8 +48,9 @@ function deleteLobby(){
   $.ajax({
     url: DELETE_LOBBY_ENDPOINT,
     method: 'DELETE',
-    dataType: "json",
-    headers: {Authorization: `Bearer ${token}`, accepts: 'application/json'},
+    accepts: "application/json",
+    dataType: "application/json",
+    credentials: 'include',
     success: getLobbies,
     error: show_error_message,
   });
@@ -88,8 +88,9 @@ function joinLobby(id){
   $.ajax({
     url: `http://127.0.0.1:8000/api/v1/lobbies/${id}/join`,
     method: 'POST',
-    dataType: "json",
-    headers: {Authorization: `Bearer ${token}`, accepts: 'application/json'},
+    accepts: "application/json",
+    dataType: "application/json",
+    credentials: 'include',
     error: show_error_message
   });
 }
