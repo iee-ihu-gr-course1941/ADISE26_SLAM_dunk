@@ -12,17 +12,48 @@ class LobbyController extends Controller
     /**
      * GET /api/v1/lobbies
      * Query για ολα τα lobbies που είναι "waiting" και "pvp"
+     * Φίλτρα: ?search=, ?id=, ?username=
      */
     public function index(): JsonResponse
     {
-        $lobbies = DB::table('games')
+        $validated = request()->validate([
+            'search' => 'sometimes|string|max:100',
+            'id' => 'sometimes|integer|min:1',
+            'username' => 'sometimes|string|max:100',
+        ]);
+
+        $query = DB::table('games')
             ->join('users as p1', 'games.player1_id', '=', 'p1.id')
             ->where('games.status', 'waiting')
             ->where('games.mode', 'pvp')
-            ->whereNull('games.player2_id')
+            ->whereNull('games.player2_id');
+
+        if (!empty($validated['id'])) {
+            $query->where('games.id',(int) $validated['id']);
+        }
+
+        if (!empty($validated['username'])) {
+            $escaped = addcslashes($validated['username'], '%_'); //το addsclashes διώχνει τα SQL wildcards απο το query
+            $query->where('p1.username', 'like', "%{$escaped}%");
+        }
+
+        if( !empty($validated['search'])) {
+            $searchTerm = trim($validated['search']);
+            $escaped = addcslashes($searchTerm, '%_');
+
+            $query->where(function ($q) use ($searchTerm, $escaped) {
+                $q->where('p1.username', 'like', "%{$escaped}%");
+                if (ctype_digit($searchTerm)) {
+                    $q->orWhere('games.id', (int) $searchTerm);
+                }
+            });
+        }
+
+        $lobbies = $query
             ->select(
                 'games.id',
-                'p1.username as host_username',
+                'games.player1_id',
+                'p1.username as player1_username',
                 'games.turn_duration_seconds',
                 'games.created_at'
             )
