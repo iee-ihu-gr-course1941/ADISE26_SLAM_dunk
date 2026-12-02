@@ -1,5 +1,6 @@
 import { readResponse } from "./login.js";
 const APPS_USER_PROFILE_ENDPOINT = "/api/v1/profile";
+let me;
 let profile;
 let wins; // metablhth gia ta wins pou tha paroume apo to response tou server
 let losses; // metablhth gia ta losses pou tha paroume apo to response tou server
