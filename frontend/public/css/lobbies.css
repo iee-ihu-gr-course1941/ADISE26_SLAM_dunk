@@ -189,7 +189,7 @@ a.prototype-link {
 }
 
 .profile-text {
- 
+
   font-family: var(--font-family-inter);
   font-size: 18px; 
   color: var(--text-black);
@@ -199,7 +199,6 @@ a.prototype-link {
 
 .friends-list-div{
   border: 1px solid rgba(0, 0, 0, 1);
-  position: absolute;
   right: 0px;
   top: 0px;
   width: 350px;
