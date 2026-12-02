@@ -3,6 +3,8 @@
 :root {
   --font-family-inter: 'Inter', sans-serif;
   --text-black: rgba(0, 0, 0, 1);
+  --panel-w: 300px;
+  --gap: 16px;
 }
 
 .text-black {
@@ -15,15 +17,15 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
   width: 100%;
-  min-height: 100vh;
-  overflow-x: hidden;
+  height: 100%;
+  overflow: hidden;
 }
 
-img {
+img { 
   max-width: 100%;
-  height: auto;
+   display: block;
 }
 
 a.prototype-link {
@@ -33,82 +35,99 @@ a.prototype-link {
 }
 
 .background-3 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  /*προσθηκη position, size και gradient απο το figma*/
   position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background: linear-gradient(to bottom, rgba(204, 125, 0, 1), rgba(255, 240, 152, 1));
+  z-index: 0;
+}
+
+.tree-branch-onitama-4,
+.temple-with-branches-5,
+.tree-with-branches-6,
+.tree-branch-right-7 {
+  z-index: 0;
+  max-width: none;
+  pointer-events: none;
+  position: absolute;
+  opacity: 1;
 }
 
 .tree-branch-onitama-4 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  opacity: 1;
-  position: absolute;
-  left: 639px;
-  top: 31px;
-  width: 688px;
-  height: 596px;
-  max-width: none;
+  top: 3%;
+  left: 0%;
+  width: 36vw;
+  height: auto;
 }
 
 .temple-with-branches-5 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  opacity: 1;
-  position: absolute;
-  left: 0px;
-  top: -103px;
-  width: 668px;
-  height: 1192px;
-  max-width: none;
+  top: 0%;
+  left: 0%;
+  width: 35vw;
+  height: auto;
 }
 
 .tree-with-braches-6 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  opacity: 1;
-  /*προσθηκη position και size απο το figma (το plug in ειχε width:100% και height:auto)*/
-  position: absolute;
-  left: 1012px;
-  top: 310px;
-  width: 1028px;
-  height: 779px;
-  max-width: none;
+  top: 28%;
+  left: 52%;
+  width: 54vw;
+  height: auto
 }
 
 .tree-branch-right-7 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  opacity: 1;
-  position: absolute;
-  left: 1207px;
-  top: -353px;
-  width: 903px;
-  height: 1012px;
-  max-width: none;
+  top: -33%;
+  left: 62%;
+  width: 48vw;
+  height: auto;
 }
 
-.find-lobby-button {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  border: 1px solid rgba(7, 6, 6, 1);
+.sidebar img{
+  width: 50px;
+  height: 50px;
+}
+
+.sidebar{
   position: absolute;
-  left: 439px;
-  top: 57px;
-  width: 361px;
-  height: 108px;
-  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 220px;
+  background-color: rgba(24, 24, 24, 0.7);
+  backdrop-filter: blur(3px);
+  color: white;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 0.4rem 0.8rem;
+  transition: all 0.5s ease;
+  gap: 16px;
+}
+
+.sidebar > div{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.sidebar > div:hover {
+  background: rgba(255, 255, 255, 0.10);
+  transform: translateX(4px);
+}
+
+.sidebar > div span {
+  font-family: sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #f3f3f3;
+  white-space: nowrap;
 }
 
 .profile-image{
@@ -124,19 +143,6 @@ a.prototype-link {
   text-decoration: none;
   color: inherit;
   width: 100%;
-}
-
-.cpu-button {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  border: 1px solid rgba(7, 6, 6, 1);
-  position: absolute;
-  left: 39px;
-  top: 57px;
-  width: 307px;
-  height: 108px;
-  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
 }
 
 .profile-button {
@@ -161,47 +167,6 @@ a.prototype-link {
   color: var(--text-black);
   line-height: 1;
   margin-top: 4px;
-}
-
-.cpu-text {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
-  font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 44px;
-  text-decoration: none;
-  text-transform: none;
-  color: var(--text-black);
-}
-
-.find-lobby-text {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
-  font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 50px;
-  text-decoration: none;
-  text-transform: none;
-  color: var(--text-black);
-}
-
-.filters-div {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  border: 1px solid rgba(0, 0, 0, 1);
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  left: 0;
-  top: 200px;
-  width: 350px;
-  height: 100%;
-  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
 }
 
 .friends-list-div{
@@ -424,10 +389,14 @@ a.prototype-link {
 }
 
 .lobbies-1 {
-  position: relative;
-  width: 1920px;
-  height: 1080px;
+   position: relative;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
+  font-family: var(--font-family-inter);
+  display: flex;
+  padding: var(--gap);
+  gap: var(--gap);
 }
 
 .no-lobbies{
