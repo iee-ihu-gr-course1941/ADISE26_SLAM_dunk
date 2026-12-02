@@ -1,23 +1,18 @@
 import * as THREE from 'three';
-console.log(THREE);
 const GET_GAME_STATE_ENDPOINT = "http://127.0.0.1:8000/api/v1/game";
 const START_GAME_ENDPOINT = "http://127.0.0.1:8000/api/v1/game/start";
-const FORFEIT_GAME_ENDPOINT = "";
 const MOVE_ENDPOINT = "http://127.0.0.1:8000/api/v1/game/move";
-let tokenApps = sessionStorage.getItem("token");
-let token = JSON.parse(tokenApps);
 let data = null;
 let draggable = null;
-let hovered = null;
-console.log(token);
 
 export async function startGame(){
   try{
     const response = await fetch(START_GAME_ENDPOINT,{
       method: 'POST',
+      credentials: 'include',
       headers: {
-        Authorization: `Bearer ${token}`,
         Accept: "application/json",
+        "Content-Type":"application/json"
       },
     });
     if(!response.ok){
@@ -38,8 +33,8 @@ async function move(piece_code,card_id,x,y){
   try{
     const response = await fetch(MOVE_ENDPOINT,{
       method: 'POST',
+      credentials: 'include',
       headers:{
-        Authorization: `Bearer ${token}`,
         Accept: "application/json",
         "Content-Type": "application/json"
       },
@@ -48,7 +43,22 @@ async function move(piece_code,card_id,x,y){
     if(!response.ok){
       throw new Error("Failed to load game state");
     }
-    getGameState();
+    getGameStatus();
+  } catch(error){
+    console.log(error);
+  }
+}
+
+export async function getGameStatus() {
+  try{
+    const response = await fetch(GET_GAME_STATE_ENDPOINT,{
+      method: 'GET',
+      credentials: 'include',
+      headers:{
+        Accept: "application/json",
+        "Content-Type": "application/json"
+      }
+    });
   } catch(error){
     console.log(error);
   }

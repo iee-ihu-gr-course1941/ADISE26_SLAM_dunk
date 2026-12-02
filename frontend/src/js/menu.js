@@ -20,17 +20,16 @@ async function logout() {
     try {
       await fetch(LOGOUT_ENDPOINT, {
         method: "POST",
+        credentials: 'include',
         headers: {
-          Authorization: `Bearer ${token}`,
           Accept: "application/json",
+          "Content-Type": "application/json"
         },
       });
     } catch (error) {
       console.log(error); //αν δεν τρεχει το backend βγαινουμε παλι απο το frontend
     }
   }
-  sessionStorage.removeItem("token");
-  sessionStorage.removeItem("user");
   window.location.replace("/");   //replace για να μην γυρναει το back στο menu μετα το logout
 }
 

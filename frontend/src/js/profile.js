@@ -1,5 +1,5 @@
-import { readResponse, showError } from "./login.js";
-const APPS_USER_PROFILE_ENDPOINT = "http://127.0.0.1:8000/api/v1/profile";
+import { readResponse } from "./login.js";
+const APPS_USER_PROFILE_ENDPOINT = "http://localhost:8000/api/v1/profile";
 let profile;
 let wins; // metablhth gia ta wins pou tha paroume apo to response tou server
 let losses; // metablhth gia ta losses pou tha paroume apo to response tou server
@@ -8,9 +8,6 @@ let elo; // metablhth gia to elo apo to response tou server
 let username; // metablhth gia to username tou xrhsth sto apps
 let full_name; // metablhth gia to plhrh onoma tou xrhsth sto apps
 let iee_id; // metablhth gia to iee_id tou xrhsth sto apps
-const storedUser = sessionStorage.getItem("token"); //Pairnoume ton stored user apo to session storage pou apothukeusame sto 1o login tou xrhsth
-let me;
-let token = JSON.parse(storedUser);
 window.initializePlayerProfile = initializePlayerProfile;
 
 //Logos pou janastelno get gia to player profile info
@@ -38,16 +35,17 @@ async function getUserInfo() {
   try {
     const response = await fetch(APPS_USER_PROFILE_ENDPOINT, {
       method: "GET",
+      credentials: 'include',
       headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/json",
+          Accept: "application/json",
+          "Content-Type": "application/json"
       },
     });
     const data = await readResponse(response);
     me = data;
     inputUserData(me);
   } catch (error) {
-    showError(error);
+    displayError(error);
   }
 }
 
@@ -59,6 +57,13 @@ function inputUserData(me) {
   losses.textContent = me.leaderboard.losses;
   full_name.textContent = me.full_name;
   iee_id.textContent = me.iee_id;
+}
+
+function displayError(error){
+  const errorMessage = document.createElement("div");
+  errorMessage.textContent = error;
+  errorMessage.classList.add("error");
+  profile.appendChild(errorMessage);
 }
 
 initializePlayerProfile();

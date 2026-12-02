@@ -36,6 +36,7 @@ async function loadLeaderboardPage(page) {
       headers: {
         Accept: "application/json",
       },
+      "Content-Type": "application/json"
     });
     const data=await readResponse(response);
     currentPage=data.current_page;
