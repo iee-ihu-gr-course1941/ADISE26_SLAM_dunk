@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FriendController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LeaderboardController;
@@ -27,13 +28,23 @@ Route::prefix('v1')->group(function () {
         Route::post('/lobbies', [LobbyController::class, 'store']);
         Route::post('/lobbies/{id}/join', [LobbyController::class, 'join']);
         Route::delete('/lobbies', [LobbyController::class, 'cancel']);
-    });
 
-
-    // Game Endpoints
-    Route::middleware('auth.token')->group(function () {
+        // Game Endpoints
         Route::get('/game', [GameController::class, 'show']);
         Route::post('/game/start', [GameController::class, 'start']);
         Route::post('/game/move', [GameController::class, 'move']);
+
+        // Friend Endpoints
+        Route::get('/friends', [FriendController::class,'index']);
+        Route::delete('/friends/{id}', [FriendController::class, 'destroy']); // authenticated user removes other user (id) from friendlist
+
+        // Friend Request Endpoints
+        Route::get('/friend-requests', [FriendController::class, 'requests']);
+        Route::post('/friend-requests', [FriendController::class, 'store']);
+        Route::patch('/friend-requests', [FriendController::class, 'respond']);
+        Route::delete('/friend-requests', [FriendController::class, 'cancel']);
+
     });
+
+
 });

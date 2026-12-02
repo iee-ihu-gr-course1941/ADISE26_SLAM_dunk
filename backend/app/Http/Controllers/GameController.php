@@ -20,18 +20,30 @@ class GameController extends Controller
     private array $cardMoves = [];
 
     //get /api/v1/game
+    /**
+     * GET /api/v1/game
+     * fetch game state
+     */
     public function show(Request $request): JsonResponse
     {
         return $this->processRequest($request, 'show');
     }
 
     //post /api/v1/game/start -- player 1 starts their current lobby
+    /**
+     * POST /api/v1/game/start
+     * player 1 starts their current lobby
+     */
     public function start(Request $request): JsonResponse
     {
         return $this->processRequest($request, 'start');
     }
 
     //post /api/v1/game/move -- also accepts a pass when no legal move exists
+    /**
+     * POST /api/v1/game/move
+     * also accepts a pass when no legal move exists, and handles all capture logic/winning condition etc etc
+     */
     public function move(Request $request): JsonResponse
     {
         $options = $request->validate([

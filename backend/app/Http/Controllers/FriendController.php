@@ -2,7 +2,177 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Friend;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+
 class FriendController extends Controller
 {
+    /**
+     * GET /api/v1/friends
+     * get accepted friend requests from either direction
+     */
+    public function index(Request $request): JsonResponse{
+        $userId = $this->getAuthenticatedUserId($request);
+        $friendships = Friend::userRequests($userId)
+            ->where('status', 'accepted')
+            ->with(['sender:id,username', 'receiver:id,username'])
+            ->get();
 
+        $friends = collect();
+        foreach ($friendships as $friendship) {
+            if ($friendship->sender_id === $userId){
+                $friend = $friendship->receiver;
+            }else{
+                $friend = $friendship->sender;
+            }
+            if ($friend !== null){
+                $friends->push([
+                    'id' => $friend->id,
+                    'username' => $friend->username,
+                ]);
+            }
+        }
+        $friends = $friends
+            ->unique('id')
+            ->sortBy('username')
+            ->values();
+
+        return response()->json([
+            'friends' => $friends,
+        ]);
+    }
+
+    /**
+     * GET /api/v1/friend_requests
+     * get incoming and outgoing pending requests depending on the auth_token/cookie
+     */
+    public function requests(Request $request): JsonResponse{
+        $userId = $this->getAuthenticatedUserId($request);
+
+        $pending = Friend::userRequests($userId)
+            ->where('status','pending')
+            ->with(['sender:id,username', 'receiver:id,username'])
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
+
+        $incoming = $pending->where('receiver_id', $userId)->values();
+        $outgoing = $pending->where('sender_id', $userId)->values();
+
+        return response()->json([
+            'incoming' => $incoming,
+            'outgoing' => $outgoing,
+        ]);
+
+    }
+
+    /**
+     * POST /api/v1/friend_requests
+     * send a request using either username or receiver id
+     */
+    public function store(Request $request): JsonResponse{
+        $data = $request->validate([
+            'receiver_id' => 'required_without:username|prohibits:username|integer|exists:users,id',
+            'username' => 'required_without:receiver_id|prohibits:receiver_id|string|max:50|exists:users,username',
+        ]);
+
+        $userId = $this->getAuthenticatedUserId($request);
+
+        if(isset($data['receiver_id'])){
+            $receiver = User::findOrFail((int) $data['receiver_id']);
+        }else{
+            $receiver = User::where('username', $data['username'])->firstOrFail();
+        }
+
+        $receiverId = (int) $receiver->id;
+
+        if($userId === $receiverId){
+            abort(422, 'You cannot send a friend request to yourself');
+        }
+        return DB::transaction(function () use ($userId, $receiverId){
+            $this->lockUsers($userId, $receiverId);
+
+            //check requests sent by current user
+            $outgoing = Friend::where('sender_id', $userId)
+                ->where('receiver_id', $receiverId)
+                ->lockForUpdate()
+                ->first();
+
+            //check requests received from other user
+            $incoming = Friend::where('sender_id', $receiverId)
+                ->where('receiver_id', $userId)
+                ->lockForUpdate()
+                ->first();
+
+            if($outgoing !== null && $outgoing->status === 'accepted'){
+                abort(409, 'You are already friends with this user');
+            }
+
+            if($incoming !== null && $incoming->status === 'accepted'){
+                abort(409, 'You are already friends with this user');
+            }
+
+            if($outgoing !== null && $outgoing->status === 'pending'){
+                abort(409, 'You have already sent a friend request to this user');
+            }
+
+            if($incoming !== null && $incoming->status === 'pending'){
+                abort(409, 'This user has already sent you a friend request');
+            }
+
+            //reuse only an outgoing rejected request
+            if ($outgoing === null){
+                $friendRequest = new Friend([
+                    'sender_id' => $userId,
+                    'receiver_id' => $receiverId,
+                ]);
+            }else{
+                $friendRequest = $outgoing;
+            }
+
+            $friendRequest->status = 'pending';
+            $friendRequest->created_at = now();
+            $friendRequest->save();
+
+            return response()->json([
+                'message' => 'Friend request sent',
+                'request' => $this->withUsers($friendRequest),
+                ],201);
+        }, 3);
+    }
+    //get the authenticated user id
+    private function getAuthenticatedUserId(Request $request): int
+    {
+        $user = $request->user();
+
+        if ($user === null) {
+            abort(401, 'Login is required');
+        }
+
+        return (int) $user->getAuthIdentifier();
+    }
+
+
+    //lock both users in the same order
+    private function lockUsers(int $firstId, int $secondId): void
+    {
+        $ids = array_unique([$firstId, $secondId]);
+        sort($ids, SORT_NUMERIC);
+
+        foreach ($ids as $id) {
+            User::whereKey($id)->lockForUpdate()->firstOrFail(['id']);
+        }
+    }
+
+    //include sender and receiver information
+    private function withUsers(Friend $friendRequest): Friend
+    {
+        return $friendRequest->load([
+            'sender:id,username',
+            'receiver:id,username',
+        ]);
+    }
 }
