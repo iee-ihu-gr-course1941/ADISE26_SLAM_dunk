@@ -35,8 +35,8 @@ function createScene(){
     const draggables = []; //Set gia ta pionia pou einai paralhla kai draggable
     const pieces = new Set();    //Set gia to poia pionia exoume balei mesa sthn skhnh
     const COLOR = {
-      1: PAWNS_COLOR.BLUE, //Enum gia ta xromata
-      2: PAWNS_COLOR.RED
+      2: PAWNS_COLOR.BLUE, //Enum gia ta xromata
+      1: PAWNS_COLOR.RED
     }
     const PAWN_TYPES = {
       master: {name: 'master',height: 1, factoryName: "pawn-master"},
