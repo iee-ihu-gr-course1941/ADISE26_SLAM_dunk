@@ -71,8 +71,16 @@ function show_error_message(data){
   errorMessage = document.createElement("div");
   exists = true;//metablhth gia na doume an uparxei to errormessage div mesa sto DOM
   //profanos otan to dhmiourgoume to thetoume iso me true
-  var x = data.responseJSON;
-  errorMessage.textContent = x.message;
+  if(data.status === 409){
+    errorMessage.textContent = "You already have an active or waiting game";
+  }
+  else if(data.status === 404){
+    errorMessage.textContent = "No waiting lobby found to cancel"
+  }
+  else{
+    var x = data.responseJSON;
+    errorMessage.textContent = x.message;
+  }
   errorMessage.classList.add("error-message");
   listOfLobbies.append(errorMessage);
   //Setaroume 2 deuterolepta timer event oste na kanoume remove to error message

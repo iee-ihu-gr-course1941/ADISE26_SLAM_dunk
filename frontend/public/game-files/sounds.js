@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from 'three';
 export function createSounds(camera, backgroundMusicPath) {
     //ο listener που λειτουργει σαν "μικροφωνο" πανω στην καμερα για να παρει τους ηχους
     const listener = new THREE.AudioListener();

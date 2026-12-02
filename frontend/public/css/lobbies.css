@@ -5,6 +5,8 @@
   --text-black: rgba(0, 0, 0, 1);
   --panel-w: 300px;
   --gap: 16px;
+  --sidebar-w: 220px;
+  --friends-w: 350px;
 }
 
 .text-black {
@@ -21,6 +23,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  font-family: var(--font-family-inter);
 }
 
 img { 
@@ -35,10 +38,7 @@ a.prototype-link {
 }
 
 .background-3 {
-  position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   background: linear-gradient(to bottom, rgba(204, 125, 0, 1), rgba(255, 240, 152, 1));
   z-index: 0;
 }
@@ -47,39 +47,41 @@ a.prototype-link {
 .temple-with-branches-5,
 .tree-with-branches-6,
 .tree-branch-right-7 {
-  z-index: 0;
-  max-width: none;
-  pointer-events: none;
   position: absolute;
-  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .tree-branch-onitama-4 {
-  top: 3%;
-  left: 0%;
-  width: 36vw;
-  height: auto;
+  left: 33.28vw;
+  top: 2.87vh;
+  width: 35.83vw;
+  height: 55.18vh;
+  opacity: 1;
 }
 
 .temple-with-branches-5 {
-  top: 0%;
-  left: 0%;
-  width: 35vw;
-  height: auto;
+  left: 0;
+  top: -9.54vh;
+  width: 34.79vw;
+  height: 110.37vh;
+  opacity: 1;
 }
 
 .tree-with-braches-6 {
-  top: 28%;
-  left: 52%;
-  width: 54vw;
-  height: auto
+  right: 0;
+  bottom: 0;
+  width: 54vw;      
+  height: auto;
+  opacity: 1;
 }
 
 .tree-branch-right-7 {
-  top: -33%;
-  left: 62%;
-  width: 48vw;
-  height: auto;
+  left: 62.86vw;
+  top: -32.68vh;
+  width: 47.03vw;
+  height: 93.70vh;
+  opacity: 1;
 }
 
 .sidebar img{
@@ -117,12 +119,38 @@ a.prototype-link {
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
+.sidebar > a {
+   display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
 .sidebar > div:hover {
   background: rgba(255, 255, 255, 0.10);
   transform: translateX(4px);
 }
 
+.sidebar > a:hover {
+  background: rgba(255, 255, 255, 0.10);
+  transform: translateX(4px);
+}
+
 .sidebar > div span {
+  font-family: sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #f3f3f3;
+  white-space: nowrap;
+}
+
+.sidebar > a span {
   font-family: sans-serif;
   font-size: 18px;
   font-weight: 500;
@@ -137,7 +165,7 @@ a.prototype-link {
 }
 
 .profile-button a {
-   display: flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
   text-decoration: none;
@@ -195,9 +223,6 @@ a.prototype-link {
 }
 
 .create-lobby-button{
-  position: absolute;
-  left: 440px;
-  top: 190px;
   padding: 8px 16px;
   font-size: 20px;
   border: none;
@@ -212,9 +237,7 @@ a.prototype-link {
 }
 
 .delete-lobby-button{
-  position: absolute;
-  left: 490px;
-   top: 190px;
+  width: 50px;
   padding: 8px 16px;
   font-size: 20px;
   border: none;
@@ -370,17 +393,6 @@ a.prototype-link {
   color: black;
   border-radius: 999px;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-}
-
-.lobbies-1 {
-   position: relative;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  font-family: var(--font-family-inter);
-  display: flex;
-  padding: var(--gap);
-  gap: var(--gap);
 }
 
 .no-lobbies{

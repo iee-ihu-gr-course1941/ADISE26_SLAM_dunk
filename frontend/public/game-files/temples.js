@@ -1,6 +1,6 @@
-import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import * as THREE from 'three';
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 
 //ΙΔΟΥ ΤΑ TEMPLES RAHHHHH!!
 //θεσεις: x=2 (στη μεση του board), z=-1 για τον παικτη και z=5 για τον αντιπαλο

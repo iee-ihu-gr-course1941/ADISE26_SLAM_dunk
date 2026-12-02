@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from 'three';
 
 export const CARD_WIDTH = 2;
 //υψος συμφωνο με την αναλογια της εικονας

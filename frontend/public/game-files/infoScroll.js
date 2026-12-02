@@ -1,6 +1,6 @@
-import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import * as THREE from 'three';
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { playSoundEffect } from "./sounds.js"; //ηχοι του X και του "Show info"
 
 //ΑΚΟΥΣΑΤΕ ΑΚΟΥΣΑΤΕ! ΙΔΟΥ ο θαυματουργος παπυρος με τις οδηγιες του παιχνιδιου!
