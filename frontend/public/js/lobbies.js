@@ -86,7 +86,7 @@ function show_error_message(data){
 function joinLobby(id){
   console.log(id);
   $.ajax({
-    url: `http://127.0.0.1:8000/api/v1/lobbies/${id}/join`,
+    url: `/api/v1/lobbies/${id}/join`,
     method: 'POST',
     accepts: "application/json",
     dataType: "application/json",

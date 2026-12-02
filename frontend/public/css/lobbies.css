@@ -183,22 +183,6 @@ a.prototype-link {
    transition: background 0.2s ease, transform 0.15s ease;
 }
 
-
-.filters-heading {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
-  font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 40px;
-  text-decoration: none;
-  text-transform: none;
-  color: var(--text-black);
-  position: absolute;
-  white-space: nowrap;
-}
-
 .friends-list-heading {
   font-family: var(--font-family-inter);
   font-weight: normal;
