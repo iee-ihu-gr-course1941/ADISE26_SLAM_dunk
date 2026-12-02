@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-const GET_GAME_STATE_ENDPOINT = "http://127.0.0.1:8000/api/v1/game";
-const START_GAME_ENDPOINT = "http://127.0.0.1:8000/api/v1/game/start";
-const MOVE_ENDPOINT = "http://127.0.0.1:8000/api/v1/game/move";
+const GET_GAME_STATE_ENDPOINT = "/api/v1/game";
+const START_GAME_ENDPOINT = "/api/v1/game/start";
+const MOVE_ENDPOINT = "/api/v1/game/move";
 let data = null;
 let draggable = null;
 

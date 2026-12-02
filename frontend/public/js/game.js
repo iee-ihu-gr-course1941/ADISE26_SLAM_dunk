@@ -1,17 +1,17 @@
 import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
-import { createGrid } from '../game-files/createBoardGrid.js';
-import { getGameStatus, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
-import { createAmbientLights, createSun } from '../game-files/lighting.js';
-import { createPieces } from '../game-files/pieceFactory.js';
+import { createBoardBlocks } from '../../src/game-files/createBoardBlocks.js';
+import { createGrid } from '../../src/game-files/createBoardGrid.js';
+import { getGameStatus, movePawn, selectedPawn, startGame } from '../../src/game-files/gameTools.js';
+import { createAmbientLights, createSun } from '../../src/game-files/lighting.js';
+import { createPieces } from '../../src/game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
-import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
-import { returnConfirm } from '../game-files/confirm.js';
-import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
-import { createInfoScroll } from '../game-files/infoScroll.js';
-import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
-import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
+import { cardsFactory, setCardHighlight } from '../../src/game-files/cardsFactory.js';
+import { returnConfirm } from '../../src/game-files/confirm.js';
+import { createHighlightSquares, deleteHightlightSquares } from '../../src/game-files/highlightMoves.js';
+import { createInfoScroll } from '../../src/game-files/infoScroll.js';
+import { createSoundEffect, createSounds, playSoundEffect } from '../../src/game-files/sounds.js';
+import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../../src/game-files/temples.js';
 
 //τα αρχεια του game βρισκονται στον φακελο public
 const ASSETS = import.meta.env.BASE_URL;
@@ -35,8 +35,8 @@ function createScene(){
     const draggables = []; //Set gia ta pionia pou einai paralhla kai draggable
     const pieces = new Set();    //Set gia to poia pionia exoume balei mesa sthn skhnh
     const COLOR = {
-      1: PAWNS_COLOR.BLUE, //Enum gia ta xromata
-      2: PAWNS_COLOR.RED
+      2: PAWNS_COLOR.BLUE, //Enum gia ta xromata
+      1: PAWNS_COLOR.RED
     }
     const PAWN_TYPES = {
       master: {name: 'master',height: 1, factoryName: "pawn-master"},

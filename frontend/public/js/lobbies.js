@@ -1,5 +1,5 @@
-const GET_LOBBIES_ENDPOINT = "http://127.0.0.1:8000/api/v1/lobbies"; //get all the lobbies //create a new lobby
-const DELETE_LOBBY_ENDPOINT = "http://127.0.0.1:8000/api/v1/lobbies"; //delete a lobby you own
+const GET_LOBBIES_ENDPOINT = "/api/v1/lobbies"; //get all the lobbies //create a new lobby
+const DELETE_LOBBY_ENDPOINT = "/api/v1/lobbies"; //delete a lobby you own
 
 let listOfLobbies;
 let errorTimeout = null;

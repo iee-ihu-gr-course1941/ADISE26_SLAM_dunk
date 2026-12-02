@@ -1,4 +1,4 @@
-const LOGOUT_ENDPOINT = "http://127.0.0.1:8000/api/v1/logout"; //συνδεουμε τα κουμπια της σελιδας με τον router και γινεται logout οταν παταμε το exit
+const LOGOUT_ENDPOINT = "/api/v1/logout"; //συνδεουμε τα κουμπια της σελιδας με τον router και γινεται logout οταν παταμε το exit
 
 window.initMenu = initMenu; //για να μπορει να την καλει ο router οταν φορτωνει την σελιδα menu
 
