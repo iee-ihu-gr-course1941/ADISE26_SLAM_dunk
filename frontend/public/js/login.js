@@ -53,9 +53,6 @@ export async function getUserInfo() {
       throw new Error("Could not fetch data");
     }
     const data = await readResponse(response);
-    me = data;
-    sessionStorage.setItem("user", JSON.stringify(me));
-    showUserInfo(me);
   } catch (error) {
     showError(error);
   }
