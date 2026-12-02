@@ -2,7 +2,7 @@
 //οι πληροφοριες για τις σελιδες στα -> current_page, last_page, from, prev_page_url, next_page_url
 import { readResponse } from "./login.js";
 
-const LEADERBOARD_ENDPOINT = "http://127.0.0.1:8000/api/v1/leaderboard";
+const LEADERBOARD_ENDPOINT = "/api/v1/leaderboard";
 const ROWS_PER_PAGE=13; //paginate(13)
 
 let currentPage=1;
