@@ -180,7 +180,7 @@ a.prototype-link {
   display: flex;
   background-color: rgba(24, 24, 24, 0.7);
     backdrop-filter: blur(3px);
-    
+   transition: background 0.2s ease, transform 0.15s ease;
 }
 
 
