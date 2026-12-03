@@ -111,6 +111,8 @@ function createScene(){
     //μουσικη background και ηχοι
     const sounds = createSounds(camera, ASSETS + "audios/background-music.mp3");
     const cardFlipSound = createSoundEffect(sounds, ASSETS + "audios/card-flip.mp3");
+    const gongStartGameSound = createSoundEffect(sounds, ASSETS + "audios/gong-start-game.mp3");
+    const movePawnSound = createSoundEffect(sounds, ASSETS + "audios/pawn-move.mp3");
 
     //η εικονα του board πανω στα μπλοκ
     const boardTexture = new THREE.TextureLoader().load(ASSETS + "textures/board.jpg");
@@ -144,6 +146,7 @@ function createScene(){
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
       startGameButton.disabled = true;
+      playSoundEffect(gongStartGameSound);
       data = await startGame();
       playingCurrently = data.game.current_turn;
       renderResult(data);
@@ -172,7 +175,7 @@ function createScene(){
     }
 
     function handleSelectItem(event){
-      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard);
+      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSound);
       showLegalMoves();
     }
 

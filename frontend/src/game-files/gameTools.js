@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { playSoundEffect } from './sounds';
 const GET_GAME_STATE_ENDPOINT = "/api/v1/game";
 const START_GAME_ENDPOINT = "/api/v1/game/start";
 const MOVE_ENDPOINT = "/api/v1/game/move";
@@ -71,14 +72,15 @@ export async function getGameStatus() {
 
 
 
-export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard){
+export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
+    playSoundEffect(movePawnSoundEffect);
     const convertedX = 4 - draggable.position.x;
     const convertedY = draggable.position.z;
     if(convertedX !==(4 - previousX) || convertedY !== previousZ){
       move(draggable.userData.piece_code,selectedCard.userData.card_id,convertedX,convertedY)
       .then(() => getGameStatus())
-      .catch(err => console.log(error));
+      .catch(err => console.log(err));
     }
     highlightSelectedPawn(draggable,false);
     draggable.position.y = draggable.position.y - 0.5;
