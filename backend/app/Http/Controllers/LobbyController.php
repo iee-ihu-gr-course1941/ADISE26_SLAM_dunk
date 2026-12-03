@@ -70,7 +70,7 @@ class LobbyController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'turn_duration_seconds' => 'sometimes|integer|min:15|max:300',
+            'turn_duration_seconds' => 'sometimes|integer|min:15|max:6000',
         ]);
 
         $userId = (int) $request->user()->getAuthIdentifier();
