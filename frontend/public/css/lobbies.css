@@ -78,6 +78,11 @@ html, body {
   height: 50px;
 }
 
+#robot-image{
+  width: 65px;
+  height: 65px;
+  margin-left: -8px;
+}
 
 .sidebar {
   position: fixed;
