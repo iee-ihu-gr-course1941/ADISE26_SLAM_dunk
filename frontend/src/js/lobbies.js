@@ -36,7 +36,6 @@ function createLobby(){
     url: GET_LOBBIES_ENDPOINT,
     method: 'POST',
     accepts: "application/json",
-    dataType: "application/json",
     data: sendData,
     credentials: 'include',
     success: getLobbies,
@@ -49,7 +48,6 @@ function deleteLobby(){
     url: DELETE_LOBBY_ENDPOINT,
     method: 'DELETE',
     accepts: "application/json",
-    dataType: "application/json",
     credentials: 'include',
     success: getLobbies,
     error: show_error_message,
@@ -97,7 +95,6 @@ function joinLobby(id){
     url: `/api/v1/lobbies/${id}/join`,
     method: 'POST',
     accepts: "application/json",
-    dataType: "application/json",
     credentials: 'include',
     error: show_error_message
   });
