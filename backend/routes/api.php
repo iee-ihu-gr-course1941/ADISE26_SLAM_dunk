@@ -41,8 +41,9 @@ Route::prefix('v1')->group(function () {
         // Friend Request Endpoints
         Route::get('/friend-requests', [FriendController::class, 'requests']);
         Route::post('/friend-requests', [FriendController::class, 'store']);
-        Route::patch('/friend-requests', [FriendController::class, 'respond']);
-        Route::delete('/friend-requests', [FriendController::class, 'cancel']);
+        Route::post('/friend_requests/{id}/accept', [FriendController::class, 'accept'])->whereNumber('id');
+        Route::post('/friend_requests/{id}/reject', [FriendController::class, 'reject'])->whereNumber('id');
+        Route::delete('/friend-requests', [FriendController::class, 'cancel'])->whereNumber('id');
 
     });
 
