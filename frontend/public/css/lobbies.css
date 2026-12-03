@@ -160,12 +160,21 @@ html, body {
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
+.friends-list-div img{
+  width: 100px;
+}
+
 .friends-list-heading {
   font-family: var(--font-family-inter);
   font-weight: normal;
   font-size: 40px;
   color: white;
   white-space: nowrap;
+  display: flex;             
+  align-items: center;       
+  justify-content: center;                      
+  width: 100%;              
+  margin-bottom: 1.5rem;
 }
 
 .create-delete-buttons {
@@ -177,34 +186,54 @@ html, body {
   z-index: 2;
 }
 
-.create-lobby-button {
-  padding: 8px 16px;
-  font-size: 20px;
+.create-lobby-button,
+.delete-lobby-button {
+  padding: 10px 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
   border: none;
-  border-radius: 4px;
+  border-radius: 10px;
   cursor: pointer;
   color: #fff;
-  background-color: #2e7d32;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+
+.create-lobby-button {
+  min-width: 50px;
+  background: linear-gradient(to bottom, #35913a, #2e7d32);
 }
 
 .create-lobby-button:hover {
-  background-color: #276a2b;
+  background: linear-gradient(to bottom, #3ba842, #276a2b);
+  filter: brightness(1.05);
+  box-shadow:
+    0 8px 20px rgba(46, 125, 50, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
 }
 
 .delete-lobby-button {
-  width: auto;
   min-width: 50px;
-  padding: 8px 16px;
-  font-size: 20px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  color: #fff;
-  background-color: #c62828;
+  background: linear-gradient(to bottom, #d32f2f, #c62828);
 }
 
 .delete-lobby-button:hover {
-  background-color: #a82222;
+  background: linear-gradient(to bottom, #e53935, #a82222);
+  filter: brightness(1.05);
+  box-shadow:
+    0 8px 20px rgba(198, 40, 40, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
 }
 
 .join-lobby-button {
@@ -375,9 +404,11 @@ html, body {
 }
 
 .error-message {
-  margin-left: 50%;
-  margin-top: 2rem;
+  grid-column: 1 / -1;
+  align-self: center;
+  margin: auto;
   width: 100%;
+  max-width: 600px;
   background-color: #c62828;
   backdrop-filter: blur(3px);
   color: white;
