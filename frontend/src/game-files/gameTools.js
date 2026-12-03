@@ -4,6 +4,8 @@ const START_GAME_ENDPOINT = "/api/v1/game/start";
 const MOVE_ENDPOINT = "/api/v1/game/move";
 let data = null;
 let draggable = null;
+let previousX = null; 
+let previousZ = null;
 
 export async function startGame(){
   try{
@@ -27,23 +29,23 @@ export async function startGame(){
 }
 
 async function move(piece_code,card_id,x,y){
-  let data = {piece_code: piece_code, card_id: card_id, x: x, y:y};
-  let sendData = JSON.stringify(data);
-  console.log(sendData);
+  let body = JSON.stringify({piece_code, card_id, x, y});
+  console.log(body);
   try{
     const response = await fetch(MOVE_ENDPOINT,{
       method: 'POST',
       credentials: 'include',
       headers:{
         Accept: "application/json",
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
-      body: sendData
+      body,
     });
     if(!response.ok){
-      throw new Error("Failed to load game state");
+      const text = await response.text();
+      throw new Error(`move failed: ${response.status} ${response.statusText} — ${text}`);
     }
-    getGameStatus();
+    await getGameStatus();
   } catch(error){
     console.log(error);
   }
@@ -59,19 +61,29 @@ export async function getGameStatus() {
         "Content-Type": "application/json"
       }
     });
+    data = await response.json();
+    return data;
   } catch(error){
     console.log(error);
+    throw error;
   }
 }
 
 
 
-export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently){
+export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
+    const convertedX = 4 - draggable.position.x;
+    const convertedY = draggable.position.z;
+    if(convertedX !==(4 - previousX) || convertedY !== previousZ){
+      move(draggable.userData.piece_code,selectedCard.userData.card_id,convertedX,convertedY)
+      .then(() => getGameStatus())
+      .catch(err => console.log(error));
+    }
     highlightSelectedPawn(draggable,false);
     draggable.position.y = draggable.position.y - 0.5;
     draggable = null;
-    return;
+    return null;
   }
   //O parakato kodikas einai gia na metatrepsoume tis suntetagmenes tou mouse se kanonikpoihmenes anamesa sto -1 kai 1
   //Mhn me rotate giati douleuei mathimatika, apla douleuei
@@ -100,17 +112,18 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
     draggable = null;
     return;
   }
+  previousX = draggable.position.x;
+  previousZ = draggable.position.z;
   draggable.position.y = draggable.position.y + 0.5;
   highlightSelectedPawn(draggable,true);
   return draggable;
 }
 
-export function movePawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard){
+export async function movePawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard){
   if(!draggable){
     return;
   }
-  let previousX = draggable.position.x;
-  let previousZ = draggable.position.z;
+  
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(mouse,camera);
@@ -126,9 +139,6 @@ export function movePawn(event,mouse,camera,raycaster,canvas,scene,draggables,pl
       draggable.userData.z = pos.z;
       draggable.userData.y = draggable.position.y;
     }
-  }
-  if(previousX != draggable.position.x || previousZ != draggable.position.z){
-    move(draggable.userData.piece_code,selectedCard.userData.card_id,draggable.position.x,draggable.position.z);
   }
 }
 

@@ -30,13 +30,14 @@ function getLobbies(){
 }
 
 function createLobby(){
-  let data = {turn_duration_seconds:10};
+  let data = {turn_duration_seconds:6000};
   let sendData = JSON.stringify(data);
   $.ajax({
     url: GET_LOBBIES_ENDPOINT,
     method: 'POST',
     accepts: "application/json",
-    data: sendData,
+    "Content-Type": "application/json",
+    data: data,
     credentials: 'include',
     success: getLobbies,
     error: show_error_message

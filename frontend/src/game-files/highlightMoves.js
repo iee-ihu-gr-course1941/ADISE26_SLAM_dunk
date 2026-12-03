@@ -18,7 +18,7 @@ export function createHighlightSquares(x, z, scene, px, pz) {
         color: "#FFDD29",
     });
     const playerSquareMaterial = new THREE.MeshStandardMaterial({
-        color: "#02D91A",
+        color: "#90D5FF",
     });
     const moveSquare = new THREE.Mesh(moveSquareGeometry, moveSquareMaterial);
     const playerSquare = new THREE.Mesh(
