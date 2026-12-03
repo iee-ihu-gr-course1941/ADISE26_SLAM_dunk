@@ -107,7 +107,7 @@ class FriendController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            if($outgoing !== null && $outgoing->status === 'accepted'){
+            if(($outgoing !== null && $outgoing->status === 'accepted') || ($incoming !== null && $incoming->status === 'accepted')){
                 abort(409, 'You are already friends with this user');
             }
 
@@ -121,6 +121,11 @@ class FriendController extends Controller
 
             if($incoming !== null && $incoming->status === 'pending'){
                 abort(409, 'This user has already sent you a friend request');
+            }
+
+            // Delete rejected stale requests
+            if($incoming !== null && $incoming->status === 'rejected'){
+                $incoming->delete();
             }
 
             //reuse only an outgoing rejected request
@@ -143,6 +148,75 @@ class FriendController extends Controller
                 ],201);
         }, 3);
     }
+
+    /**
+     * POST /api/v1/friend_requests/{requestId}/accept
+     * Accept incoming pending friend request
+     */
+    public function accept(Request $request, int $requestId): JsonResponse{
+        $userId = $this->getAuthenticatedUserId($request);
+
+        return DB::transaction(function () use ($userId, $requestId){
+            $friendRequest = Friend::where('id', $requestId)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($friendRequest === null){
+                abort(404, 'Friend request not found');
+            }
+
+            if($friendRequest->receiver_id !== $userId){
+                abort(403, 'You can only accept friend requests sent to you');
+            }
+
+            if($friendRequest->status !== 'pending'){
+                abort(409, 'This friend request is not pending');
+            }
+
+            $friendRequest->status = 'accepted';
+            $friendRequest->save();
+
+            return response()->json([
+                'message' => 'Friend request accepted',
+                'request' => $this->withUsers($friendRequest),
+            ]);
+        }, 3);
+    }
+
+    /**
+     * POST /api/v1/friend_requests/{requestId}/reject
+     * Reject incoming pending friend request
+     */
+    public function reject(Request $request, int $requestId): JsonResponse{
+        $userId = $this->getAuthenticatedUserId($request);
+
+        return DB::transaction(function () use ($userId, $requestId){
+            $friendRequest = Friend::where('id', $requestId)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($friendRequest === null){
+                abort(404, 'Friend request not found');
+            }
+
+            if($friendRequest->receiver_id !== $userId){
+                abort(403, 'You can only reject friend requests sent to you');
+            }
+
+            if($friendRequest->status !== 'pending'){
+                abort(409, 'This friend request is not pending');
+            }
+
+            $friendRequest->status = 'rejected';
+            $friendRequest->save();
+
+            return response()->json([
+                'message' => 'Friend request rejected',
+            ]);
+        }, 3);
+    }
+
+
     //get the authenticated user id
     private function getAuthenticatedUserId(Request $request): int
     {
