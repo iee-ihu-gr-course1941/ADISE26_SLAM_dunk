@@ -79,25 +79,6 @@ html, body {
   height: 93.70vh;
 }
 
-.username-text {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
-  font-family: var(--font-family-inter);
-  font-weight: 700;
-  font-size: 64px;
-  text-decoration: none;
-  text-transform: none;
-  color: var(--text-black);
-  /*προσθηκη position, width και white-space*/
-  position: absolute;
-  left: 805px;
-  top: 200px;
-  width: 373px;
-  white-space: nowrap;
-}
-
 .player-stats-div,
 .elo-div,
 .win-percentage-div {
@@ -118,7 +99,7 @@ html, body {
 .player-stats-heading {
   font-family: var(--font-family-inter);
   font-weight: 600;
-  font-size: 22px;
+  font-size: 27px;
   color: var(--text-black);
   margin-bottom: 24px;
 }
@@ -128,21 +109,21 @@ html, body {
 .losses-text,
 .draws-text {
   font-family: var(--font-family-inter);
-  font-size: 18px;
+  font-size: 25px;
   font-weight: 500;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.25);
   margin-bottom: 12px;
   color: var(--text-black);
 }
 
-.wins-text #profile-wins { color: #00b86b; font-weight: 700; font-size: 20px; }
-.losses-text #profile-losses { color: #ff224e; font-weight: 700; font-size: 20px; }
-.draws-text #profile-draws { color: #ffa116; font-weight: 700; font-size: 20px; }
+.wins-text #profile-wins { color: #00b86b; font-weight: 700; font-size: 23px; }
+.losses-text #profile-losses { color: #ff224e; font-weight: 700; font-size: 23px; }
+.draws-text #profile-draws { color: #ffa116; font-weight: 700; font-size: 23px; }
 
 .elo-div,
 .win-percentage-div {
@@ -153,8 +134,6 @@ html, body {
   min-height: 140px;
 }
 
-
-
 .profile-cards {
   display: flex;
   flex-direction: column;
@@ -164,8 +143,8 @@ html, body {
 .elo-heading,
 .win-percentage-heading {
   font-family: var(--font-family-inter);
-  font-weight: 500;
-  font-size: 18px;
+  font-weight: 600;
+  font-size: 25px;
   color: var(--text-muted);
   margin-bottom: 12px;
   position: relative;
@@ -213,6 +192,7 @@ html, body {
   border-bottom: 1px solid rgba(0, 0, 0, 0.15);
   padding-bottom: 24px;
   margin-bottom: 8px;
+  z-index: 2;
 }
 
 .username-text {
@@ -222,24 +202,32 @@ html, body {
   text-align: left;
   font-family: var(--font-family-inter);
   font-weight: 700;
-  font-size: 64px;
   text-decoration: none;
   text-transform: none;
   color: var(--text-black);
-  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  z-index: 2;
+  width: fit-content; 
 }
 
 #profile-username {
-  font-size: 36px;
+  font-size: 40px;
   font-weight: 700;
   color: var(--text-black);
 }
 
 #profile-full_name {
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 800;
   color: var(--text-muted);
 }
