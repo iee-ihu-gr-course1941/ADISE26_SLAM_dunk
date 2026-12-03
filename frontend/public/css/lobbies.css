@@ -1,5 +1,3 @@
-/*η δημιουργια του παρακατω κωδικα εγινε αξιοποιωντας το plug in "Convert Figma Design to HTML/CSS" του figma οπου εγινε και το πρωτοτυπο σχεδιο
-μετεπειτα εγιναν αλλαγες οπου ηταν απαραιτητο*/
 :root {
   --font-family-inter: 'Inter', sans-serif;
   --text-black: rgba(0, 0, 0, 1);
@@ -7,10 +5,6 @@
   --gap: 16px;
   --sidebar-w: 220px;
   --friends-w: 350px;
-}
-
-.text-black {
-  color: var(--text-black);
 }
 
 * {
@@ -21,46 +15,34 @@
 
 html, body {
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
   overflow: hidden;
-  font-family: var(--font-family-inter);
 }
 
-img { 
-  max-width: 100%;
-   display: block;
-}
-
-a.prototype-link {
-  text-decoration: none;
-  color: inherit;
-  display: contents;
-}
-
-.background-3 {
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(204, 125, 0, 1), rgba(255, 240, 152, 1));
-  z-index: 0;
-}
-
-.lobbies-1{
+.lobbies-1 {
   position: relative;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
   z-index: 1;
-  display: grid;
-  grid-template-columns: 220px 1fr 350px; 
-  grid-template-rows: 1fr auto auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px calc(var(--friends-w) + 40px) 20px calc(var(--sidebar-w) + 40px);
+  gap: 20px;
+  background: linear-gradient(to bottom, rgba(204, 125, 0, 1), rgba(255, 240, 152, 1));
 }
 
+/* FIX: absolutely position decorative images so they don't occupy flow space */
 .tree-branch-onitama-4,
 .temple-with-branches-5,
-.tree-with-branches-6,
+.tree-with-braches-6,
 .tree-branch-right-7 {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
+  position: absolute;      /* take out of flow → no longer pushes content */
+  pointer-events: none;    /* clicks pass through to elements below */
+  z-index: 0;              /* behind content */
+  opacity: 1;
 }
 
 .tree-branch-onitama-4 {
@@ -68,7 +50,6 @@ a.prototype-link {
   top: 2.87vh;
   width: 35.83vw;
   height: 55.18vh;
-  opacity: 1;
 }
 
 .temple-with-branches-5 {
@@ -76,15 +57,13 @@ a.prototype-link {
   top: -9.54vh;
   width: 34.79vw;
   height: 110.37vh;
-  opacity: 1;
 }
 
 .tree-with-braches-6 {
   right: 0;
   bottom: 0;
-  width: 54vw;      
+  width: 54vw;
   height: auto;
-  opacity: 1;
 }
 
 .tree-branch-right-7 {
@@ -92,20 +71,20 @@ a.prototype-link {
   top: -32.68vh;
   width: 47.03vw;
   height: 93.70vh;
-  opacity: 1;
 }
 
-.sidebar img{
+.sidebar img {
   width: 50px;
   height: 50px;
 }
 
-.sidebar{
-  position: absolute;
+/* FIX: pin sidebar to left wall, full height */
+.sidebar {
+  position: fixed;
   top: 0;
   left: 0;
-  height: 100%;
-  width: 220px;
+  height: 100vh;
+  width: var(--sidebar-w);
   background-color: rgba(24, 24, 24, 0.7);
   backdrop-filter: blur(3px);
   color: white;
@@ -114,10 +93,13 @@ a.prototype-link {
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
   padding: 0.4rem 0.8rem;
   transition: all 0.5s ease;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
+  z-index: 20;
 }
 
-.sidebar > div{
+.sidebar > div {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -131,7 +113,7 @@ a.prototype-link {
 }
 
 .sidebar > a {
-   display: flex;
+  display: flex;
   align-items: center;
   gap: 16px;
   padding: 14px 18px;
@@ -140,27 +122,17 @@ a.prototype-link {
   border: 1px solid rgba(255, 255, 255, 0.06);
   cursor: pointer;
   user-select: none;
+  text-decoration: none;
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
-.sidebar > div:hover {
-  background: rgba(255, 255, 255, 0.10);
-  transform: translateX(4px);
-}
-
+.sidebar > div:hover,
 .sidebar > a:hover {
   background: rgba(255, 255, 255, 0.10);
   transform: translateX(4px);
 }
 
-.sidebar > div span {
-  font-family: sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  color: #f3f3f3;
-  white-space: nowrap;
-}
-
+.sidebar > div span,
 .sidebar > a span {
   font-family: sans-serif;
   font-size: 18px;
@@ -169,82 +141,43 @@ a.prototype-link {
   white-space: nowrap;
 }
 
-.profile-image{
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
-
-.profile-button a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-  color: inherit;
-  width: 100%;
-}
-
-.profile-button {
-   position: absolute;
-  left: 1470px;
-  top: 0px;
-  width: 100px;
-  height: 100px;
-  border: 1px solid rgba(7, 6, 6, 1);
-  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.profile-text {
-
-  font-family: var(--font-family-inter);
-  font-size: 18px; 
-  color: var(--text-black);
-  line-height: 1;
-  margin-top: 4px;
-}
-
-.friends-list-div{
-  position: absolute;
-  border: 1px solid rgba(0, 0, 0, 1);
-  right: 0px;
-  top: 0px;
-  width: 350px;
-  justify-content: center;
-  height: 100%;
-  display: flex;
+/* FIX: pin friends list to right wall, full height */
+.friends-list-div {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--friends-w);
+  height: 100vh;
   background-color: rgba(24, 24, 24, 0.7);
-    backdrop-filter: blur(3px);
-   transition: background 0.2s ease, transform 0.15s ease;
+  backdrop-filter: blur(3px);
+  border-left: 1px solid rgba(0, 0, 0, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1.25rem;
+  z-index: 20;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .friends-list-heading {
   font-family: var(--font-family-inter);
   font-weight: normal;
   font-size: 40px;
-  text-decoration: none;
-  text-transform: none;
   color: white;
-  position: relative;
   white-space: nowrap;
 }
 
-.create-delete-buttons,
-.page-buttons {
-  grid-column: 1 / -1;  
+.create-delete-buttons {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 16px;
-  padding: 12px;
+  flex-shrink: 0;
   z-index: 2;
 }
 
-.create-lobby-button{
+.create-lobby-button {
   padding: 8px 16px;
   font-size: 20px;
   border: none;
@@ -254,11 +187,11 @@ a.prototype-link {
   background-color: #2e7d32;
 }
 
-.create-lobby-button:hover{
+.create-lobby-button:hover {
   background-color: #276a2b;
 }
 
-.delete-lobby-button{
+.delete-lobby-button {
   width: auto;
   min-width: 50px;
   padding: 8px 16px;
@@ -270,11 +203,11 @@ a.prototype-link {
   background-color: #c62828;
 }
 
-.delete-lobby-button:hover{
+.delete-lobby-button:hover {
   background-color: #a82222;
 }
 
-.join-lobby-button{
+.join-lobby-button {
   padding: 8px 16px;
   font-size: 20px;
   border: none;
@@ -284,7 +217,7 @@ a.prototype-link {
   background-color: #2e7d32;
 }
 
-.join-lobby-button:hover{
+.join-lobby-button:hover {
   padding: 8px 16px;
   font-size: 20px;
   border: none;
@@ -332,7 +265,6 @@ a.prototype-link {
 }
 
 .lobbies-back-button {
-  position: absolute;
   left: 840px;
   top: 57px;
   width: 300px;
@@ -345,40 +277,45 @@ a.prototype-link {
   text-decoration: none;
 }
 
-#list-lobbies-div{
-  position: absolute;
-  top: 120px;
-  left: 240px;
-  right: 370px;   
-  bottom: 140px;  
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
-  gap: 16px;
-  overflow-y: auto;
-  padding: 20px;
+#list-lobbies-div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex: 0 0 auto;
+  z-index: 2;
 }
 
-.lobby-box{
+/* FIX: this is the 2 × N grid */
+#list-lobbies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+  justify-items: center;
+  align-items: stretch;
+}
+
+.lobby-box {
   width: 500px;
   height: 250px;
   border-radius: 20px;
-   background: linear-gradient(to bottom, #d56502, #c58700);
+  background: linear-gradient(to bottom, #d56502, #c58700);
   padding: 15px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
-
 }
 
-.lobby-box:hover{
+.lobby-box:hover {
   transform: translateY(-3px);
   filter: brightness(1.1);
-   box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
 }
 
-.lobby-info{
+.lobby-info {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -387,7 +324,7 @@ a.prototype-link {
   color: black;
 }
 
-.lobby-host{
+.lobby-host {
   font-size: 25px;
   font-weight: 700;
   color: #0f172a;
@@ -396,7 +333,7 @@ a.prototype-link {
   letter-spacing: -0.3px;
 }
 
-.lobby-time-created{
+.lobby-time-created {
   font-size: 18px;
   color: black;
   font-style: normal;
@@ -420,9 +357,12 @@ a.prototype-link {
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
-.no-lobbies{
-  margin-left: 50%;
+.no-lobbies {
+  grid-column: 1 / -1;
+  align-self: center;
+  margin: auto;
   width: 100%;
+  max-width: 600px;
   background-color: rgba(24, 24, 24, 0.7);
   backdrop-filter: blur(3px);
   color: white;
@@ -433,7 +373,8 @@ a.prototype-link {
   font-size: 25px;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
-.error-message{
+
+.error-message {
   margin-left: 50%;
   margin-top: 2rem;
   width: 100%;
@@ -448,17 +389,76 @@ a.prototype-link {
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
+.page-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-shrink: 0;
+  margin-top: 10px;
+  z-index: 2;
+}
+
+.arrow-back-button,
+.arrow-front-button {
+  cursor: pointer;
+  border-radius: 12px;
+  border: none;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  color: white;
+  font-size: 28px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.arrow-back-button:hover,
+.arrow-front-button:hover {
+  background: rgba(0, 0, 0, 0.7);
+  transform: scale(1.05);
+}
+
 @media (max-width: 1440px) {
   .lobbies-1 {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding: 20px calc(var(--friends-w) + 16px) 20px calc(var(--sidebar-w) + 16px);
   }
 }
 
+@media (max-width: 1100px) {
+  #list-lobbies {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+}
 
 @media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .friends-list-div {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid rgba(0, 0, 0, 1);
+  }
   .lobbies-1 {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding: 20px 15px;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+  #list-lobbies {
+    grid-template-columns: 1fr;
   }
 }
