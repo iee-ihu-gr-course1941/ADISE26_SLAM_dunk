@@ -216,6 +216,63 @@ class FriendController extends Controller
         }, 3);
     }
 
+    /**
+     * DELETE /api/v1/friend_requests/{id}
+     * Cancel an outgoing pending friend request
+     */
+    public function cancel(Request $request, int $requestId): JsonResponse{
+        $userId = $this->getAuthenticatedUserId($request);
+
+        return DB::transaction(function () use ($userId, $requestId){
+            $friendRequest = Friend::where('id', $requestId)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($friendRequest === null){
+                abort(404, 'Friend request not found');
+            }
+
+            if($friendRequest->sender_id !== $userId){
+                abort(403, 'You can only cancel friend requests sent by you');
+            }
+
+            if($friendRequest->status !== 'pending'){
+                abort(409, 'This friend request is not pending');
+            }
+
+            $friendRequest->delete();
+
+            return response()->json([
+                'message' => 'Friend request canceled',
+            ]);
+        }, 3);
+    }
+
+    /**
+     * DELETE /api/v1/friends/{friendUserId}
+     * Unfriend a user (deletes accepted row)
+     */
+    public function destroy(Request $request, int $requestId): JsonResponse{
+        $userId = $this->getAuthenticatedUserId($request);
+
+        return DB::transaction(function () use ($userId, $requestId){
+            $this->lockUsers($userId, $requestId);
+
+            $friendRequest = Friend::betweenUsers($userId, $requestId)
+                ->where('status', 'accepted')
+                ->delete();
+
+            if ($friendRequest === null){
+                abort(404, 'Friend request not found');
+            }
+
+            return response()->json([
+                'message' => 'Friend request deleted',
+            ]);
+        }, 3);
+
+    }
+
 
     //get the authenticated user id
     private function getAuthenticatedUserId(Request $request): int
