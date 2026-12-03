@@ -128,7 +128,7 @@ function createLobbyListElement(lobby){
   lobbyInfo.classList.add("lobby-info");
 
   let lobbyHostName = document.createElement("span");
-  lobbyHostName.textContent = "Host: "+lobby.host_username;
+  lobbyHostName.textContent = "Host: "+lobby.player1_username;
   lobbyHostName.classList.add("lobby-host");
 
   let lobbyCreationTime = document.createElement("span");
