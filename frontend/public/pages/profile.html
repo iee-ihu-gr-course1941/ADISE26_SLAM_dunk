@@ -34,34 +34,42 @@
       <span id="iee-id"></span>
     </p>
   </div>
-  <div class="player-stats-div">
-    <div>
-      <h2 class="player-stats-heading">Player statistics</h2>
-      <div class="wins-text">
-        <span >Wins: <span id="profile-wins"></span></span>
-      </div>
-      <div class="losses-text">
-        <span 
-          >Losses: <span id="profile-losses"></span
-        ></span>
-      </div>
-      <div class="draws-text">
-        <span >Draws: <span id="profile-draws"></span></span>
+  <div class="profile-grid">
+    <div class="player-stats-div">
+      <div>
+        <h2 class="player-stats-heading">Player statistics</h2>
+        
+        <div class="wins-text">
+          <span>Wins</span>
+          <span id="profile-wins"></span>
+        </div>
+        
+        <div class="losses-text">
+          <span>Losses</span>
+          <span id="profile-losses"></span>
+        </div>
+        
+        <div class="draws-text">
+          <span>Draws</span>
+          <span id="profile-draws"></span>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="win-percentage-div">
-    <h4 class="win-percentage-heading">Win percentage</h4>
-     <div class="win-percentage-text">
-        <span> <span id="profile-win-percentage"></span>0%</span>
+    <div class="profile-cards">
+      <div class="elo-div">
+        <h4 class="elo-heading">Elo</h4>
+        <div class="elo-text">
+          <span id="profile-elo"></span>
+        </div>
       </div>
-  </div>
-  <div class="elo-div">
-    <h4 class="elo-heading">Elo</h4>
-     <div class="elo-text">
-        <span><span id="profile-elo"></span></span>
+
+      <div class="win-percentage-div">
+        <h4 class="win-percentage-heading">Win percentage</h4>
+        <div class="win-percentage-text">
+          <span id="profile-win-percentage"></span><span>%</span>
+        </div>
       </div>
-  </div>
+    </div>
   
   <script src="../src/js/profile.js"></script>
 </div>

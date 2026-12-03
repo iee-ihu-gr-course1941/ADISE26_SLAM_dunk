@@ -1,8 +1,9 @@
-/*η δημιουργια του παρακατω κωδικα εγινε αξιοποιωντας το plug in "Convert Figma Design to HTML/CSS" του figma οπου εγινε και το πρωτοτυπο σχεδιο
-μετεπειτα εγιναν αλλαγες οπου ηταν απαραιτητο*/
+
 :root {
   --font-family-inter: "Inter", sans-serif;
-  --text-black: rgba(20, 12, 0, 1);;
+  --text-black: rgba(20, 12, 0, 1);
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --card-border: rgba(0, 0, 0, 0.15);
 }
 
 .text-black {
@@ -19,32 +20,23 @@ html, body {
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  overflow: hidden;
-}
-
-a.prototype-link {
-  text-decoration: none;
-  color: inherit;
-  display: contents;
+  overflow-y: hidden;
 }
 
 .profile-1 {
   position: relative;
   width: 100vw;
   min-height: 100vh;
-  overflow: hidden;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(280px, 450px) 1fr;
-  grid-template-areas:
-    "back    heading"
-    "stats   username"
-    "stats   winpct"
-    "stats   elo";
-  gap: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 40px;
-  align-items: start;
   background: linear-gradient(to bottom, rgba(204, 125, 0, 1), rgba(255, 240, 152, 1));
+}
+
+.profile-1 {
+  align-items: center; 
 }
 
 .tree-branch-onitama-3,
@@ -56,41 +48,10 @@ a.prototype-link {
   z-index: 0;
 }
 
-.tree-branch-onitama-3 {
-  opacity: 0.5;
-  left: 639px;
-  top: 31px;
-  width: 688px;
-  height: 596px;
-  max-width: none;
-}
-
-.temple-with-branches-4 {
-  opacity: 1;
-  left: 0px;
-  top: -103px;
-  width: 668px;
-  height: 1192px;
-  max-width: none;
-}
-
-.tree-with-braches-5 {
-  opacity: 1;
-  left: 1012px;
-  top: 310px;
-  width: 1028px;
-  height: 779px;
-  max-width: none;
-}
-
-.tree-branch-right-6 {
-  opacity: 1;
-  left: 1207px;
-  top: -353px;
-  width: 903px;
-  height: 1012px;
-  max-width: none;
-}
+.tree-branch-onitama-3 { opacity: 0.5; left: 639px; top: 31px; width: 688px; height: 596px; }
+.temple-with-branches-4 { opacity: 1; left: 0; top: -103px; width: 668px; height: 1192px; }
+.tree-with-braches-5 { opacity: 1; left: 1012px; top: 310px; width: 1028px; height: 779px; }
+.tree-branch-right-6 { opacity: 1; left: 1207px; top: -353px; width: 903px; height: 1012px; }
 
 .username-text {
   flex-grow: 0;
