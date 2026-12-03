@@ -280,19 +280,19 @@ function renderResult(data){
   document.getElementById("game-status").textContent = gameStatus;
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
-  const player1 = playingCurrently === data.game.player1_id;
+  const player2 = playingCurrently === data.game.player2_id;
   const textCurrenltyPlaying = document.getElementById("currently-playing-text");
   const orb = document.getElementById("currently-playing-orb");
-  let name = player1 ? data.game.player1_id : data.game.player2_id;
+  let name = player2 ? data.game.player2_id : data.game.player2_id;
   textCurrenltyPlaying.textContent = "Playing: " + name;
-  if(player1){
+  if(player2){
     orb.classList.add("banner-color-blue");
   }
   else{
     orb.classList.add("banner-color-red");
   }
-  document.getElementById("playerblue-username").innerHTML = data.game.player1_id;
-  document.getElementById("playerred-username").innerHTML = data.game.player2_id;
+  document.getElementById("playerblue-username").innerHTML = data.game.player2_id;
+  document.getElementById("playerred-username").innerHTML = data.game.player1_id;
 }
 
 window.createScene = createScene;
