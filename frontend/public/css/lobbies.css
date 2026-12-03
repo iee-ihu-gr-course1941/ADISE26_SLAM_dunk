@@ -34,14 +34,14 @@ html, body {
   background: linear-gradient(to bottom, rgba(204, 125, 0, 1), rgba(255, 240, 152, 1));
 }
 
-/* FIX: absolutely position decorative images so they don't occupy flow space */
+
 .tree-branch-onitama-4,
 .temple-with-branches-5,
 .tree-with-braches-6,
 .tree-branch-right-7 {
-  position: absolute;      /* take out of flow → no longer pushes content */
-  pointer-events: none;    /* clicks pass through to elements below */
-  z-index: 0;              /* behind content */
+  position: absolute;      
+  pointer-events: none;    
+  z-index: 0;             
   opacity: 1;
 }
 
@@ -78,7 +78,7 @@ html, body {
   height: 50px;
 }
 
-/* FIX: pin sidebar to left wall, full height */
+
 .sidebar {
   position: fixed;
   top: 0;
@@ -141,7 +141,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* FIX: pin friends list to right wall, full height */
+
 .friends-list-div {
   position: fixed;
   top: 0;
@@ -285,7 +285,7 @@ html, body {
   z-index: 2;
 }
 
-/* FIX: this is the 2 × N grid */
+
 #list-lobbies {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
