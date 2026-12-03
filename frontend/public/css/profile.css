@@ -96,12 +96,19 @@ html, body {
   height: 100%;
 }
 
+.player-stats-div img{
+  width: 40px;
+}
+
 .player-stats-heading {
   font-family: var(--font-family-inter);
   font-weight: 600;
   font-size: 27px;
   color: var(--text-black);
   margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 5px; 
 }
 
 
@@ -131,7 +138,7 @@ html, body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 140px;
+  min-height: 150px;
 }
 
 .profile-cards {
@@ -144,7 +151,7 @@ html, body {
 .win-percentage-heading {
   font-family: var(--font-family-inter);
   font-weight: 600;
-  font-size: 25px;
+  font-size: 29px;
   color: var(--text-muted);
   margin-bottom: 12px;
   position: relative;
@@ -220,6 +227,10 @@ html, body {
   width: fit-content; 
 }
 
+.username-text img{
+  width: 50px;
+}
+
 #profile-username {
   font-size: 40px;
   font-weight: 700;
@@ -254,6 +265,10 @@ html, body {
   display: flex;
 }
 
+.profile-back-button img{
+  width: 50px;
+}
+
 .profile-back-button a {
   text-decoration: none;
   color: var(--text-black);
@@ -267,6 +282,9 @@ html, body {
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transition: transform 0.15s ease, filter 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .profile-back-button a:hover {
