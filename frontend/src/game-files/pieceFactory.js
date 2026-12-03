@@ -1,23 +1,57 @@
 import * as THREE from 'three';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+console.log(OBJLoader);
+let masterTemplate = null;
+let studentTemplate = null;
+//OBJLoaders edo pano gia na kanoume load obj 3d antikeimena
+const masterloader = new OBJLoader();
+masterloader.setPath('/models/master/');
+masterloader.load('master.obj',(obj) =>{
+  masterTemplate = obj;
+});
+
+const studentLoader = new OBJLoader();
+studentLoader.setPath('/models/student/');
+studentLoader.load('student.obj',(obj) => {
+  studentTemplate = obj;
+});
+
 
 const pieces = {
-    "pawn-master":(color,x,y,z, piece_code, game_id, owner, is_alive) => {
+    "pawn-master":(color,x,y,z, piece_code, game_id, owner, is_alive,rotation) => {
       const master = new THREE.Group();
-      const hitboxGeometry = new THREE.ConeGeometry(0.4,2,32);
+      const hitboxGeometry = new THREE.BoxGeometry(0.5,1.65,0.5);
       const hitboxMaterial = new THREE.MeshBasicMaterial({
         visible: true,
         wireframe: true
       });
       const hitbox = new THREE.Mesh(hitboxGeometry,hitboxMaterial);
       master.add(hitbox);
-      const masterPawnGeometry = new THREE.ConeGeometry(0.3,2,32);
       const masterPawnMaterial = new THREE.MeshStandardMaterial({
           color: color,
           side: THREE.DoubleSide
       });
+      /*
+      const masterPawnGeometry = new THREE.ConeGeometry(0.3,2,32);
       const masterPawn = new THREE.Mesh(masterPawnGeometry, masterPawnMaterial);
       masterPawn.castShadow = true;
       master.add(masterPawn);
+      */
+      if(masterTemplate){
+        const masterPawnGeometry = masterTemplate.clone(true);
+        masterPawnGeometry.rotateX(-Math.PI/2);
+        masterPawnGeometry.rotateZ(rotation);
+        masterPawnGeometry.position.y = -0.5;
+        masterPawnGeometry.scale.setScalar(0.02);
+        masterPawnGeometry.traverse((child) => {
+          if(child.isMesh){
+            child.material = masterPawnMaterial;
+            child.castShadow = true;
+          }
+        });
+        master.add(masterPawnGeometry);
+      }
+
       master.position.set(x,y,z);
       master.userData = {
           id: "pawn-master",
@@ -33,23 +67,42 @@ const pieces = {
       };
       return master;
     },
-    "pawn-student":(color,x,y,z, piece_code, game_id, owner, is_alive) => {
+    "pawn-student":(color,x,y,z, piece_code, game_id, owner, is_alive,rotation) => {
       const student = new THREE.Group();
-      const hitboxGeometry = new THREE.ConeGeometry(0.4,1,32);
+      const hitboxGeometry = new THREE.BoxGeometry(0.5,1,0.5);
       const hitboxMaterial = new THREE.MeshBasicMaterial({
         visible: true,
         wireframe: true
       });
       const hitbox = new THREE.Mesh(hitboxGeometry,hitboxMaterial);
       student.add(hitbox);
-      const studentPawnGeometry = new THREE.ConeGeometry(0.3,1,32);
+
       const studentPawnMaterial = new THREE.MeshStandardMaterial({
           color: color,
           side: THREE.DoubleSide
       });
+
+      /*
+      const studentPawnGeometry = new THREE.ConeGeometry(0.3,1,32);
       const studentPawn = new THREE.Mesh(studentPawnGeometry, studentPawnMaterial);
       studentPawn.castShadow = true;
       student.add(studentPawn);
+      */
+      if(studentTemplate){
+        const studentPawnGeometry = studentTemplate.clone(true);
+        studentPawnGeometry.rotateX(-Math.PI/2);
+        studentPawnGeometry.rotateZ(rotation);
+        studentPawnGeometry.position.y = -0.5;
+        studentPawnGeometry.scale.setScalar(0.02);
+        studentPawnGeometry.traverse((child) => {
+          if(child.isMesh){
+            child.material = studentPawnMaterial;
+            child.castShadow = true;
+          }
+        });
+        student.add(studentPawnGeometry);
+      }
+
       student.position.set(x,y,z);
       student.userData = {
           id: "pawn-student",
@@ -67,9 +120,9 @@ const pieces = {
     }
 };
 
-export function createPieces(assetId,color,x,y,z, piece_code, game_id, owner, is_alive){
+export function createPieces(assetId,color,x,y,z, piece_code, game_id, owner, is_alive, rotation){
   if(assetId in pieces){
-    return pieces[assetId](color,x,y,z,piece_code, game_id, owner, is_alive);
+    return pieces[assetId](color,x,y,z,piece_code, game_id, owner, is_alive,rotation);
   }
   else{
     console.warn("Not a piece of the game");

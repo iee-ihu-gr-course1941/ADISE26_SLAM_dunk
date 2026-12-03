@@ -30,6 +30,10 @@ function createScene(){
         RED: "#C41E3A", //Red player piece color
         BLUE: "#1565C0", //Blue player piece color
     };
+    const PAWNS_ROTATION = {
+        RED: ((3 * Math.PI)/2),
+        BLUE: -((3 * Math.PI)/2)
+    }
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
     const draggables = []; //Set gia ta pionia pou einai paralhla kai draggable
@@ -38,8 +42,12 @@ function createScene(){
       2: PAWNS_COLOR.BLUE, //Enum gia ta xromata
       1: PAWNS_COLOR.RED
     }
+    const ROTATION = {
+      2: {master: Math.PI, student: ((2.3*Math.PI))},
+      1: {master: 0, student: -((0.7*Math.PI))}
+    }
     const PAWN_TYPES = {
-      master: {name: 'master',height: 1, factoryName: "pawn-master"},
+      master: {name: 'master',height: 0.5, factoryName: "pawn-master"},
       student: {name: 'student', height: 0.5, factoryName: "pawn-student"}
     }
     let data = null;
@@ -147,7 +155,8 @@ function createScene(){
           const is_alive = piece.is_alive;
           const model = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.factoryName : PAWN_TYPES.student.factoryName;
           const piece_y = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.height : PAWN_TYPES.student.height;
-          const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
+          const rotation = ROTATION[piece.owner][piece.type];
+          const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive,rotation);
           pieces.add(pawn.userData.piece_code);
           draggables.push(pawn);
           scene.add(pawn);
