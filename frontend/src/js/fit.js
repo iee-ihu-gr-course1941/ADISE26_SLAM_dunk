@@ -8,7 +8,7 @@ function collectImages() {
 }
 let images = collectImages();
 //Selides pou den tha efarmostei to fit
-const noFitPages = ["/game","/lobbies"];
+const noFitPages = ["/game","/lobbies","/profile"];
 
 function fit() {
   if (!window.innerWidth || !window.innerHeight) return;

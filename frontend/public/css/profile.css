@@ -15,15 +15,11 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
+  overflow: hidden;
 }
 
 a.prototype-link {
@@ -32,30 +28,36 @@ a.prototype-link {
   display: contents;
 }
 
-.background-2 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  /*προσθηκη position, size και gradient απο το figma*/
+.profile-1 {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(280px, 450px) 1fr;
+  grid-template-areas:
+    "back    heading"
+    "stats   username"
+    "stats   winpct"
+    "stats   elo";
+  gap: 24px 32px;
+  padding: 40px;
+  align-items: start;
+  background: linear-gradient(to bottom, rgba(204, 125, 0, 1), rgba(255, 240, 152, 1));
+}
+
+.tree-branch-onitama-3,
+.temple-with-branches-4,
+.tree-with-braches-5,
+.tree-branch-right-6 {
   position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  background: linear-gradient(
-    to bottom,
-    rgba(204, 125, 0, 1),
-    rgba(255, 240, 152, 1)
-  );
+  pointer-events: none;
+  z-index: 0;
 }
 
 .tree-branch-onitama-3 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
   opacity: 0.5;
-  /*προσθηκη position και size απο το figma (το plug in ειχε width:100% και height:auto)*/
-  position: absolute;
   left: 639px;
   top: 31px;
   width: 688px;
@@ -64,11 +66,7 @@ a.prototype-link {
 }
 
 .temple-with-branches-4 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
   opacity: 1;
-  position: absolute;
   left: 0px;
   top: -103px;
   width: 668px;
@@ -77,12 +75,7 @@ a.prototype-link {
 }
 
 .tree-with-braches-5 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  opacity: 0.5;
-  /*προσθηκη position και size απο το figma (το plug in ειχε width:100% και height:auto)*/
-  position: absolute;
+  opacity: 1;
   left: 1012px;
   top: 310px;
   width: 1028px;
@@ -91,12 +84,7 @@ a.prototype-link {
 }
 
 .tree-branch-right-6 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  opacity: 0.699999988079071;
-  /*προσθηκη position και size απο το figma (το plug in ειχε width:100% και height:auto)*/
-  position: absolute;
+  opacity: 1;
   left: 1207px;
   top: -353px;
   width: 903px;
@@ -124,191 +112,141 @@ a.prototype-link {
 }
 
 .player-stats-div {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
+  grid-area: stats;
+  position: relative;
   border: 1px solid rgba(60, 30, 0, 0.6);
-  /*προσθηκη position, size και gradient απο το figma*/
-  position: absolute;
-  left: 450px;
-  top: 330px;
-  width: 450px;
-  height: 450px;
+  width: 100%;
+  min-height: 450px;
   border-radius: 20px;
-  background: linear-gradient(
-    to bottom,
-    rgba(213, 101, 2, 1),
-    rgba(197, 135, 0, 1));
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
   box-shadow:
     0 12px 32px rgba(0, 0, 0, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
   backdrop-filter: blur(2px);
+  padding: 24px;
+  z-index: 1;
 }
 
 .player-stats-heading {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
   font-family: var(--font-family-inter);
   font-weight: normal;
-  font-size: 55px;
-  text-decoration: none;
-  text-transform: none;
+  font-size: 48px;
   color: var(--text-black);
-  /*προσθηκη position, width και white-space*/
-  position: absolute;
-  left: 20px;
-  top: 10px;
-  width: 586px;
+  margin-bottom: 20px;
+}
+
+.wins-text,
+.losses-text,
+.draws-text {
+  font-family: var(--font-family-inter);
+  font-weight: normal;
+  font-size: 36px;
+  white-space: nowrap;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  width: fit-content;
+  margin-bottom: 14px;
+}
+
+.wins-text   { color: #00b86b; }
+.losses-text { color: #ff224e; }
+.draws-text  { color: #ffa116; }
+
+.elo-div {
+  grid-area: elo;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  border: 1px solid rgba(60, 30, 0, 0.6);
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
+  border-radius: 12px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(2px);
+  padding: 20px;
+  z-index: 1;
+}
+
+.elo-heading {
+  font-family: var(--font-family-inter);
+  font-weight: 400;
+  font-size: 42px;
+  color: var(--text-black);
   white-space: nowrap;
 }
 
-.wins-text {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
-  font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 40px;
-  text-decoration: none;
-  text-transform: none;
-  color: #00b86b;
-  /*προσθηκη position, width και white-space*/
-  position: absolute;
-  left: 20px;
-  top: 90px;
-  width: 250px;
-  white-space: nowrap;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
-  padding: 6px 14px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
-}
-
-.losses-text {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
-  font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 40px;
-  text-decoration: none;
-  text-transform: none;
-  color: #ff224e;
-  /*προσθηκη position, width και white-space*/
-  position: absolute;
-  left: 20px;
-  top: 160px;
-  width: 250px;
-  white-space: nowrap;
-  padding: 6px 14px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
-}
 
 .elo-text {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
   font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 40px;
-  text-decoration: none;
-  text-transform: none;
+  font-size: 56px;
   color: #3b82f6;
-  /*προσθηκη position, width και white-space*/
-  position: absolute;
-  left: 20px;
-  top: 90px;
-  width: 250px;
-  white-space: nowrap;
   padding: 6px 14px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+}
+
+.win-percentage-div {
+  grid-area: winpct;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 200px;
+  border: 1px solid rgba(60, 30, 0, 0.6);
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
+  border-radius: 12px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(2px);
+  padding: 20px;
+  z-index: 1;
+}
+
+.win-percentage-heading {
+  font-family: var(--font-family-inter);
+  font-weight: 400;
+  font-size: 42px;
+  color: var(--text-black);
+  white-space: nowrap;
 }
 
 .win-percentage-text {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
   font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 40px;
-  text-decoration: none;
-  text-transform: none;
+  font-size: 56px;
   color: #9968f5;
-  /*προσθηκη position, width και white-space*/
-  position: absolute;
-  left: 20px;
-  top: 90px;
-  width: 400px;
-  white-space: nowrap;
   padding: 6px 14px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
-}
-
-.draws-text {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
-  font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 40px;
-  text-decoration: none;
-  text-transform: none;
-  color: #ffa116;
-  /*προσθηκη position, width και white-space*/
-  position: absolute;
-  left: 20px;
-  top: 230px;
-  width: 250px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
   white-space: nowrap;
-  padding: 6px 14px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
 }
 
 .profile-heading-div {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  text-align: left;
+  grid-area: heading;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.profile-header {
   font-family: var(--font-family-inter);
   font-weight: 700;
   font-size: 55px;
-  text-decoration: none;
-  text-transform: none;
   color: var(--text-black);
-  /*προσθηκη position, width και white-space*/
-  position: absolute;
-  left: 800px;
-  top: 40px;
-  width: 725px;
   white-space: nowrap;
 }
 
-.profile-1 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  /*fixed μεγεθος καμβα 1920x1080 (position, width, height, overflow)*/
-  position: relative;
-  width: 1920px;
-  height: 1080px;
-  overflow: hidden;
-}
 
 .elo-div {
   position: absolute;
@@ -337,51 +275,36 @@ a.prototype-link {
   backdrop-filter: blur(2px);
 }
 
-#profile-full_name{
-  font-size: 25px;
-  position: absolute;
-  left: -55px;
-  top: 80px;
-}
-
-#profile-username{
-  position: absolute;
-  left: 0px;
-  top: 0px;
-}
-
-#iee-id{
-  position: absolute;
-  font-size: 25px;
-  left: 260px;
-  top: 80px
-}
-
-.win-percentage-div {
-  position: absolute;
-  left: 950px;
-  top: 330px;
-  width: 500px;
-  height: 200px;
+.profile-username-div {
+  grid-area: username;
   display: flex;
   align-items: center;
-  justify-content: center;
-   border: 1px solid rgba(60, 30, 0, 0.6);
-  background: linear-gradient(
-    to bottom,
-    rgba(213, 101, 2, 1),
-    rgba(197, 135, 0, 1)
-  );
+  z-index: 1;
+}
+
+.username-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px;
   font-family: var(--font-family-inter);
-  font-size: 56px;
+  font-weight: 700;
+  font-size: 48px;
+}
+
+#profile-username {
+  font-size: 64px;
   color: var(--text-black);
-  text-decoration: none;
-  cursor: pointer;
-  border-radius: 12px; 
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(2px);
+}
+
+#profile-full_name {
+  font-size: 25px;
+  color: var(--text-black);
+}
+
+#iee-id {
+  font-size: 25px;
+  color: var(--text-black);
 }
 
 .elo-heading,.win-percentage-heading{
@@ -392,33 +315,22 @@ a.prototype-link {
   position: absolute;
 }
 
-
-/*ΑΛΛΑΓΗ κουμπι επιστροφης κατω απο το πλαισιο, με το ιδιο στυλ με τα κουμπια της αρχικης*/
 .profile-back-button {
-  position: absolute;
-  left: 20px;
-  top: 20px;
-  width: 300px;
-  height: 110px;
+  grid-area: back;
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 90px;
   border: 1px solid rgba(0, 0, 0, 1);
-  background: linear-gradient(
-    to bottom,
-    rgba(213, 101, 2, 1),
-    rgba(197, 135, 0, 1)
-  );
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
   font-family: var(--font-family-inter);
-  font-size: 56px;
-  color: var(--text-black);
-  text-decoration: none;
-  cursor: pointer;
-  border-radius: 12px; 
+  font-size: 40px;
+  border-radius: 12px;
   box-shadow:
     0 6px 16px rgba(0, 0, 0, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  z-index: 1;
 }
 
 .profile-back-button:hover {
@@ -428,33 +340,59 @@ a.prototype-link {
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
+
 .profile-back-button a {
   text-decoration: none;
   color: black;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/*μεταφορα των @media sections εκτος του .about-1 που τα τοποθετησε το plug in (πλεον σωστη εμφανιση της σελιδας με αναλογο padding σε καθε παρθυρο)*/
-@media (max-width: 1440px) {
+@media (max-width: 1200px) {
   .profile-1 {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding: 32px 24px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "back"
+      "heading"
+      "username"
+      "stats"
+      "winpct"
+      "elo";
   }
 }
 
 @media (max-width: 768px) {
   .profile-1 {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding: 20px 16px;
+    gap: 16px;
   }
+  .profile-back-button {
+    height: 70px;
+    font-size: 30px;
+  }
+  .profile-header {
+    font-size: 36px;
+  }
+  .username-text {
+    justify-content: center;
+    text-align: center;
+  }
+  #profile-username { font-size: 48px; }
+  .player-stats-heading { font-size: 36px; }
+  .wins-text, .losses-text, .draws-text { font-size: 28px; }
+  .win-percentage-heading, .elo-heading { font-size: 32px; }
+  .win-percentage-text, .elo-text { font-size: 42px; }
 }
 
-.error{
+.error {
   font-weight: 800;
-  position: absolute;
   font-size: 25px;
-  left: 475px;
-  top: 250px;
-  width: 50%;
+  width: 100%;
+  max-width: 600px;
   background-color: #c62828;
   backdrop-filter: blur(3px);
   color: white;
@@ -462,6 +400,8 @@ a.prototype-link {
   border-radius: 16px;
   display: flex;
   justify-content: center;
-  font-size: 25px;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  justify-self: center;
+  grid-column: 1 / -1;
+  z-index: 1;
 }
