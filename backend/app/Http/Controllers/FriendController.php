@@ -107,7 +107,7 @@ class FriendController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            if($outgoing !== null && $outgoing->status === 'accepted'){
+            if(($outgoing !== null && $outgoing->status === 'accepted') || ($incoming !== null && $incoming->status === 'accepted')){
                 abort(409, 'You are already friends with this user');
             }
 
@@ -121,6 +121,11 @@ class FriendController extends Controller
 
             if($incoming !== null && $incoming->status === 'pending'){
                 abort(409, 'This user has already sent you a friend request');
+            }
+
+            // Delete rejected stale requests
+            if($incoming !== null && $incoming->status === 'rejected'){
+                $incoming->delete();
             }
 
             //reuse only an outgoing rejected request
@@ -143,6 +148,7 @@ class FriendController extends Controller
                 ],201);
         }, 3);
     }
+
     //get the authenticated user id
     private function getAuthenticatedUserId(Request $request): int
     {
