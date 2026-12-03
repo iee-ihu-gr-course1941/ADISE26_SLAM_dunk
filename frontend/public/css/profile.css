@@ -1,9 +1,9 @@
 
 :root {
-  --font-family-inter: "Inter", sans-serif;
-  --text-black: rgba(20, 12, 0, 1);
-  --card-bg: rgba(255, 255, 255, 0.1);
-  --card-border: rgba(0, 0, 0, 0.15);
+ --font-family-inter: "Inter", sans-serif;
+  --text-black: #1a0b00; 
+  --text-muted: rgba(26, 11, 0, 1);
+  --card-border: rgba(60, 30, 0, 0.25);
 }
 
 .text-black {
@@ -27,12 +27,17 @@ html, body {
   position: relative;
   width: 100vw;
   min-height: 100vh;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "back    heading"
+    "username username"
+    "grid    grid";
+  gap: 24px 32px;
+  padding: 40px 10%;
+  align-items: start;
   background: linear-gradient(to bottom, rgba(204, 125, 0, 1), rgba(255, 240, 152, 1));
+  z-index: 1;
 }
 
 .profile-1 {
@@ -43,15 +48,36 @@ html, body {
 .temple-with-branches-4,
 .tree-with-braches-5,
 .tree-branch-right-6 {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
+  position: absolute;      
+  pointer-events: none;    
+  z-index: 0;             
+  opacity: 1;
 }
 
-.tree-branch-onitama-3 { opacity: 0.5; left: 639px; top: 31px; width: 688px; height: 596px; }
-.temple-with-branches-4 { opacity: 1; left: 0; top: -103px; width: 668px; height: 1192px; }
-.tree-with-braches-5 { opacity: 1; left: 1012px; top: 310px; width: 1028px; height: 779px; }
-.tree-branch-right-6 { opacity: 1; left: 1207px; top: -353px; width: 903px; height: 1012px; }
+.tree-branch-onitama-3 { 
+  left: 33.28vw;
+  top: 2.87vh;
+  width: 35.83vw;
+  height: 55.18vh; 
+}
+.temple-with-branches-4 {
+  left: 0;
+  top: -9.54vh;
+  width: 34.79vw;
+  height: 110.37vh;
+}
+.tree-with-braches-5 {
+  right: 0;
+  bottom: 0;
+  width: 54vw;
+  height: auto;
+}
+.tree-branch-right-6 { 
+  left: 62.86vw;
+  top: -32.68vh;
+  width: 47.03vw;
+  height: 93.70vh;
+}
 
 .username-text {
   flex-grow: 0;
@@ -72,281 +98,235 @@ html, body {
   white-space: nowrap;
 }
 
-.player-stats-div {
-  grid-area: stats;
-  position: relative;
-  border: 1px solid rgba(60, 30, 0, 0.6);
-  width: 100%;
-  min-height: 450px;
-  border-radius: 20px;
-  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(2px);
+.player-stats-div,
+.elo-div,
+.win-percentage-div {
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 0.85), rgba(197, 135, 0, 0.85));
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
   padding: 24px;
-  z-index: 1;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.4); 
+}
+
+.player-stats-div {
+  height: 100%;
 }
 
 .player-stats-heading {
   font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 48px;
+  font-weight: 600;
+  font-size: 22px;
   color: var(--text-black);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
+
 
 .wins-text,
 .losses-text,
 .draws-text {
   font-family: var(--font-family-inter);
-  font-weight: normal;
-  font-size: 36px;
-  white-space: nowrap;
-  padding: 8px 16px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  width: fit-content;
-  margin-bottom: 14px;
-}
-
-.wins-text   { color: #00b86b; }
-.losses-text { color: #ff224e; }
-.draws-text  { color: #ffa116; }
-
-.elo-div {
-  grid-area: elo;
+  font-size: 18px;
+  font-weight: 500;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 180px;
-  border: 1px solid rgba(60, 30, 0, 0.6);
-  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
-  border-radius: 12px;
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(2px);
-  padding: 20px;
-  z-index: 1;
-}
-
-.elo-heading {
-  font-family: var(--font-family-inter);
-  font-weight: 400;
-  font-size: 42px;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  margin-bottom: 12px;
   color: var(--text-black);
-  white-space: nowrap;
 }
 
+.wins-text #profile-wins { color: #00b86b; font-weight: 700; font-size: 20px; }
+.losses-text #profile-losses { color: #ff224e; font-weight: 700; font-size: 20px; }
+.draws-text #profile-draws { color: #ffa116; font-weight: 700; font-size: 20px; }
 
-.elo-text {
-  font-family: var(--font-family-inter);
-  font-size: 56px;
-  color: #3b82f6;
-  padding: 6px 14px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  white-space: nowrap;
-}
-
+.elo-div,
 .win-percentage-div {
-  grid-area: winpct;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 200px;
-  border: 1px solid rgba(60, 30, 0, 0.6);
-  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
-  border-radius: 12px;
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(2px);
-  padding: 20px;
-  z-index: 1;
+  align-items: center;
+  min-height: 140px;
 }
 
+
+
+.profile-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.elo-heading,
 .win-percentage-heading {
   font-family: var(--font-family-inter);
-  font-weight: 400;
-  font-size: 42px;
-  color: var(--text-black);
-  white-space: nowrap;
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  position: relative;
+  left: auto;
+  top: auto;
 }
 
+.elo-text,
 .win-percentage-text {
   font-family: var(--font-family-inter);
-  font-size: 56px;
-  color: #9968f5;
-  padding: 6px 14px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  white-space: nowrap;
+  font-size: 48px;
+  font-weight: 800;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
 }
+
+.elo-text { color: #3b82f6; }
+.win-percentage-text { color: #9968f5; }
+
+.elo-text span, 
+.win-percentage-text span {
+  color: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+}
+
 
 .profile-heading-div {
   grid-area: heading;
+  justify-self: center;
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 1;
 }
 
 .profile-header {
   font-family: var(--font-family-inter);
-  font-weight: 700;
-  font-size: 55px;
+  font-weight: 800;
+  font-size: 45px;
   color: var(--text-black);
-  white-space: nowrap;
-}
-
-
-.elo-div {
-  position: absolute;
-  left: 950px;
-  top: 580px;
-  width: 500px;
-  height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-   border: 1px solid rgba(60, 30, 0, 0.6);
-  background: linear-gradient(
-    to bottom,
-    rgba(213, 101, 2, 1),
-    rgba(197, 135, 0, 1)
-  );
-  font-family: var(--font-family-inter);
-  font-size: 56px;
-  color: var(--text-black);
-  text-decoration: none;
-  cursor: pointer;
-  border-radius: 12px; 
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(2px);
 }
 
 .profile-username-div {
   grid-area: username;
-  display: flex;
-  align-items: center;
-  z-index: 1;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  padding-bottom: 24px;
+  margin-bottom: 8px;
 }
 
 .username-text {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 16px;
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
+  text-align: left;
   font-family: var(--font-family-inter);
   font-weight: 700;
-  font-size: 48px;
+  font-size: 64px;
+  text-decoration: none;
+  text-transform: none;
+  color: var(--text-black);
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 #profile-username {
-  font-size: 64px;
+  font-size: 36px;
+  font-weight: 700;
   color: var(--text-black);
 }
 
 #profile-full_name {
   font-size: 25px;
-  color: var(--text-black);
+  font-weight: 800;
+  color: var(--text-muted);
 }
 
 #iee-id {
   font-size: 25px;
-  color: var(--text-black);
+  font-family: monospace;
+  color: var(--text-muted);
 }
 
-.elo-heading,.win-percentage-heading{
-  font-size: 50px;
-  font-weight: 400;
-  left: 20px;
-  top: 10px;
-  position: absolute;
+
+.profile-grid {
+  grid-area: grid;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+  z-index: 10;
 }
 
 .profile-back-button {
   grid-area: back;
+  justify-self: start;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 90px;
-  border: 1px solid rgba(0, 0, 0, 1);
-  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
-  font-family: var(--font-family-inter);
-  font-size: 40px;
-  border-radius: 12px;
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
-  z-index: 1;
 }
-
-.profile-back-button:hover {
-  filter: brightness(1.1);
-  box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
 
 .profile-back-button a {
   text-decoration: none;
-  color: black;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: var(--text-black);
+  font-family: var(--font-family-inter);
+  font-weight: 700;
+  font-size: 25px;
+  padding: 10px 20px;
+  z-index: 2;
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
-@media (max-width: 1200px) {
+.profile-back-button a:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
   .profile-1 {
-    padding: 32px 24px;
+    padding: 30px 20px;
     grid-template-columns: 1fr;
     grid-template-areas:
       "back"
       "heading"
       "username"
-      "stats"
-      "winpct"
-      "elo";
+      "grid";
+  }
+
+  .profile-heading-div {
+    justify-self: start;
+    margin-top: 16px;
+  }
+  
+  .profile-back-button {
+    justify-self: start;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-cards {
+    flex-direction: row;
+  }
+  
+  .elo-div, .win-percentage-div {
+    flex: 1;
   }
 }
 
-@media (max-width: 768px) {
-  .profile-1 {
-    padding: 20px 16px;
-    gap: 16px;
+@media (max-width: 600px) {
+  .profile-cards {
+    flex-direction: column;
   }
-  .profile-back-button {
-    height: 70px;
-    font-size: 30px;
-  }
-  .profile-header {
-    font-size: 36px;
-  }
-  .username-text {
-    justify-content: center;
-    text-align: center;
-  }
-  #profile-username { font-size: 48px; }
-  .player-stats-heading { font-size: 36px; }
-  .wins-text, .losses-text, .draws-text { font-size: 28px; }
-  .win-percentage-heading, .elo-heading { font-size: 32px; }
-  .win-percentage-text, .elo-text { font-size: 42px; }
+
+  #profile-username { font-size: 28px; }
+  .profile-header { font-size: 32px; }
+  .elo-text, .win-percentage-text { font-size: 36px; }
 }
 
 .error {
