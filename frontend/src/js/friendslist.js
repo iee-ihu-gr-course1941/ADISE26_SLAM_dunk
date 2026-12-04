@@ -92,6 +92,7 @@ function removeFriend(friendUserId){
     accepts: "application/json",
     method: 'DELETE',
     credentials: 'include',
+    success: getAllFriends,
     error: show_error_message
   });
 }
@@ -122,6 +123,7 @@ function createNewFriendsListItem(item){
   inviteButton.textContent = "Invite";
   const removeButton = document.createElement("button");
   removeButton.textContent = "Remove";
+  removeButton.addEventListener("click",() => removeFriend(item.id));
   buttonsRow.append(inviteButton,removeButton);
   friendBox.append(friendUsername,buttonsRow);
   return friendBox;
