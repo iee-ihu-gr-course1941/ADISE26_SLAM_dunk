@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
-import { movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
+import { getGameStatus, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
@@ -103,6 +103,7 @@ function createScene(){
     //μουσικη background και ηχοι
     const sounds = createSounds(camera, ASSETS + "audios/background-music.mp3");
     const cardFlipSound = createSoundEffect(sounds, ASSETS + "audios/card-flip.mp3");
+    const cardExchangeSound = createSoundEffect(sounds, ASSETS + "audios/card-exchange.mp3"); //ΠΡΟΣΘΗΚΗ: ηχος οταν αλλαζουν θεση οι καρτες
 
     //η εικονα του board πανω στα μπλοκ
     const boardTexture = new THREE.TextureLoader().load(ASSETS + "textures/board.jpg");
@@ -133,26 +134,79 @@ function createScene(){
     const playerCards = { 1: [], 2: [] };
     let selectedCard = null;
 
+    let gameCards = []; //ΠΡΟΣΘΗΚΗ: οι 5 καρτες που ειναι τωρα στη σκηνη, για να τις σβηνουμε οταν ξαναζωγραφιζουμε
+    let listening = false; //ΠΡΟΣΘΗΚΗ: αν εχουν μπει ηδη τα listeners, για να μην μπουν δυο φορες
+
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
       startGameButton.disabled = true;
-      data = await startGame();
+      //ΠΡΟΣΘΗΚΗ: τα πιονια και οι καρτες ζωγραφιζονται πλεον απο την drawGame (πιο κατω)
+      const result = await startGame();
+      drawGame(result);
+      startListening();
+    }
+
+    //ΠΡΟΣΘΗΚΗ: στο refresh: αν το game ειναι ηδη in progress το φορτωνουμε χωρις start
+    async function loadExistingGame(){
+      const existing = await getGameStatus();
+      if(!existing || !existing.game || existing.game.status !== "in_progress"){
+        return;
+      }
+      startGameButton.removeEventListener("click",handleStartGame);
+      startGameButton.disabled = true;
+      drawGame(existing);
+      startListening();
+    }
+
+    //ΠΡΟΣΘΗΚΗ: ζωγραφιζει ξανα πιονια, καρτες και σειρα απο τα δεδομενα του backend
+    //ΠΡΟΣΘΗΚΗ: καλειται απο start, refresh και απο το polling
+    function drawGame(newData){
+      if(!newData || !newData.game){
+        return;
+      }
+      const oldNeutralCard = data && data.game.neutral_card_id; //ΠΡΟΣΘΗΚΗ: για να καταλαβουμε οτι αλλαξαν οι καρτες
+      data = newData;
       playingCurrently = data.game.current_turn;
       renderResult(data);
-        for(const piece of Object.values(data.game.pieces)){
-          const colorForPlayer = COLOR[piece.owner];
-          const piece_code = piece.piece_code;
-          const piece_owner = piece.owner;
-          const game_id = piece.game_id;
-          const is_alive = piece.is_alive;
-          const model = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.factoryName : PAWN_TYPES.student.factoryName;
-          const piece_y = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.height : PAWN_TYPES.student.height;
-          const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
-          pieces.add(pawn.userData.piece_code);
-          draggables.push(pawn);
-          scene.add(pawn);
+      //ΠΡΟΣΘΗΚΗ: σβηνουμε ολα τα πιονια και τα ξαναφτιαχνουμε (τα φαγωμενα δεν ξαναμπαινουν)
+      for(const pawn of draggables){
+        scene.remove(pawn);
       }
+      draggables.length = 0;
+      pieces.clear();
+      selected = null;
+      for(const piece of Object.values(data.game.pieces)){
+        if(!piece.is_alive){
+          continue;
+        }
+        const colorForPlayer = COLOR[piece.owner];
+        const piece_code = piece.piece_code;
+        const piece_owner = piece.owner;
+        const game_id = piece.game_id;
+        const is_alive = piece.is_alive;
+        const model = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.factoryName : PAWN_TYPES.student.factoryName;
+        const piece_y = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.height : PAWN_TYPES.student.height;
+        const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
+        pieces.add(pawn.userData.piece_code);
+        draggables.push(pawn);
+        scene.add(pawn);
+      }
+      //ΠΡΟΣΘΗΚΗ: το ιδιο και με τις καρτες
+      scene.remove(...gameCards);
+      selectedCard = null;
       createGameCards(data.game);
+      if(oldNeutralCard && oldNeutralCard !== data.game.neutral_card_id){
+        playSoundEffect(cardExchangeSound);
+      }
+      showLegalMoves();
+    }
+
+    //ΠΡΟΣΘΗΚΗ: τα listeners και το polling μπαινουν μια φορα (ειτε απο start ειτε απο refresh)
+    function startListening(){
+      if(listening){
+        return;
+      }
+      listening = true;
       window.addEventListener("pointerdown",handleSelectItem);//Function gia otan kapoios epilegei to pioni pou thelei na paijei
       //prosoxh prepei na mporei na epilejei mono ta dika tou pionia
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
@@ -160,6 +214,19 @@ function createScene(){
       window.addEventListener("pointerdown",handleSelectCard);//Function gia otan kapoios epilegei thn karta pou thelei na paijei
       //prosoxh prepei na mporei na epilejei mono dikes tou kartes
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
+      setTimeout(pollGame, 2000); //ΠΡΟΣΘΗΚΗ: ξεκιναει το polling
+    }
+
+    //ΠΡΟΣΘΗΚΗ: καθε 2 δευτ. ρωταμε το backend, και αν αλλαξε το game (updated_at) το ξαναζωγραφιζουμε
+    async function pollGame(){
+      if(!canvas.isConnected){ //ΠΡΟΣΘΗΚΗ: φυγαμε απο τη σελιδα, σταματαμε
+        return;
+      }
+      const newData = await getGameStatus();
+      if(newData && newData.game && newData.game.updated_at !== data.game.updated_at){
+        drawGame(newData);
+      }
+      setTimeout(pollGame, 2000);
     }
 
     function handleSelectItem(event){
@@ -193,6 +260,7 @@ function createScene(){
       playerCards[1] = [p1Card1, p1Card2];
       playerCards[2] = [p2Card1, p2Card2];
       scene.add(p1Card1, p1Card2, p2Card1, p2Card2, neutralCard);
+      gameCards = [p1Card1, p1Card2, p2Card1, p2Card2, neutralCard]; //ΠΡΟΣΘΗΚΗ: τις κραταμε για να τις σβηνουμε οταν ξαναζωγραφιζουμε
     }
 
     //highlight στα τετραγωνα που μπορει να παει το πιονι με την καρτα που εχουμε διαλεξει
@@ -270,6 +338,7 @@ function createScene(){
     });
 
     renderloop();
+    loadExistingGame(); //ΠΡΟΣΘΗΚΗ: αν το game τρεχει ηδη (πχ μετα απο refresh) το φορτωνουμε
 }
 
 function renderResult(data){
@@ -278,11 +347,14 @@ function renderResult(data){
   document.getElementById("game-status").textContent = gameStatus;
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
-  const player2 = playingCurrently === data.game.player2_id;
+  //ΠΡΟΣΘΗΚΗ: το current_turn ειναι 1 ή 2 (θεση παικτη), οχι το id του
+  const player2 = playingCurrently === 2;
   const textCurrenltyPlaying = document.getElementById("currently-playing-text");
   const orb = document.getElementById("currently-playing-orb");
   let name = player2 ? data.game.player2_id : data.game.player1_id;
   textCurrenltyPlaying.textContent = "Playing: " + name;
+  //ΠΡΟΣΘΗΚΗ: βγαζουμε το παλιο χρωμα πριν βαλουμε το νεο, γιατι η σειρα αλλαζει
+  orb.classList.remove("banner-color-blue", "banner-color-red");
   if(player2){
     orb.classList.add("banner-color-blue");
   }
