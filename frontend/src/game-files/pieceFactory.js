@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
-console.log(OBJLoader);
 let masterTemplate = null;
 let studentTemplate = null;
 //OBJLoaders edo pano gia na kanoume load obj 3d antikeimena

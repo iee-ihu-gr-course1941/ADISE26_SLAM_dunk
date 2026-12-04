@@ -1,3 +1,4 @@
+import { initFriendslist } from "./friendslist.js";
 const GET_LOBBIES_ENDPOINT = "/api/v1/lobbies"; //get all the lobbies //create a new lobby
 const DELETE_LOBBY_ENDPOINT = "/api/v1/lobbies"; //delete a lobby you own
 
@@ -18,6 +19,7 @@ function initializeLobbies(){
   $("#create-lobby-button").click(createLobby);
   $("#delete-lobby-button").click(deleteLobby);
   backButton = document.getElementById("back");
+  initFriendslist();
   getLobbies();
 }
 

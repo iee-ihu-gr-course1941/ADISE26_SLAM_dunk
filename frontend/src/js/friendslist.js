@@ -1,6 +1,17 @@
 const GET_ALL_FRIENDS_ENDPOINT = "/api/v1/friends";
-const GET_ALL_FRIEND_REQUESTS_ENDPOINT = "/api/v1/friend_requests";
-const SEND_FRIEND_REQUEST_ENDPOINT = "/api/v1/friend_requests";
+const GET_ALL_FRIEND_REQUESTS_ENDPOINT = "/api/v1/friend-requests";
+const SEND_FRIEND_REQUEST_ENDPOINT = "/api/v1/friend-requests";
+
+let requestlist;
+let friendslist;
+export function initFriendslist(){
+  friendslist = document.getElementById("friends-list-ul");
+  if(!friendslist){
+    return;
+  }
+  getAllFriends();
+  getAllFriendRequests();
+}
 
 //Fetcharei olous tous filous tou xrhsth kai dhmiourgei mia list me ta profile kai koumpia gia remove
 function getAllFriends(){
@@ -74,7 +85,7 @@ function cancelOutgoingFriendRequest(id){
   });
 }
 
-//An eisai kakos to patas auto ti na po
+//An eisai kakos to patas auto, ti na po
 function removeFriend(friendUserId){
   $.ajax({
     url: `/api/v1/friends/${friendUserId}`,
@@ -87,3 +98,43 @@ function removeFriend(friendUserId){
 
 //===============================//
 //Logic gia auta apo edo kai kato//
+
+function createFriendsList(data){
+  console.log(data.friends);
+  friendslist.replaceChildren();
+  if(data.length === 0){
+    return;
+  }
+  const createdFriendsList = data.friends.map(function(listItem){
+    return createNewFriendsListItem(listItem);
+  });
+  createdFriendsList.forEach(function(li){
+    friendslist.append(li);
+  });
+}
+
+function createNewFriendsListItem(item){
+  const friendBox = document.createElement("li");
+  const friendUsername = document.createElement("div");
+  friendUsername.textContent = item.username;
+  const buttonsRow = document.createElement("div");
+  const inviteButton = document.createElement("button");
+  inviteButton.textContent = "Invite";
+  const removeButton = document.createElement("button");
+  removeButton.textContent = "Remove";
+  buttonsRow.append(inviteButton,removeButton);
+  friendBox.append(friendUsername,buttonsRow);
+  return friendBox;
+}
+
+function createRequestList(data){
+  if(requestlist.length === 0){
+    return;
+  }
+}
+
+function show_error_message(){
+
+}
+
+initFriendslist();
