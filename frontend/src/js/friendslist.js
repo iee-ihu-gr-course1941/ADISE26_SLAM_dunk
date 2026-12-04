@@ -73,7 +73,7 @@ function cancelOutgoingFriendRequest(id){
   $.ajax({
     url: `/api/v1/friend_requests/${id}`,
     accepts: "application/json",
-    method: 'POST',
+    method: 'DELETE',
     credentials: 'include',
     error: show_error_message
   });
@@ -84,7 +84,7 @@ function removeFriend(friendUserId){
   $.ajax({
     url: `/api/v1/friends/${friendUserId}`,
     accepts: "application/json",
-    method: 'POST',
+    method: 'DELETE',
     credentials: 'include',
     error: show_error_message
   });
