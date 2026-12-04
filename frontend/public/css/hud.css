@@ -189,12 +189,8 @@
 }
 
 .game-settings{
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0.15rem;
+  flex: 1; 
+  text-align: left;
 }
 
 .game-mode{
@@ -225,8 +221,20 @@
   flex: 1;
   display: flex;
   align-items: center;
+  justify-content: flex-start; 
   gap: 1.25rem;
   min-width: 0;
+}
+
+#currently-playing.currently-playing{
+  font-family: system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  gap: 0.75rem;
+  font-size: 20px;
+  flex: 2; 
+  padding: 0 2rem;
 }
 
 #utility-hud{
@@ -246,6 +254,18 @@
   border-radius: 0 0 0.75rem 0.75rem;
   z-index: 0;
   overflow: visible;
+}
+
+.in_progress{
+  color: #f5b942;
+}
+
+.waiting{
+  color: #a0a0a8;
+}
+
+.finished{
+  color: #43a047;
 }
 
 @media (max-width: 640px){

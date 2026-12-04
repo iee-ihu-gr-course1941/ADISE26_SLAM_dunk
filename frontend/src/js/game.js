@@ -30,6 +30,10 @@ function createScene(){
         RED: "#C41E3A", //Red player piece color
         BLUE: "#1565C0", //Blue player piece color
     };
+    const PAWNS_ROTATION = {
+        RED: ((3 * Math.PI)/2),
+        BLUE: -((3 * Math.PI)/2)
+    }
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
     const draggables = []; //Set gia ta pionia pou einai paralhla kai draggable
@@ -38,8 +42,12 @@ function createScene(){
       2: PAWNS_COLOR.BLUE, //Enum gia ta xromata
       1: PAWNS_COLOR.RED
     }
+    const ROTATION = {
+      2: {master: Math.PI, student: ((2.3*Math.PI))},
+      1: {master: 0, student: -((0.7*Math.PI))}
+    }
     const PAWN_TYPES = {
-      master: {name: 'master',height: 1, factoryName: "pawn-master"},
+      master: {name: 'master',height: 0.5, factoryName: "pawn-master"},
       student: {name: 'student', height: 0.5, factoryName: "pawn-student"}
     }
     let data = null;
@@ -104,6 +112,8 @@ function createScene(){
     const sounds = createSounds(camera, ASSETS + "audios/background-music.mp3");
     const cardFlipSound = createSoundEffect(sounds, ASSETS + "audios/card-flip.mp3");
     const cardExchangeSound = createSoundEffect(sounds, ASSETS + "audios/card-exchange.mp3"); //ΠΡΟΣΘΗΚΗ: ηχος οταν αλλαζουν θεση οι καρτες
+    const gongStartGameSound = createSoundEffect(sounds, ASSETS + "audios/gong-start-game.mp3");
+    const movePawnSound = createSoundEffect(sounds, ASSETS + "audios/pawn-move.mp3");
 
     //η εικονα του board πανω στα μπλοκ
     const boardTexture = new THREE.TextureLoader().load(ASSETS + "textures/board.jpg");
@@ -140,6 +150,7 @@ function createScene(){
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
       startGameButton.disabled = true;
+      playSoundEffect(gongStartGameSound);
       //ΠΡΟΣΘΗΚΗ: τα πιονια και οι καρτες ζωγραφιζονται πλεον απο την drawGame (πιο κατω)
       const result = await startGame();
       drawGame(result);
@@ -186,7 +197,8 @@ function createScene(){
         const is_alive = piece.is_alive;
         const model = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.factoryName : PAWN_TYPES.student.factoryName;
         const piece_y = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.height : PAWN_TYPES.student.height;
-        const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive);
+        const rotation = ROTATION[piece.owner][piece.type];
+        const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive,rotation);
         pieces.add(pawn.userData.piece_code);
         draggables.push(pawn);
         scene.add(pawn);
@@ -230,7 +242,7 @@ function createScene(){
     }
 
     function handleSelectItem(event){
-      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard);
+      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSound);
       showLegalMoves();
     }
 
@@ -313,8 +325,8 @@ function createScene(){
         message: "By clicking this button after the game has already begun you forfeit, meaning you lose the game and your opponent get the win, do you still wish to leave?",
         okText: "Yes",
         cancelText: "Cancel",
-        onOk: () => console.log("ok"),
-        onCancel: () => console.log("cancel"),
+        onOk: () => handleForfeit(),
+        onCancel: () => console.log("canceled"),
       })
     }
 
@@ -341,10 +353,16 @@ function createScene(){
     loadExistingGame(); //ΠΡΟΣΘΗΚΗ: αν το game τρεχει ηδη (πχ μετα απο refresh) το φορτωνουμε
 }
 
+function handleForfeit(){}
+
 function renderResult(data){
   const gameMode = data.game.mode;
   const gameStatus = data.game.status;
-  document.getElementById("game-status").textContent = gameStatus;
+  const status = document.getElementById("game-status");
+  const convertedStatusText = gameStatus.replace("_"," ");
+  status.textContent = convertedStatusText;
+  const classOfGameStatus = decideGameStatusColor(gameStatus);
+  status.classList.add(classOfGameStatus);
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
   //ΠΡΟΣΘΗΚΗ: το current_turn ειναι 1 ή 2 (θεση παικτη), οχι το id του
@@ -363,6 +381,22 @@ function renderResult(data){
   }
   document.getElementById("playerblue-username").innerHTML = data.game.player2_id;
   document.getElementById("playerred-username").innerHTML = data.game.player1_id;
+}
+
+function decideGameStatusColor(status){
+  let styling = '';
+  switch(status){
+    case 'in_progress':
+      styling = 'in_progress';
+      break;
+    case 'waiting':
+      styling = 'waiting';
+      break;
+    case 'finished':
+      styling = 'finished';
+      break;
+  }
+  return styling;
 }
 
 window.createScene = createScene;

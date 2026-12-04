@@ -5,7 +5,10 @@ let listOfLobbies;
 let errorTimeout = null;
 let errorMessage = null;
 let exists;
+let backButton;
 window.initializeLobbies = initializeLobbies;
+const audio = new Audio();
+audio.src = "/audios/user-click.mp3";
 
 function initializeLobbies(){
   listOfLobbies = $("#list-lobbies");
@@ -14,8 +17,10 @@ function initializeLobbies(){
   }
   $("#create-lobby-button").click(createLobby);
   $("#delete-lobby-button").click(deleteLobby);
+  backButton = document.getElementById("back");
   getLobbies();
 }
+
 
 function getLobbies(){
   $.ajax({
@@ -146,7 +151,7 @@ function createLobbyListElement(lobby){
   joinLobbyButton.textContent = "Join";
   joinLobbyButton.classList.add("join-lobby-button");
   //Mexri edo einai apla h dhmiourgeia ton divs
-  $("#joinLobbyButton").on("click", function(){ joinLobby(lobby.id); });
+  joinLobbyButton.addEventListener("click", () => joinLobby(lobby.id));
    //function sto join lobby
    //meso jquery
 
