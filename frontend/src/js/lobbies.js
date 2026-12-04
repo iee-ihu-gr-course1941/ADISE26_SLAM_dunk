@@ -17,7 +17,7 @@ function initializeLobbies(){
   }
   $("#create-lobby-button").click(createLobby);
   $("#delete-lobby-button").click(deleteLobby);
-  $(".back").on("click",playAudio);
+  backButton = document.getElementById("back");
   getLobbies();
 }
 
@@ -167,13 +167,6 @@ function show_message(message){
   noLobbiesMessage.textContent = message;
   noLobbiesMessage.classList.add("no-lobbies");
   listOfLobbies.append(noLobbiesMessage);
-}
-
-function playAudio(e){
-  e.preventDefault();
-  audio.currentTime = 0;
-  audio.play();
-  window.route(e);
 }
 
 initializeLobbies();
