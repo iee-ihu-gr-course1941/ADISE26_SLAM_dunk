@@ -44,9 +44,13 @@ function createLobby(){
     "Content-Type": "application/json",
     data: data,
     credentials: 'include',
-    success: getLobbies,
+    success: navigateToGame,
     error: show_error_message
   });
+}
+
+function navigateToGame(){
+  window.location.href = "/game";
 }
 
 function deleteLobby(){
@@ -102,6 +106,7 @@ function joinLobby(id){
     method: 'POST',
     accepts: "application/json",
     credentials: 'include',
+    success: navigateToGame,
     error: show_error_message
   });
 }

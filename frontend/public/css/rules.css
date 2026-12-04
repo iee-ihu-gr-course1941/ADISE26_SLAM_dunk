@@ -1,0 +1,205 @@
+:root {
+  --font-family-inter: 'Inter', sans-serif;
+  --text-black: rgba(0, 0, 0, 1);
+  --text-muted: rgba(26, 11, 0, 1);
+  --card-border: rgba(60, 30, 0, 0.25);
+  --panel-w: 300px;
+  --gap: 16px;
+  --sidebar-w: 220px;
+  --friends-w: 350px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+
+
+.tree-1,
+.temple-1,
+.tree-3 {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+}
+
+.tree-1 {
+  left: 33.28vw;
+  top: 2.87vh;
+  width: 35.83vw;
+  height: 55.18vh;
+}
+
+.temple-1 {
+  left: 0;
+  top: -9.54vh;
+  width: 34.79vw;
+  height: 110.37vh;
+}
+
+.tree-3 {
+  left: 62.86vw;
+  top: -32.68vh;
+  width: 47.03vw;
+  height: 93.70vh;
+}
+
+#rules-container {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 40px;
+  background: transparent;
+}
+
+#rules-body {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  max-width: 1600px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px 24px;
+  border-radius: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--text-black);
+  gap: 8px;
+}
+
+#rules-body::-webkit-scrollbar {
+  width: 6px;
+}
+#rules-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+}
+#rules-body::-webkit-scrollbar-thumb {
+  background: rgba(60, 30, 0, 0.5);
+  border-radius: 8px;
+}
+
+#rules-body a {
+  text-decoration: none;
+  color: var(--text-black);
+  font-family: var(--font-family-inter);
+  font-weight: 700;
+  font-size: 25px;
+  padding: 10px 20px;
+  z-index: 2;
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.15s ease, filter 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#rules-body a:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+#rules-heading {
+  font-family: var(--font-family-inter);
+  font-weight: 900;
+  font-size: 30px;
+  color: var(--text-black);
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+
+#components {
+  list-style-type: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  padding: 8px 14px;
+  border-radius: 10px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+#components li {
+  font-family: var(--font-family-inter);
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-black);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+#how-to-play {
+  font-family: var(--font-family-inter);
+  font-size: 20px;
+  line-height: 1.2;
+  white-space: pre-line;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  padding: 10px 14px;
+  border-radius: 10px;
+  width: 100%;
+  color: var(--text-black);
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+}
+
+#how-to-win {
+  font-family: var(--font-family-inter);
+  font-size: 20px;
+  line-height: 1.2;
+  white-space: pre-line;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  padding: 10px 14px;
+  border-radius: 10px;
+  width: 100%;
+  color: var(--text-black);
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+}

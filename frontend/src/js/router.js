@@ -14,6 +14,7 @@ const routes = {
   "/leaderboard": "/pages/leaderboard.html",
   "/game": "/pages/game.html",
   "/menu": "/pages/menu.html",
+  "/rules": "/pages/rules.html"
 };
 
 const handleLocation = async () => {
