@@ -1,11 +1,6 @@
 const GET_ALL_FRIENDS_ENDPOINT = "/api/v1/friends";
 const GET_ALL_FRIEND_REQUESTS_ENDPOINT = "/api/v1/friend_requests";
 const SEND_FRIEND_REQUEST_ENDPOINT = "/api/v1/friend_requests";
-const ACCEPT_FRIEND_REQUEST_ENDPOINT = "/api/v1/friend_requests/{requestId}/accept";
-const REJECT_FRIEND_REQUEST_ENDPOINT = "/api/v1/friend_requests/{requestId}/reject";
-const CANCEL_FRIEND_REQUEST_ENDPOINT = "/api/v1/friend_requests/{id}";
-const REMOVE_FRIEND_REQUEST_ENDPOINT = "/api/v1/friends/{friendUserId}";
-
 
 //Fetcharei olous tous filous tou xrhsth kai dhmiourgei mia list me ta profile kai koumpia gia remove
 function getAllFriends(){
