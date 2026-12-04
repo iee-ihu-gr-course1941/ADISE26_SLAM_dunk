@@ -5,7 +5,10 @@ let listOfLobbies;
 let errorTimeout = null;
 let errorMessage = null;
 let exists;
+let backButton;
 window.initializeLobbies = initializeLobbies;
+const audio = new Audio();
+audio.src = "/audios/user-click.mp3";
 
 function initializeLobbies(){
   listOfLobbies = $("#list-lobbies");
@@ -14,6 +17,7 @@ function initializeLobbies(){
   }
   $("#create-lobby-button").click(createLobby);
   $("#delete-lobby-button").click(deleteLobby);
+  $(".back").on("click",playAudio);
   getLobbies();
 }
 
@@ -163,6 +167,13 @@ function show_message(message){
   noLobbiesMessage.textContent = message;
   noLobbiesMessage.classList.add("no-lobbies");
   listOfLobbies.append(noLobbiesMessage);
+}
+
+function playAudio(e){
+  e.preventDefault();
+  audio.currentTime = 0;
+  audio.play();
+  window.route(e);
 }
 
 initializeLobbies();
