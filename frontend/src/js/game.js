@@ -257,8 +257,8 @@ function createScene(){
         message: "By clicking this button after the game has already begun you forfeit, meaning you lose the game and your opponent get the win, do you still wish to leave?",
         okText: "Yes",
         cancelText: "Cancel",
-        onOk: () => console.log("ok"),
-        onCancel: () => console.log("cancel"),
+        onOk: () => handleForfeit(),
+        onCancel: () => console.log("canceled"),
       })
     }
 
@@ -283,6 +283,8 @@ function createScene(){
 
     renderloop();
 }
+
+function handleForfeit(){}
 
 function renderResult(data){
   const gameMode = data.game.mode;
