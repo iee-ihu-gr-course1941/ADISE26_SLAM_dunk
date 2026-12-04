@@ -9,7 +9,10 @@ let elo; // metablhth gia to elo apo to response tou server
 let username; // metablhth gia to username tou xrhsth sto apps
 let full_name; // metablhth gia to plhrh onoma tou xrhsth sto apps
 let iee_id; // metablhth gia to iee_id tou xrhsth sto apps
+let backButton;
 window.initializePlayerProfile = initializePlayerProfile;
+const audio = new Audio();
+audio.src = "/audios/user-click.mp3";
 
 //Logos pou janastelno get gia to player profile info
 //Epeidh ta data (px to token kai to username) ta apothikeuoume arxika sto session storage
@@ -29,7 +32,16 @@ function initializePlayerProfile() {
   draws = document.getElementById("profile-draws"); //html id for draws text
   full_name = document.getElementById("profile-full_name"); //html id for full_name text
   iee_id = document.getElementById("iee-id"); //html id for iee_id text
+  backButton = document.getElementById("profile-back-button");
+  backButton.addEventListener("click", playSound);
   getUserInfo();
+}
+
+function playSound(e){
+  e.preventDefault();
+  audio.currentTime = 0;
+  audio.play();
+  window.route(e);
 }
 
 async function getUserInfo() {
