@@ -2,12 +2,17 @@ const LOGOUT_ENDPOINT = "/api/v1/logout"; //συνδεουμε τα κουμπι
 
 window.initMenu = initMenu; //για να μπορει να την καλει ο router οταν φορτωνει την σελιδα menu
 
+//Neo audio object instance gia na paijoume to audio otan patietai ena koumpi sto menu
+const audio = new Audio();
+audio.src = "/audios/user-click.mp3";
+
 export function initMenu() {
   const menu = document.getElementById("main-menu");
   if (!menu) return; //αν δεν ειμαστε στην σελιδα menu σταματαμε
   if (menu.dataset.ready) return; //αν η σελιδα εχει ηδη ξεκινησει δεν ξαναβαζουμε listeners
   menu.dataset.ready = "true";
   menu.querySelectorAll("a.menu-button").forEach((link) => { //τα links (Find Lobby, Profile, Leaderboard) αλλαζουν σελιδα μεσω του router
+    link.addEventListener("click", () => audio.play());
     link.addEventListener("click", window.route);
   });
   document.getElementById("exit-button").addEventListener("click", logout);
