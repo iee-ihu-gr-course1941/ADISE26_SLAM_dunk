@@ -22,7 +22,7 @@ const pieces = {
       const master = new THREE.Group();
       const hitboxGeometry = new THREE.BoxGeometry(0.5,1.65,0.5);
       const hitboxMaterial = new THREE.MeshBasicMaterial({
-        visible: true,
+        visible: false,
         wireframe: true
       });
       const hitbox = new THREE.Mesh(hitboxGeometry,hitboxMaterial);
@@ -31,12 +31,7 @@ const pieces = {
           color: color,
           side: THREE.DoubleSide
       });
-      /*
-      const masterPawnGeometry = new THREE.ConeGeometry(0.3,2,32);
-      const masterPawn = new THREE.Mesh(masterPawnGeometry, masterPawnMaterial);
-      masterPawn.castShadow = true;
-      master.add(masterPawn);
-      */
+     
       if(masterTemplate){
         const masterPawnGeometry = masterTemplate.clone(true);
         masterPawnGeometry.rotateX(-Math.PI/2);
@@ -71,7 +66,7 @@ const pieces = {
       const student = new THREE.Group();
       const hitboxGeometry = new THREE.BoxGeometry(0.5,1,0.5);
       const hitboxMaterial = new THREE.MeshBasicMaterial({
-        visible: true,
+        visible: false,
         wireframe: true
       });
       const hitbox = new THREE.Mesh(hitboxGeometry,hitboxMaterial);
@@ -82,12 +77,6 @@ const pieces = {
           side: THREE.DoubleSide
       });
 
-      /*
-      const studentPawnGeometry = new THREE.ConeGeometry(0.3,1,32);
-      const studentPawn = new THREE.Mesh(studentPawnGeometry, studentPawnMaterial);
-      studentPawn.castShadow = true;
-      student.add(studentPawn);
-      */
       if(studentTemplate){
         const studentPawnGeometry = studentTemplate.clone(true);
         studentPawnGeometry.rotateX(-Math.PI/2);
