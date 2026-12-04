@@ -21,6 +21,7 @@ function initializeLobbies(){
   getLobbies();
 }
 
+
 function getLobbies(){
   $.ajax({
     url: GET_LOBBIES_ENDPOINT,

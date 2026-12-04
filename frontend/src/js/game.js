@@ -287,7 +287,11 @@ function createScene(){
 function renderResult(data){
   const gameMode = data.game.mode;
   const gameStatus = data.game.status;
-  document.getElementById("game-status").textContent = gameStatus;
+  const status = document.getElementById("game-status");
+  const convertedStatusText = gameStatus.replace("_"," ");
+  status.textContent = convertedStatusText;
+  const classOfGameStatus = decideGameStatusColor(gameStatus);
+  status.classList.add(classOfGameStatus);
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
   const player2 = playingCurrently === data.game.player2_id;
@@ -303,6 +307,22 @@ function renderResult(data){
   }
   document.getElementById("playerblue-username").innerHTML = data.game.player2_id;
   document.getElementById("playerred-username").innerHTML = data.game.player1_id;
+}
+
+function decideGameStatusColor(status){
+  let styling = '';
+  switch(status){
+    case 'in_progress':
+      styling = 'in_progress';
+      break;
+    case 'waiting':
+      styling = 'waiting';
+      break;
+    case 'finished':
+      styling = 'finished';
+      break;
+  }
+  return styling;
 }
 
 window.createScene = createScene;
