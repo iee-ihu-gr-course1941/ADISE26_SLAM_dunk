@@ -12,7 +12,7 @@ export function initMenu() {
   if (menu.dataset.ready) return; //αν η σελιδα εχει ηδη ξεκινησει δεν ξαναβαζουμε listeners
   menu.dataset.ready = "true";
   menu.querySelectorAll("a.menu-button").forEach((link) => { //τα links (Find Lobby, Profile, Leaderboard) αλλαζουν σελιδα μεσω του router
-    link.addEventListener("click", () => audio.play());
+    link.addEventListener("click", () => audio.play()); //to sound effect tha paijei me kathe link click
     link.addEventListener("click", window.route);
   });
   document.getElementById("exit-button").addEventListener("click", logout);
