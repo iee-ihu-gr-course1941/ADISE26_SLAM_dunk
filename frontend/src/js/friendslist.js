@@ -124,7 +124,9 @@ function createRequestLists(data){
 function createFriendsList(data){
   console.log(data.friends);
   friendslist.replaceChildren();
-  if(data.length === 0){
+  if(data.friends.length === 0){
+    const message = showMessage("You have no friends");
+    friendslist.append(message);
     return;
   }
   const createdFriendsList = data.friends.map(function(listItem){
@@ -159,7 +161,9 @@ function createNewFriendsListItem(item){
 function createIncomingRequestList(data){
   console.log(data.incoming);
   requestlist.replaceChildren();
-  if(requestlist.length === 0){
+  if(data.incoming.length === 0){
+    const message = showMessage("You have no incoming requests");
+    requestlist.append(message);
     return;
   }
   const createdRequestList = data.incoming.map(function(listItem){
@@ -173,7 +177,9 @@ function createIncomingRequestList(data){
 function createOutgoingRequestList(data){
   console.log(data.outgoing);
   outgoingRequestList.replaceChildren();
-  if(outgoingRequestList.length === 0){
+  if(data.outgoing.length === 0){
+    const message = showMessage("You have no outgoing requests");
+    outgoingRequestList.append(message);
     return;
   }
   const createdRequestList = data.outgoing.map(function(listItem){
