@@ -15,7 +15,7 @@ menuMusic.preload = "none";
 //η μουσικη ξεκιναει με την αναλογη ενταση που οριστηκε στα settings
 function playMenuMusic() {
   menuMusic.volume = getMusicVolume();
-  if (!menuMusic.paused) return; //ΠΡΟΣΘΗΚΗ: αν παιζει ηδη συνεχιζει απο εκει που ηταν
+  if (!menuMusic.paused) return; //αν παιζει ηδη συνεχιζει απο εκει που ηταν
   menuMusic.play().catch(() => {
     //ο browser δεν αφηνει να παιχτει ενας ηχος πριν κανει ο χρηστης καποιο κλικ, οποτε η μουσικη ξεκιναει στο πρωτο κλικ
     window.addEventListener("pointerdown", () => {

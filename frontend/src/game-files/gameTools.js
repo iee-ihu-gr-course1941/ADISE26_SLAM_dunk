@@ -62,14 +62,14 @@ export async function getGameStatus() {
         "Content-Type": "application/json"
       }
     });
-    //ΠΡΟΣΘΗΚΗ: αν δεν υπαρχει game (πχ 404) επιστρεφουμε null
+    //αν δεν υπαρχει game (πχ 404) επιστρεφουμε null
     if(!response.ok){
       return null;
     }
     return await response.json();
   } catch(error){
     console.log(error);
-    return null; //ΠΡΟΣΘΗΚΗ: και σε σφαλμα επιστρεφουμε null
+    return null; //και σε σφαλμα επιστρεφουμε null
   }
 }
 

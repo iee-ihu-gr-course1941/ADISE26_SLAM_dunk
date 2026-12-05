@@ -5,14 +5,18 @@ let studentTemplate = null;
 //OBJLoaders edo pano gia na kanoume load obj 3d antikeimena
 const masterloader = new OBJLoader();
 masterloader.setPath('/models/master/');
-masterloader.load('master.obj',(obj) =>{
-  masterTemplate = obj;
-});
 
 const studentLoader = new OBJLoader();
 studentLoader.setPath('/models/student/');
-studentLoader.load('student.obj',(obj) => {
-  studentTemplate = obj;
+
+//loadAsync αντι για load για να ξερουμε ποτε τελειωσε το load
+//το modelsLoaded τελειωνει οταν φορτωσουν και τα δυο μοντελα (το περιμενει το game.js πριν ζωγραφισει τα πιονια)
+export const modelsLoaded = Promise.all([
+  masterloader.loadAsync('master.obj'),
+  studentLoader.loadAsync('student.obj'),
+]).then(([master, student]) => {
+  masterTemplate = master;
+  studentTemplate = student;
 });
 
 
