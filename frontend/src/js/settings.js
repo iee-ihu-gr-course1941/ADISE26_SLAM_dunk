@@ -1,5 +1,4 @@
 import { playClickSound } from "./clickSound.js";
-
 window.initSettings = initSettings; //για να την καλει ο router οταν ανοιγει η σελιδα settings
 
 //ενταση μουσικης απο 0 εως 1 (0 αν ειναι mute)
@@ -34,7 +33,7 @@ export function initSettings() {
   mute.checked = localStorage.getItem("muteAll") === "true";
   hideInfo.checked = getHideInfo();
 
-  //ΠΡΟΣΘΗΚΗ: διπλα σε καθε slider φαινεται η τιμη του σε %
+  //διπλα σε καθε slider φαινεται η τιμη του σε %
   const musicValue = document.getElementById("music-value");
   const sfxValue = document.getElementById("sfx-value");
   function showValues() {
@@ -42,21 +41,21 @@ export function initSettings() {
     sfxValue.textContent = sfx.value + "%";
   }
 
-  //ΠΡΟΣΘΗΚΗ: αν ειναι mute, οι μπαρες ξεκινανε στο 0%
+  //αν ειναι mute, οι μπαρες ξεκινανε στο 0%
   if (mute.checked) {
     music.value = 0;
     sfx.value = 0;
   }
   showValues();
 
-  //ΠΡΟΣΘΗΚΗ: Mute all τσεκαρισμενο -> ολες οι μπαρες στο 0%, ξετσεκαρισμενο -> ξανα στο 100%
+  //Mute all τσεκαρισμενο -> ολες οι μπαρες στο 0%, ξετσεκαρισμενο -> ξανα στο 100%
   mute.addEventListener("change", () => {
     music.value = mute.checked ? 0 : 100;
     sfx.value = mute.checked ? 0 : 100;
     showValues();
   });
 
-  //ΠΡΟΣΘΗΚΗ: οταν κουναμε μια μπαρα αλλαζει το % και, αν ηταν mute, φευγει το Mute all
+  //οταν κουναμε μια μπαρα αλλαζει το % και, αν ηταν mute, φευγει το Mute all
   function onSliderMove(slider) {
     showValues();
     if (mute.checked && Number(slider.value) > 0) {
@@ -66,19 +65,19 @@ export function initSettings() {
   music.addEventListener("input", () => onSliderMove(music));
   sfx.addEventListener("input", () => onSliderMove(sfx));
 
-  //ΠΡΟΣΘΗΚΗ: οι ρυθμισεις αποθηκευονται μονο οταν πατηθει το Apply
+  //οι ρυθμισεις αποθηκευονται μονο οταν πατηθει το Apply
   document.getElementById("settings-apply").addEventListener("click", () => {
     localStorage.setItem("musicVolume", music.value);
     localStorage.setItem("sfxVolume", sfx.value);
     localStorage.setItem("muteAll", mute.checked);
     localStorage.setItem("hideInfo", hideInfo.checked);
-    //ΠΡΟΣΘΗΚΗ: η μουσικη του menu αλλαζει ενταση αμεσως
+    //η μουσικη του menu αλλαζει ενταση αμεσως
     if (window.updateMenuMusicVolume) {
       window.updateMenuMusicVolume();
     }
     playClickSound();
   });
-  //ΠΡΟΣΘΗΚΗ: το Back (ηχος και αλλαγη σελιδας) το συνδεει ο router, οπως ολα τα router-link
+  //το Back (ηχος και αλλαγη σελιδας) το συνδεει ο router, οπως ολα τα router-link
 }
 
 initSettings();

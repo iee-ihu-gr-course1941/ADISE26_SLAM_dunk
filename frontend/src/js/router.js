@@ -25,53 +25,61 @@ const handleLocation = async () => {
   const route = routes[path] || routes[404];
   const html = await fetch(route).then((data) => data.text());
   document.getElementById("main-page").innerHTML = html;
-  //ΠΡΟΣΘΗΚΗ: η μουσικη του menu σταματαει μονο στο game (παιζει αλλη μουσικη εκει)
+  //η μουσικη του menu σταματαει μονο οταν μπαινουμε σε game (παιζει αλλη μουσικη εκει)
   if (path === "/game" && window.stopMenuMusic) {
     window.stopMenuMusic();
   }
-  //ΠΡΟΣΘΗΚΗ: σε ολες τις σελιδες μετα το login (εκτος game) η μουσικη του menu παιζει
+  //σε ολες τις σελιδες μετα το login (εκτος του game) παιζει η main menu μουσικη
   const musicPages = ["/menu", "/lobbies", "/rules", "/profile", "/leaderboard", "/settings"];
   if (musicPages.includes(path) && window.playMenuMusic) {
     window.playMenuMusic();
   }
-  //ΠΡΟΣΘΗΚΗ: τα links με class router-link (π.χ. τα Back) παιζουν τον ηχο click και αλλαζουν σελιδα μεσω του router
-  //ΠΡΟΣΘΗΚΗ: χωρις αυτο το link ξαναφορτωνε ολη τη σελιδα και σταματουσε η μουσικη
+  //τα links με class router-link (π.χ. τα Back) παιζουν τον ηχο click και αλλαζουν σελιδα μεσω του router
+  //χωρις αυτο το link ξαναφορτωνε ολη τη σελιδα και σταματουσε η μουσικη
   document.querySelectorAll("#main-page a.router-link").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
       playClickSound();
-      window.history.pushState({}, "", link.href); //ΠΡΟΣΘΗΚΗ: link.href και οχι event.target, γιατι μπορει να πατηθει το βελακι (img)
+      window.history.pushState({}, "", link.href); //link.href και οχι event.target γιατι μπορει να πατηθει το βελακι που ειναι img
       handleLocation();
     });
   });
+
   //αν η σελιδα εχει το κουμπι του IEE login το συνδεουμε με το login.js
   if (window.getLoginReady) {
     window.getLoginReady();
   }
+
   //οταν ανοιγει το leaderboard φερνουμε τους παικτες απο το backend
   if (path === "/leaderboard" && window.initLeaderboard) {
     window.initLeaderboard();
   }
+
   //Otan anoigei to profile fernoume tis plhrofories tou paikth apo to backend
   if(path === "/profile" && window.initializePlayerProfile){
     window.initializePlayerProfile();
   }
+
   //Otan anoigei to lobbies fernoume tis plhrofories ton lobbies apo to backend
   if(path === "/lobbies" && window.initializeLobbies){
     window.initializeLobbies();
   }
+
   //οταν ανοιγει το main menu συνδεουμε τα κουμπια του
   if (path === "/menu" && window.initMenu) {
     window.initMenu();
   }
-  //ΠΡΟΣΘΗΚΗ: οταν ανοιγει o χρηστης τα settings δειχνουμε και αποθηκευουμε τις ρυθμισεις
+
+  //οταν ο χρηστης ανοιγει τα settings δειχνουμε και αποθηκευουμε τις ρυθμισεις
   if (path === "/settings" && window.initSettings) {
     window.initSettings();
   }
+
   //Otan anoigei to game scene tha kanei render, create kai topothetisi ton paikton mesa sto game
   if(path === "/game" && window.createScene){
     window.createScene();
   }
+
   //το fit.js ξαναπροσαρμοζει την νεα σελιδα στο παραθυρο
   if (window.fitSetup) {
     window.fitSetup();

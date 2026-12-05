@@ -4,7 +4,7 @@ import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
 import { getGameStatus, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
-import { createPieces } from '../game-files/pieceFactory.js';
+import { createPieces, modelsLoaded } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
 import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
 import { returnConfirm } from '../game-files/confirm.js';
@@ -111,7 +111,7 @@ function createScene(){
     //μουσικη background και ηχοι
     const sounds = createSounds(camera, ASSETS + "audios/background-music.mp3");
     const cardFlipSound = createSoundEffect(sounds, ASSETS + "audios/card-flip.mp3");
-    const cardExchangeSound = createSoundEffect(sounds, ASSETS + "audios/card-exchange.mp3"); //ΠΡΟΣΘΗΚΗ: ηχος οταν αλλαζουν θεση οι καρτες
+    const cardExchangeSound = createSoundEffect(sounds, ASSETS + "audios/card-exchange.mp3"); //ηχος οταν αλλαζουν θεση οι καρτες
     const gongStartGameSound = createSoundEffect(sounds, ASSETS + "audios/gong-start-game.mp3");
     const movePawnSound = createSoundEffect(sounds, ASSETS + "audios/pawn-move.mp3");
 
@@ -144,20 +144,21 @@ function createScene(){
     const playerCards = { 1: [], 2: [] };
     let selectedCard = null;
 
-    let gameCards = []; //ΠΡΟΣΘΗΚΗ: οι 5 καρτες που ειναι τωρα στη σκηνη, για να τις σβηνουμε οταν ξαναζωγραφιζουμε
-    let listening = false; //ΠΡΟΣΘΗΚΗ: αν εχουν μπει ηδη τα listeners, για να μην μπουν δυο φορες
+    let gameCards = []; //οι 5 καρτες που ειναι τωρα στη σκηνη, για να τις σβηνουμε οταν ξαναζωγραφιζουμε
+    let listening = false; //αν εχουν μπει ηδη τα listeners, για να μην μπουν δυο φορες
 
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
       startGameButton.disabled = true;
       playSoundEffect(gongStartGameSound);
-      //ΠΡΟΣΘΗΚΗ: τα πιονια και οι καρτες ζωγραφιζονται πλεον απο την drawGame (πιο κατω)
+      //τα πιονια και οι καρτες ζωγραφιζονται πλεον απο την drawGame (πιο κατω)
       const result = await startGame();
+      await modelsLoaded; //περιμενουμε να φορτωσουν τα πιονια
       drawGame(result);
       startListening();
     }
 
-    //ΠΡΟΣΘΗΚΗ: στο refresh: αν το game ειναι ηδη in progress το φορτωνουμε χωρις start
+    //αν το game ειναι ηδη in progress το φορτωνουμε χωρις start
     async function loadExistingGame(){
       const existing = await getGameStatus();
       if(!existing || !existing.game || existing.game.status !== "in_progress"){
@@ -165,21 +166,22 @@ function createScene(){
       }
       startGameButton.removeEventListener("click",handleStartGame);
       startGameButton.disabled = true;
+      await modelsLoaded; //στο refresh τα μοντελα δεν εχουν φορτωσει ακομα, αλλιως βγαινουν μονο τα κουτακια
       drawGame(existing);
       startListening();
     }
 
-    //ΠΡΟΣΘΗΚΗ: ζωγραφιζει ξανα πιονια, καρτες και σειρα απο τα δεδομενα του backend
-    //ΠΡΟΣΘΗΚΗ: καλειται απο start, refresh και απο το polling
+    //ζωγραφιζει ξανα πιονια, καρτες και σειρα απο τα δεδομενα του backend
+    //καλειται απο start, refresh και απο το polling
     function drawGame(newData){
       if(!newData || !newData.game){
         return;
       }
-      const oldNeutralCard = data && data.game.neutral_card_id; //ΠΡΟΣΘΗΚΗ: για να καταλαβουμε οτι αλλαξαν οι καρτες
+      const oldNeutralCard = data && data.game.neutral_card_id; //για να καταλαβουμε οτι αλλαξαν οι καρτες
       data = newData;
       playingCurrently = data.game.current_turn;
       renderResult(data);
-      //ΠΡΟΣΘΗΚΗ: σβηνουμε ολα τα πιονια και τα ξαναφτιαχνουμε (τα φαγωμενα δεν ξαναμπαινουν)
+      //σβηνουμε ολα τα πιονια και τα ξαναφτιαχνουμε (τα φαγωμενα δεν ξαναμπαινουν)
       for(const pawn of draggables){
         scene.remove(pawn);
       }
@@ -203,7 +205,7 @@ function createScene(){
         draggables.push(pawn);
         scene.add(pawn);
       }
-      //ΠΡΟΣΘΗΚΗ: το ιδιο και με τις καρτες
+      //το ιδιο και με τις καρτες
       scene.remove(...gameCards);
       selectedCard = null;
       createGameCards(data.game);
@@ -213,7 +215,7 @@ function createScene(){
       showLegalMoves();
     }
 
-    //ΠΡΟΣΘΗΚΗ: τα listeners και το polling μπαινουν μια φορα (ειτε απο start ειτε απο refresh)
+    //τα listeners και το polling μπαινουν μια φορα (ειτε απο start ειτε απο refresh)
     function startListening(){
       if(listening){
         return;
@@ -226,12 +228,12 @@ function createScene(){
       window.addEventListener("pointerdown",handleSelectCard);//Function gia otan kapoios epilegei thn karta pou thelei na paijei
       //prosoxh prepei na mporei na epilejei mono dikes tou kartes
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
-      setTimeout(pollGame, 2000); //ΠΡΟΣΘΗΚΗ: ξεκιναει το polling
+      setTimeout(pollGame, 2000); //ξεκιναει το polling
     }
 
-    //ΠΡΟΣΘΗΚΗ: καθε 2 δευτ. ρωταμε το backend, και αν αλλαξε το game (updated_at) το ξαναζωγραφιζουμε
+    //καθε 2 δευτ. ρωταμε το backend, και αν αλλαξε το game (updated_at) το ξαναζωγραφιζουμε
     async function pollGame(){
-      if(!canvas.isConnected){ //ΠΡΟΣΘΗΚΗ: φυγαμε απο τη σελιδα, σταματαμε
+      if(!canvas.isConnected){ //φυγαμε απο τη σελιδα, σταματαμε
         return;
       }
       const newData = await getGameStatus();
@@ -272,7 +274,7 @@ function createScene(){
       playerCards[1] = [p1Card1, p1Card2];
       playerCards[2] = [p2Card1, p2Card2];
       scene.add(p1Card1, p1Card2, p2Card1, p2Card2, neutralCard);
-      gameCards = [p1Card1, p1Card2, p2Card1, p2Card2, neutralCard]; //ΠΡΟΣΘΗΚΗ: τις κραταμε για να τις σβηνουμε οταν ξαναζωγραφιζουμε
+      gameCards = [p1Card1, p1Card2, p2Card1, p2Card2, neutralCard]; //τις κραταμε για να τις σβηνουμε οταν ξαναζωγραφιζουμε
     }
 
     //highlight στα τετραγωνα που μπορει να παει το πιονι με την καρτα που εχουμε διαλεξει
@@ -350,7 +352,7 @@ function createScene(){
     });
 
     renderloop();
-    loadExistingGame(); //ΠΡΟΣΘΗΚΗ: αν το game τρεχει ηδη (πχ μετα απο refresh) το φορτωνουμε
+    loadExistingGame(); //αν το game τρεχει ηδη (πχ μετα απο refresh) το φορτωνουμε
 }
 
 function handleForfeit(){
@@ -367,13 +369,13 @@ function renderResult(data){
   status.classList.add(classOfGameStatus);
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
-  //ΠΡΟΣΘΗΚΗ: το current_turn ειναι 1 ή 2 (θεση παικτη), οχι το id του
+  //το current_turn ειναι 1 ή 2 (θεση παικτη), οχι το id του
   const player2 = playingCurrently === 2;
   const textCurrenltyPlaying = document.getElementById("currently-playing-text");
   const orb = document.getElementById("currently-playing-orb");
   let name = player2 ? data.game.player2_id : data.game.player1_id;
   textCurrenltyPlaying.textContent = "Playing: " + name;
-  //ΠΡΟΣΘΗΚΗ: βγαζουμε το παλιο χρωμα πριν βαλουμε το νεο, γιατι η σειρα αλλαζει
+  //βγαζουμε το παλιο χρωμα πριν βαλουμε το νεο, γιατι η σειρα αλλαζει
   orb.classList.remove("banner-color-blue", "banner-color-red");
   if(player2){
     orb.classList.add("banner-color-blue");
