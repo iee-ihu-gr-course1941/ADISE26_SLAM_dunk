@@ -375,10 +375,10 @@ function renderResult(data){
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
   //το current_turn ειναι 1 ή 2 (θεση παικτη), οχι το id του
-  const player2 = playingCurrently === 2;
+  const player2 = playingCurrently === data.game.player2_id;
   const textCurrenltyPlaying = document.getElementById("currently-playing-text");
   const orb = document.getElementById("currently-playing-orb");
-  let name = player2 ? data.game.player2_id : data.game.player1_id;
+  let name = player2 ? data.game.p2_username : data.game.p1_username;
   textCurrenltyPlaying.textContent = "Playing: " + name;
   //βγαζουμε το παλιο χρωμα πριν βαλουμε το νεο, γιατι η σειρα αλλαζει
   orb.classList.remove("banner-color-blue", "banner-color-red");
@@ -388,8 +388,8 @@ function renderResult(data){
   else{
     orb.classList.add("banner-color-red");
   }
-  document.getElementById("playerblue-username").innerHTML = data.game.player2_id;
-  document.getElementById("playerred-username").innerHTML = data.game.player1_id;
+  document.getElementById("playerblue-username").textContent = data.game.p2_username;
+  document.getElementById("playerred-username").textContent = data.game.p1_username;
 }
 
 function decideGameStatusColor(status){
