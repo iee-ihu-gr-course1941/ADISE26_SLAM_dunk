@@ -242,6 +242,26 @@ class GameController extends Controller
         if ($game['winner_id'] !== null) {
             $game['winner_id'] = (int)$game['winner_id'];
         }
+
+
+        $userIds = array_values(array_filter([
+            $game['player1_id'],
+            $game['player2_id'],
+            $game['winner_id'],
+        ]));
+
+        $usernamesbyId= DB::table('users')
+            ->whereIn('id', $userIds)
+            ->pluck('username', 'id');
+
+        $game['p1_username'] = $usernamesById[$game['player1_id']] ?? null;
+        $game['p2_username'] = $game['player2_id'] !== null
+            ? ($usernamesById[$game['player2_id']] ?? null)
+            : ($game['mode'] === 'pvc' ? 'CPU' : null);
+        $game['winner_username'] = $game['winner_id'] !== null
+            ? ($usernamesById[$game['winner_id']] ?? null)
+            : ($game['status'] === 'finished' && $game['mode'] === 'pvc' ? 'CPU' : null);
+
         $game['pieces'] = [];
         $rows = DB::table('game_pieces')->where('game_id', $gameId)->get();
         foreach ($rows as $row) {
