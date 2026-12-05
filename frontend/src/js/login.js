@@ -24,6 +24,7 @@ export function getLoginReady() {
   iee_id = document.getElementById("iee_id");
   users_name = document.getElementById("name");
   loginButton.addEventListener("click", loginAppsRedirect);
+  document.getElementById("dev-login-button").addEventListener("click",dev_login);
   getUserInfo();
 }
 
@@ -58,6 +59,20 @@ export async function getUserInfo() {
   }
 }
 
+//Dev login mono gia testing
+//Tha bgei meta apo to testing
+function dev_login(){
+  const name = document.getElementById("dev-login").value;
+  let data = {username:name};
+  $.ajax({
+    url: '/api/v1/dev-login',
+    accepts: "application/json",
+    method: 'POST',
+    data: data,
+    error: showError
+  });
+}
+
 //anti na kanoume 3 then, exoume extra functions
 export function readResponse(response) {
   if (!response.ok) {
@@ -79,5 +94,6 @@ function showUserInfo(me) {
 
 //Error handling
 export function showError(error) {
-  errorMessage.textContent = "Error from server: " + error;
+  console.log(error);
+  //errorMessage.textContent = "Error from server: " + error;
 }

@@ -32,6 +32,21 @@ a.prototype-link {
   display: contents;
 }
 
+/*
+Prosorina gia testing
+*/
+#dev-login{
+  position: absolute;
+  left: 700px;
+  top: 900px;
+}
+
+#dev-login-button{
+  position: absolute;
+  left: 700px;
+  top: 950px;
+}
+
 .background-2 {
   flex-grow: 0;
   flex-shrink: 1;
