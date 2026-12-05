@@ -1,4 +1,5 @@
 import { readResponse } from "./login.js";
+import { getSfxVolume } from "./settings.js"; //η ενταση των ηχων στα settings
 const APPS_USER_PROFILE_ENDPOINT = "/api/v1/profile";
 let me;
 let profile;
@@ -40,6 +41,7 @@ function initializePlayerProfile() {
 function playSound(e){
   e.preventDefault();
   audio.currentTime = 0;
+  audio.volume = getSfxVolume(); //ενταση απο τα settings once again
   audio.play();
   window.route(e);
 }

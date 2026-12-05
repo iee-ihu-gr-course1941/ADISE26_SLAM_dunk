@@ -1,3 +1,4 @@
+import { getMusicVolume, getSfxVolume } from "./settings.js";
 const LOGOUT_ENDPOINT = "/api/v1/logout"; //συνδεουμε τα κουμπια της σελιδας με τον router και γινεται logout οταν παταμε το exit
 
 window.initMenu = initMenu; //για να μπορει να την καλει ο router οταν φορτωνει την σελιδα menu
@@ -6,13 +7,45 @@ window.initMenu = initMenu; //για να μπορει να την καλει ο
 const audio = new Audio();
 audio.src = "/audios/user-click.mp3";
 
+//η μουσικη του main menu σε λουπα
+const menuMusic = new Audio("/audios/menu-music.mp3");
+menuMusic.loop = true;
+menuMusic.preload = "none";
+
+//η μουσικη ξεκιναει με την αναλογη ενταση που οριστηκε στα settings
+function playMenuMusic() {
+  menuMusic.volume = getMusicVolume();
+  if (!menuMusic.paused) return; //ΠΡΟΣΘΗΚΗ: αν παιζει ηδη συνεχιζει απο εκει που ηταν
+  menuMusic.play().catch(() => {
+    //ο browser δεν αφηνει να παιχτει ενας ηχος πριν κανει ο χρηστης καποιο κλικ, οποτε η μουσικη ξεκιναει στο πρωτο κλικ
+    window.addEventListener("pointerdown", () => {
+      if (window.location.pathname !== "/game") menuMusic.play();
+    }, { once: true });
+  });
+}
+
+//ο router την ξεκιναει σε καθε σελιδα μετα το login
+window.playMenuMusic = playMenuMusic;
+
+//ο router την καλει οταν ανοιγει το game
+window.stopMenuMusic = () => menuMusic.pause();
+
+//το καλει το Apply των settings για να εφαρμοσει την ενταση
+window.updateMenuMusicVolume = () => {
+  menuMusic.volume = getMusicVolume();
+};
+
 export function initMenu() {
   const menu = document.getElementById("main-menu");
   if (!menu) return; //αν δεν ειμαστε στην σελιδα menu σταματαμε
   if (menu.dataset.ready) return; //αν η σελιδα εχει ηδη ξεκινησει δεν ξαναβαζουμε listeners
   menu.dataset.ready = "true";
+  playMenuMusic();
   menu.querySelectorAll("a.menu-button").forEach((link) => { //τα links (Find Lobby, Profile, Leaderboard) αλλαζουν σελιδα μεσω του router
-    link.addEventListener("click", () => audio.play()); //to sound effect tha paijei me kathe link click
+    link.addEventListener("click", () => {
+      audio.volume = getSfxVolume(); //ενταση μουσικης απο τα settings
+      audio.play(); //to sound effect tha paijei me kathe link click
+    });
     link.addEventListener("click", window.route);
   });
   document.getElementById("exit-button").addEventListener("click", logout);

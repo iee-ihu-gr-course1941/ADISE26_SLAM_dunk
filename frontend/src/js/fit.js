@@ -1,7 +1,12 @@
 const page = document.body.firstElementChild;
 //οι εικονες υπολογιζονται με συναρτηση καθε φορα που ο router αλλαζει σελιδα
 function collectImages() {
-  return Array.from(page.querySelectorAll('img')).map(function (img) {
+  //μονο οι εικονες του background φιξαρονται και οχι αυτες που ειναι μεσα σε κουμπια/links
+  //αυτο εγινε για να μην αλλαζουν μεγεθος και τα βελακια "<", ">" στο leaderboard 
+  const backgroundImages = Array.from(page.querySelectorAll('img')).filter(function (img) {
+    return !img.closest('a, button');
+  });
+  return backgroundImages.map(function (img) {
     const center = img.offsetLeft + img.offsetWidth / 2;
     return { img: img, side: center < 600 ? -1 : center > 1300 ? 1 : 0 };
   });

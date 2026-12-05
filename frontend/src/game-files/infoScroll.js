@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { playSoundEffect } from "./sounds.js"; //ηχοι του X και του "Show info"
+import { getHideInfo } from "../js/settings.js"; //αν το info ειναι κρυμμενο απο τα settings
 
 //ΑΚΟΥΣΑΤΕ ΑΚΟΥΣΑΤΕ! ΙΔΟΥ ο θαυματουργος παπυρος με τις οδηγιες του παιχνιδιου!
 //φτιαχνεται σε δικο του canvas οπου απο πανω μπαινει κειμενο σε HTML, ενα Χ για κλεισιμο και ενα κουμπι "Show info" για επανεμφανιση
@@ -136,6 +137,11 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
     const gamePage = document.getElementById("root-window") || document.body;
     gamePage.appendChild(box);
     gamePage.appendChild(showButton);
+    //αν στα settings εχουμε επιλεξει Hide info ο παπυρος ξεκιναει κλειστος
+    if (getHideInfo()) {
+        box.style.display = "none";
+        showButton.style.display = "block";
+    }
 
     //renderer/σκηνη/καμερα για τον παπυρο (μονο στατικη εικονα)
     const renderer = new THREE.WebGLRenderer({

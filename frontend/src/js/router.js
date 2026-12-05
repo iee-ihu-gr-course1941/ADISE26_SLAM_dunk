@@ -1,3 +1,5 @@
+import { playClickSound } from "./clickSound.js";
+
 const route = (event) => {
   event = event || window.event;
   event.preventDefault();
@@ -14,7 +16,8 @@ const routes = {
   "/leaderboard": "/pages/leaderboard.html",
   "/game": "/pages/game.html",
   "/menu": "/pages/menu.html",
-  "/rules": "/pages/rules.html"
+  "/rules": "/pages/rules.html",
+  "/settings": "/pages/settings.html"
 };
 
 const handleLocation = async () => {
@@ -22,6 +25,25 @@ const handleLocation = async () => {
   const route = routes[path] || routes[404];
   const html = await fetch(route).then((data) => data.text());
   document.getElementById("main-page").innerHTML = html;
+  //ΠΡΟΣΘΗΚΗ: η μουσικη του menu σταματαει μονο στο game (παιζει αλλη μουσικη εκει)
+  if (path === "/game" && window.stopMenuMusic) {
+    window.stopMenuMusic();
+  }
+  //ΠΡΟΣΘΗΚΗ: σε ολες τις σελιδες μετα το login (εκτος game) η μουσικη του menu παιζει
+  const musicPages = ["/menu", "/lobbies", "/rules", "/profile", "/leaderboard", "/settings"];
+  if (musicPages.includes(path) && window.playMenuMusic) {
+    window.playMenuMusic();
+  }
+  //ΠΡΟΣΘΗΚΗ: τα links με class router-link (π.χ. τα Back) παιζουν τον ηχο click και αλλαζουν σελιδα μεσω του router
+  //ΠΡΟΣΘΗΚΗ: χωρις αυτο το link ξαναφορτωνε ολη τη σελιδα και σταματουσε η μουσικη
+  document.querySelectorAll("#main-page a.router-link").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      playClickSound();
+      window.history.pushState({}, "", link.href); //ΠΡΟΣΘΗΚΗ: link.href και οχι event.target, γιατι μπορει να πατηθει το βελακι (img)
+      handleLocation();
+    });
+  });
   //αν η σελιδα εχει το κουμπι του IEE login το συνδεουμε με το login.js
   if (window.getLoginReady) {
     window.getLoginReady();
@@ -41,6 +63,10 @@ const handleLocation = async () => {
   //οταν ανοιγει το main menu συνδεουμε τα κουμπια του
   if (path === "/menu" && window.initMenu) {
     window.initMenu();
+  }
+  //ΠΡΟΣΘΗΚΗ: οταν ανοιγει o χρηστης τα settings δειχνουμε και αποθηκευουμε τις ρυθμισεις
+  if (path === "/settings" && window.initSettings) {
+    window.initSettings();
   }
   //Otan anoigei to game scene tha kanei render, create kai topothetisi ton paikton mesa sto game
   if(path === "/game" && window.createScene){

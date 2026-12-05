@@ -1,6 +1,7 @@
 //το leaderboard παιρνει τους παικτες απο το backend (GET /api/v1/leaderboard?page=N) και τους στελνει 13-13 (paginate) σε ενα json"
 //οι πληροφοριες για τις σελιδες στα -> current_page, last_page, from, prev_page_url, next_page_url
 import { readResponse } from "./login.js";
+import { playClickSound } from "./clickSound.js"; //ηχος click στα βελακια
 
 const LEADERBOARD_ENDPOINT = "/api/v1/leaderboard";
 const ROWS_PER_PAGE=13; //paginate(13)
@@ -26,6 +27,8 @@ export function initLeaderboard() {
   nextButton=document.getElementById("next-page-button");
   prevButton.addEventListener("click", () => loadLeaderboardPage(currentPage - 1));
   nextButton.addEventListener("click", () => loadLeaderboardPage(currentPage + 1));
+  prevButton.addEventListener("click", playClickSound);
+  nextButton.addEventListener("click", playClickSound); 
   loadLeaderboardPage(1);
 }
 

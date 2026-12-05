@@ -7,7 +7,8 @@
       <img src="/css/images/tree-branch-right.png" class="tree-branch-right-7" alt="tree-branch-right" />
     
       <div class="sidebar">
-          <a href="/menu" class="back" id="back">
+          <!--router-link για να αλλαζει σελιδα χωρις reload (αλλιως σταματουσε η μουσικη)-->
+          <a href="/menu" class="back router-link" id="back">
            <img src="/css/images/back.png"></img>
            <span>Back</span>
           </a>
@@ -19,7 +20,8 @@
           <img src="/css/images/lobbies.png"></img>
           <span>Find Lobby</span>
         </div>
-        <a href="/rules" class="rules">
+        <!--router-link once again-->
+        <a href="/rules" class="rules router-link">
           <img src="/css/images/rules.png"></img>
           <span>Rules</span>
         </a>
