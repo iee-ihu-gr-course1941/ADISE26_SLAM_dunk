@@ -327,6 +327,10 @@ class FriendController extends Controller
     public function destroy(Request $request, int $requestId): JsonResponse{
         $userId = $this->getAuthenticatedUserId($request);
 
+        if ($userId === $requestId) {
+            abort(422, 'You cannot unfriend yourself'); //422 -> Unprocessable Entity
+        }
+
         return DB::transaction(function () use ($userId, $requestId){
             $this->lockUsers($userId, $requestId);
 
@@ -334,7 +338,7 @@ class FriendController extends Controller
                 ->where('status', 'accepted')
                 ->delete();
 
-            if ($friendRequest === null){
+            if ($friendRequest === 0){
                 abort(404, 'Friend request not found');
             }
 
