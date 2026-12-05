@@ -353,7 +353,9 @@ function createScene(){
     loadExistingGame(); //ΠΡΟΣΘΗΚΗ: αν το game τρεχει ηδη (πχ μετα απο refresh) το φορτωνουμε
 }
 
-function handleForfeit(){}
+function handleForfeit(){
+  window.location.href = "/lobbies";
+}
 
 function renderResult(data){
   const gameMode = data.game.mode;
