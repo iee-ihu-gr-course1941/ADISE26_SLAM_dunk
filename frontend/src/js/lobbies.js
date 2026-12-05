@@ -22,7 +22,7 @@ function initializeLobbies(){
   backButton = document.getElementById("back");
   timer = null;
   initFriendslist();
-  getLobbies();
+  updateState();
 }
 
 function updateState(){
@@ -185,7 +185,7 @@ function createLobbyListElement(lobby){
 
 function scheduleStateUpdate(){
   clearTimeout(timer);
-  timer = setTimeout(updateState,newLobbies() ? 2000 : 15000);
+  timer = setTimeout(updateState,newLobbies() ? 2000 : 3000);
 }
 
 function newLobbies(){

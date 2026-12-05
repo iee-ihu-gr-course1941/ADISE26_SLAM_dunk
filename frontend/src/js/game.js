@@ -374,7 +374,6 @@ function renderResult(data){
   status.classList.add(classOfGameStatus);
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
-  //το current_turn ειναι 1 ή 2 (θεση παικτη), οχι το id του
   const player2 = playingCurrently === data.game.player2_id;
   const textCurrenltyPlaying = document.getElementById("currently-playing-text");
   const orb = document.getElementById("currently-playing-orb");
