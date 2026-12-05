@@ -115,8 +115,6 @@ class GameController extends Controller
                     $game = $this->applyMove($game, $player, $data);
                 } elseif ($action === 'pass') {
                     $game = $this->passTurn($game, $player, $data['card_id']);
-                } elseif ($action === 'forfeit') {
-                    $game = $this->forfeitGame($game, $player);
                 }elseif ($action === 'forfeit') {
                     $winner = $this->otherPlayer($player);
                     $game = $this->finishGame($game, $winner, 'forfeit');
