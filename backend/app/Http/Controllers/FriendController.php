@@ -233,10 +233,6 @@ class FriendController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if ($friendRequest === null){
-                abort(404, 'Friend request not found');
-            }
-
             if($friendRequest->receiver_id !== $userId){
                 abort(403, 'You can only accept friend requests sent to you');
             }
@@ -267,10 +263,6 @@ class FriendController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if ($friendRequest === null){
-                abort(404, 'Friend request not found');
-            }
-
             if($friendRequest->receiver_id !== $userId){
                 abort(403, 'You can only reject friend requests sent to you');
             }
@@ -299,10 +291,6 @@ class FriendController extends Controller
             $friendRequest = Friend::where('id', $requestId)
                 ->lockForUpdate()
                 ->firstOrFail();
-
-            if ($friendRequest === null){
-                abort(404, 'Friend request not found');
-            }
 
             if($friendRequest->sender_id !== $userId){
                 abort(403, 'You can only cancel friend requests sent by you');
