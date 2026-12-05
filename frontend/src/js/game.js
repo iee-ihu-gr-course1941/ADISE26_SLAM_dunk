@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
-import { getGameStatus, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
+import { forfeitGame, getGameStatus, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces, modelsLoaded } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
@@ -325,9 +325,9 @@ function createScene(){
       Confirm.open({
         title: "Exit Game",
         message: "By clicking this button after the game has already begun you forfeit, meaning you lose the game and your opponent get the win, do you still wish to leave?",
-        okText: "Yes",
+        okText: "Ok",
         cancelText: "Cancel",
-        onOk: () => handleForfeit(),
+        onOk: () => handleForfeit(data),
         onCancel: () => console.log("canceled"),
       })
     }
@@ -355,8 +355,13 @@ function createScene(){
     loadExistingGame(); //αν το game τρεχει ηδη (πχ μετα απο refresh) το φορτωνουμε
 }
 
-function handleForfeit(){
-  window.location.href = "/lobbies";
+function handleForfeit(data){
+  if(data.game.status === "waiting"){
+    return;
+  }
+  else{
+    forfeitGame();
+  }
 }
 
 function renderResult(data){

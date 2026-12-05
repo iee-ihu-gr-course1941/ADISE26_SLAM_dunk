@@ -3,6 +3,7 @@ import { playSoundEffect } from './sounds';
 const GET_GAME_STATE_ENDPOINT = "/api/v1/game";
 const START_GAME_ENDPOINT = "/api/v1/game/start";
 const MOVE_ENDPOINT = "/api/v1/game/move";
+const FORFEIT_GAME_ENDPOINT = "/api/v1/game/forfeit";
 let data = null;
 let draggable = null;
 let previousX = null; 
@@ -72,8 +73,6 @@ export async function getGameStatus() {
     return null; //και σε σφαλμα επιστρεφουμε null
   }
 }
-
-
 
 export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
@@ -164,4 +163,19 @@ function highlightSelectedPawn(obj, on){
   });
 }
 
+export function forfeitGame(){
+  console.log("AAAAA");
+  $.ajax({
+    url: FORFEIT_GAME_ENDPOINT,
+    method: 'POST',
+    accepts: "application/json",
+    credentials: 'include',
+    success: changeWindow,
+  });
+}
+
+function changeWindow(){
+  console.log("a");
+  window.location.href = "/lobbies";
+}
 
