@@ -3,12 +3,21 @@ const GET_ALL_FRIEND_REQUESTS_ENDPOINT = "/api/v1/friend-requests";
 const SEND_FRIEND_REQUEST_ENDPOINT = "/api/v1/friend-requests";
 
 let requestlist;
+let outgoingRequestList;
 let friendslist;
+let sendFriendRequestButton;
+let usernameInput;
 export function initFriendslist(){
   friendslist = document.getElementById("friends-list-ul");
+  requestlist = document.getElementById("request-list-ul");
+  sendFriendRequestButton = document.getElementById("send-friend-request");
+  outgoingRequestList = document.getElementById("out-request-list-ul");
+  usernameInput = document.getElementById("username-input");
+  
   if(!friendslist){
     return;
   }
+  sendFriendRequestButton.addEventListener("click",handleFriendRequest);
   getAllFriends();
   getAllFriendRequests();
 }
@@ -33,7 +42,7 @@ function getAllFriendRequests(){
     accepts: "application/json",
     method: 'GET',
     credentials: 'include',
-    success: createRequestList,
+    success: createOutgoingRequestList,
     error: show_error_message
   });
 }
@@ -48,6 +57,7 @@ function sendFriendRequest(username,id){
     method: 'POST',
     data: data,
     credentials: 'include',
+    success: getAllFriendRequests,
     error: show_error_message
   });
 }
@@ -59,6 +69,7 @@ function acceptFriendRequest(requestId){
     accepts: "application/json",
     method: 'POST',
     credentials: 'include',
+    success: getAllFriendRequests,
     error: show_error_message
   });
 }
@@ -70,6 +81,7 @@ function rejectFriendRequest(requestId){
     accepts: "application/json",
     method: 'POST',
     credentials: 'include',
+    success: getAllFriendRequests,
     error: show_error_message
   });
 }
@@ -81,6 +93,7 @@ function cancelOutgoingFriendRequest(id){
     accepts: "application/json",
     method: 'DELETE',
     credentials: 'include',
+    success: getAllFriendRequests,
     error: show_error_message
   });
 }
@@ -99,6 +112,9 @@ function removeFriend(friendUserId){
 
 //===============================//
 //Logic gia auta apo edo kai kato//
+//==============================//
+//Ola douleuoun apla thelei jexoristes listes gia ta outgoing kai incoming//
+//mono to cancel den dokimasa akoma//
 
 function createFriendsList(data){
   console.log(data.friends);
@@ -130,9 +146,72 @@ function createNewFriendsListItem(item){
 }
 
 function createRequestList(data){
+  console.log(data.incoming);
+  console.log(data.outgoing);
+  requestlist.replaceChildren();
   if(requestlist.length === 0){
     return;
   }
+  const createdRequestList = data.incoming.map(function(listItem){
+    return createNewRequestListItem(listItem);
+  });
+  createdRequestList.forEach(function(li){
+    requestlist.append(li);
+  });
+}
+
+function createOutgoingRequestList(data){
+  console.log(data.outgoing);
+  outgoingRequestList.replaceChildren();
+  if(outgoingRequestList.length === 0){
+    return;
+  }
+  const createdRequestList = data.outgoing.map(function(listItem){
+    return createNewOutgoingRequestListItem(listItem);
+  });
+  createdRequestList.forEach(function(li){
+    outgoingRequestList.append(li);
+  });
+}
+
+function createNewOutgoingRequestListItem(item){
+  const requestBox = document.createElement("li");
+  const requestInfo = document.createElement("div");
+  const requestUsername = document.createElement("div");
+  const requestStatus = document.createElement("div");
+  const requestTime = document.createElement("div");
+  requestStatus.textContent = item.status;
+  requestUsername.textContent = "To: " + item.receiver.username;
+  requestTime.textContent = item.created_at;
+  requestInfo.append(requestUsername,requestStatus,requestTime);
+  const buttonsRow = document.createElement("div");
+  const cancelButton = document.createElement("button");
+  cancelButton.textContent = "Cancel";
+  cancelButton.addEventListener("click",() => cancelOutgoingFriendRequest(item.id));
+  buttonsRow.append(cancelButton);
+  requestBox.append(requestInfo,buttonsRow);
+  return requestBox;
+}
+
+function createNewRequestListItem(item){
+  const requestBox = document.createElement("li");
+  const requestUsername = document.createElement("div");
+  requestUsername.textContent = item.username;
+  const buttonsRow = document.createElement("div");
+  const acceptButton = document.createElement("button");
+  acceptButton.textContent = "Accept";
+  acceptButton.addEventListener("click",() => acceptFriendRequest(item.id));
+  const declineButton = document.createElement("button");
+  declineButton.textContent = "Remove";
+  declineButton.addEventListener("click",() => rejectFriendRequest(item.id));
+  buttonsRow.append(acceptButton,declineButton);
+  requestBox.append(requestUsername,buttonsRow);
+  return requestBox;
+}
+
+function handleFriendRequest(){
+  let username = usernameInput.value;
+  sendFriendRequest(username,0);
 }
 
 function show_error_message(){
