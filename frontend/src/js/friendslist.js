@@ -132,8 +132,14 @@ function createFriendsList(data){
 
 function createNewFriendsListItem(item){
   const friendBox = document.createElement("li");
+  const friendInfo = document.createElement("div");
   const friendUsername = document.createElement("div");
   friendUsername.textContent = item.username;
+  const friendLobby = document.createElement("div");
+  friendLobby.textContent = item.lobby_id === null ? "No Lobby" : item.lobby_id;
+  const friendActivity = document.createElement("div");
+  friendActivity.textContent = item.presence;
+  friendInfo.append(friendUsername,friendLobby,friendActivity);
   const buttonsRow = document.createElement("div");
   const inviteButton = document.createElement("button");
   inviteButton.textContent = "Invite";
@@ -141,7 +147,7 @@ function createNewFriendsListItem(item){
   removeButton.textContent = "Remove";
   removeButton.addEventListener("click",() => removeFriend(item.id));
   buttonsRow.append(inviteButton,removeButton);
-  friendBox.append(friendUsername,buttonsRow);
+  friendBox.append(friendInfo,buttonsRow);
   return friendBox;
 }
 
@@ -179,11 +185,11 @@ function createNewOutgoingRequestListItem(item){
   const requestInfo = document.createElement("div");
   const requestUsername = document.createElement("div");
   const requestStatus = document.createElement("div");
-  const requestTime = document.createElement("div");
+  const requestLastActive = document.createElement("div");
   requestStatus.textContent = item.status;
   requestUsername.textContent = "To: " + item.receiver.username;
-  requestTime.textContent = item.created_at;
-  requestInfo.append(requestUsername,requestStatus,requestTime);
+  requestLastActive.textContent = "Last Active: " +item.receiver.last_active;
+  requestInfo.append(requestUsername,requestStatus,requestLastActive);
   const buttonsRow = document.createElement("div");
   const cancelButton = document.createElement("button");
   cancelButton.textContent = "Cancel";
