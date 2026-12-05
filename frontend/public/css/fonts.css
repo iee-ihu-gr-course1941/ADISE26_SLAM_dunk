@@ -1,0 +1,10 @@
+/*η γραμματοσειρα Tsigaro σε ολο το site*/
+@font-face {
+  font-family: "Tsigaro";
+  src: url("/fonts/Tsigaro.otf") format("opentype");
+}
+
+/*!important: για να κυριαρχει το font Tsigaro εναντι αλλων που εχουν μπει σε καθε σελιδα css*/
+* {
+  font-family: "Tsigaro", sans-serif !important;
+}

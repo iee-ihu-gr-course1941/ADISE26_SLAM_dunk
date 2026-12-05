@@ -65,7 +65,7 @@
   top: 126px;
   width: 1445px;
   margin: 0;
-  padding: 0;
+  padding: 14px; 
   list-style: none;
 }
 
@@ -74,18 +74,19 @@
   display: grid;
   grid-template-columns: 130px 1fr 280px 360px;
   align-items: center;
-  height: 63px;
+  height: 54px;
   padding: 0 24px;
   box-sizing: border-box;
-  border: 1px solid #000;
-  background: linear-gradient(to bottom, #d56502, #c58700);
-  font-size: 40px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #1a0b00;
+  font-size: 32px;
   white-space: nowrap;
 }
 
-/*για να μην διπλασιαζεται η γραμμη αναμεσα σε δυο γραμμες*/
+/*κενο αναμεσα στις γραμμες*/
 .leaderboard-row + .leaderboard-row {
-  border-top: none;
+  margin-top: 6px;
 }
 
 .leaderboard-username {
@@ -119,59 +120,22 @@
   font-size: 40px;
 }
 
-.leaderboard-arrow {
+/*.leaderboard-pagination μπροστα για να κερδιζει το μεγεθος του app-button*/
+.leaderboard-pagination .leaderboard-arrow {
   width: 96px;
   height: 78px;
   padding: 0;
-  border: 1px solid #000;
-  background: #d9d9d9;
-  font-family: "Inter", sans-serif;
+  justify-content: center;
   font-size: 64px;
   line-height: 1;
-  color: #000;
-  cursor: pointer;
-  border-radius: 12px;
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 
-.leaderboard-arrow:hover:not(:disabled) {
-  filter: brightness(1.1);
-  box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
+/*back button*/
 .leaderboard-back-button {
   position: absolute;
   left: 20px;
   top: 20px;
   z-index: 1;
-  width: 220px;
-  height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #000;
-  background: linear-gradient(to bottom, #d56502, #c58700);
-  font-size: 56px;
-  color: #000;
-  text-decoration: none;
-  cursor: pointer;
-  border-radius: 12px;
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
-}
-
-.leaderboard-back-button:hover {
-  filter: brightness(1.1);
-  box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 /*για οταν δεν υπαρχει προηγουμενη/επομενη σελιδα*/

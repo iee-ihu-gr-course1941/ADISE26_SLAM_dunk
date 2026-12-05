@@ -1,0 +1,82 @@
+/*σελιδα settings με styling παρομοιο με αυτο του menu.css*/
+.settings-content {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.settings-title {
+  margin: 0;
+  font-size: 72px;
+  font-weight: 700;
+  color: #000;
+}
+
+.settings-panel {
+  width: 1000px;
+  padding: 28px 32px;
+}
+
+/*οι επικεφαλιδες Sound και Game μεσα στο πλαισιο*/
+.settings-heading {
+  margin: 0 0 16px;
+  font-size: 36px;
+  font-weight: 600;
+  color: #1a0b00;
+}
+
+/*to κενο πριν απο τη δευτερη επικεφαλιδα*/
+.settings-row + .settings-heading {
+  margin-top: 28px;
+}
+
+/*ονομα αριστερα, slider/checkbox δεξια*/
+.settings-panel .settings-row {
+  height: 90px;
+  padding: 0 32px;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+/*το slider και διπλα του η τιμη σε %*/
+.settings-control {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.settings-row input[type="range"] {
+  width: 400px;
+  accent-color: #1a0b00;
+  cursor: pointer;
+}
+
+.settings-value {
+  width: 90px;
+  text-align: right;
+}
+
+.settings-row input[type="checkbox"] {
+  width: 42px;
+  height: 42px;
+  accent-color: #1a0b00;
+  cursor: pointer;
+}
+
+/*Apply και Back buttons διπλα διπλα*/
+.settings-actions {
+  display: flex;
+  gap: 30px;
+}
+
+#settings-page .settings-actions .app-button {
+  width: 260px;
+  height: 90px;
+  justify-content: center;
+  font-size: 34px;
+}

@@ -1,0 +1,48 @@
+<!--η σελιδα Settings με ενταση ηχων, mute και αποκρυψη του info στο game-->
+<link rel="stylesheet" href="/css/menu.css" />
+<link rel="stylesheet" href="/css/settings.css" />
+<!--κοινη εμφανιση σαν αυτη στο profile-->
+<link rel="stylesheet" href="/css/buttons.css" />
+<div id="settings-page" class="menu-page">
+  <img src="/css/images/tree-branch-onitama.png" class="menu-branch-onitama" alt="" />
+  <img src="/css/images/temple-with-branches.png" class="menu-temple" alt="" />
+  <img src="/css/images/tree-with-braches.png" class="menu-tree" alt="" />
+  <img src="/css/images/tree-branch-right.png" class="menu-branch-right" alt="" />
+  <!--τιτλος, πλαισιο και κουμπια μαζι στο κεντρο της σελιδας-->
+  <div class="settings-content">
+    <h1 class="settings-title">Settings</h1>
+
+    <!--οι ρυθμισεις αποθηκευονται στο localStorage απο το settings.js-->
+    <div class="settings-panel app-panel">
+      <!--ρυθμισεις ηχου-->
+      <h2 class="settings-heading">Sound</h2>
+      <label class="settings-row app-row">Music
+        <span class="settings-control">
+          <input type="range" id="music-volume" min="0" max="100" />
+          <span id="music-value" class="settings-value"></span>
+        </span>
+      </label>
+      <label class="settings-row app-row">Sound effects
+        <span class="settings-control">
+          <input type="range" id="sfx-volume" min="0" max="100" />
+          <span id="sfx-value" class="settings-value"></span>
+        </span>
+      </label>
+      <label class="settings-row app-row">Mute all
+        <input type="checkbox" id="mute-all" />
+      </label>
+
+      <!--ρυθμισεις για το game-->
+      <h2 class="settings-heading">Game</h2>
+      <label class="settings-row app-row">Hide info
+        <input type="checkbox" id="hide-info" />
+      </label>
+    </div>
+
+    <!--το Apply αποθηκευει και εφαρμοζει τις ρυθμισεις και στα δεξια του εχει το κουμπι το Back-->
+    <div class="settings-actions">
+      <button type="button" id="settings-apply" class="app-button">Apply</button>
+      <a href="/menu" id="settings-back" class="app-button router-link"><img src="/css/images/back-black.png" alt="" />Back</a>
+    </div>
+  </div>
+</div>

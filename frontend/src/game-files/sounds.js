@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { getMusicVolume, getSfxVolume } from '../js/settings.js'; //οι εντασεις απο τα settings
 export function createSounds(camera, backgroundMusicPath) {
     //ο listener που λειτουργει σαν "μικροφωνο" πανω στην καμερα για να παρει τους ηχους
     const listener = new THREE.AudioListener();
@@ -9,7 +10,7 @@ export function createSounds(camera, backgroundMusicPath) {
     audioLoader.load(backgroundMusicPath, function (buffer) {
         backgroundSound.setBuffer(buffer);
         backgroundSound.setLoop(true);  //ο ηχος μπαινει σε λουπα
-        backgroundSound.setVolume(0.4);  //χαμηλη ενταση για να προηγουνται τα sound effects
+        backgroundSound.setVolume(0.4 * getMusicVolume());  //χαμηλη ενταση για να προηγουνται τα sound effects (ενταση ρυθμιζομενη απο settings)
         backgroundSound.play();
     });
 
@@ -26,7 +27,7 @@ export function createSoundEffect(sounds, soundPath) {
     sounds.audioLoader.load(soundPath, function (buffer) {
         sound.setBuffer(buffer);
         sound.setLoop(false);
-        sound.setVolume(1);
+        sound.setVolume(getSfxVolume()); //η ενταση απο τα settings (πριν ηταν 1)
     });
     return sound;
 }
