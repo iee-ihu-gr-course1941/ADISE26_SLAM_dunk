@@ -115,7 +115,12 @@ class GameController extends Controller
                     $game = $this->applyMove($game, $player, $data);
                 } elseif ($action === 'pass') {
                     $game = $this->passTurn($game, $player, $data['card_id']);
-                } else {
+                } elseif ($action === 'forfeit') {
+                    $game = $this->forfeitGame($game, $player);
+                }elseif ($action === 'forfeit') {
+                    $winner = $this->otherPlayer($player);
+                    $game = $this->finishGame($game, $winner, 'forfeit');
+                }else {
                     throw new LogicException('Unknown game action.');
                 }
             } catch (InvalidArgumentException $exception) {
@@ -746,7 +751,9 @@ class GameController extends Controller
         return $this->startTurnTimer($game);
     }
 
-
+    public function forfeit(Request $request): JsonResponse{
+        return $this->processRequest($request, 'forfeit');
+    }
 
 
 

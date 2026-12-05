@@ -33,6 +33,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/game', [GameController::class, 'show']);
         Route::post('/game/start', [GameController::class, 'start']);
         Route::post('/game/move', [GameController::class, 'move']);
+        Route::post('/game/forfeit', [GameController::class, 'forfeit']);
 
         // Friend Endpoints
         Route::get('/friends', [FriendController::class,'index']);
