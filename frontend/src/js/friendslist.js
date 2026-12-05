@@ -65,7 +65,7 @@ function sendFriendRequest(username,id){
 //Apodoxh request apo thn selida ton request meso koumpiou accept pou tha einai mesa sto request kato apo to onoma tou xrhsth pou to esteile
 function acceptFriendRequest(requestId){
   $.ajax({
-    url: `/api/v1/friend_requests/${requestId}/accept`,
+    url: `/api/v1/friend-requests/${requestId}/accept`,
     accepts: "application/json",
     method: 'POST',
     credentials: 'include',
@@ -77,7 +77,7 @@ function acceptFriendRequest(requestId){
 //Apodoxh request apo thn selida ton request meso koumpiou accept pou tha einai mesa sto request kato apo to onoma tou xrhsth pou to esteile
 function rejectFriendRequest(requestId){
   $.ajax({
-    url: `/api/v1/friend_requests/${requestId}/reject`,
+    url: `/api/v1/friend-requests/${requestId}/reject`,
     accepts: "application/json",
     method: 'POST',
     credentials: 'include',
@@ -89,7 +89,7 @@ function rejectFriendRequest(requestId){
 //Function gia na kanoume akurosh enos friend request (gia na mhn fame akuro).
 function cancelOutgoingFriendRequest(id){
   $.ajax({
-    url: `/api/v1/friend_requests/${id}`,
+    url: `/api/v1/friend-requests/${id}`,
     accepts: "application/json",
     method: 'DELETE',
     credentials: 'include',
