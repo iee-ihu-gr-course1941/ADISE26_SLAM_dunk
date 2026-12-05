@@ -11,6 +11,9 @@ studentLoader.setPath('/models/student/');
 
 //loadAsync αντι για load για να ξερουμε ποτε τελειωσε το load
 //το modelsLoaded τελειωνει οταν φορτωσουν και τα δυο μοντελα (το περιμενει το game.js πριν ζωγραφισει τα πιονια)
+//to parakato jekinaei 2 async loads parallhla
+//to promise all perimenei mexri na kanoun resolve kai ta 2 promises, an 1 apotuxei, olo kanei fail
+//Epeita dinoume stis metablhtes master kai student tis metablhtes master template kai student template, otan ginontai resolve ta promises
 export const modelsLoaded = Promise.all([
   masterloader.loadAsync('master.obj'),
   studentLoader.loadAsync('student.obj'),

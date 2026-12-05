@@ -7,6 +7,7 @@ let errorTimeout = null;
 let errorMessage = null;
 let exists;
 let backButton;
+let timer;
 window.initializeLobbies = initializeLobbies;
 const audio = new Audio();
 audio.src = "/audios/user-click.mp3";
@@ -19,10 +20,22 @@ function initializeLobbies(){
   $("#create-lobby-button").click(createLobby);
   $("#delete-lobby-button").click(deleteLobby);
   backButton = document.getElementById("back");
+  timer = null;
   initFriendslist();
   getLobbies();
 }
 
+function updateState(){
+   $.ajax({
+    url: GET_LOBBIES_ENDPOINT,
+    accepts: "application/json",
+    method: 'GET',
+    credentials: 'include',
+    success: createLobbiesList,
+    error: show_error_message,
+    complete: scheduleStateUpdate
+  });
+}
 
 function getLobbies(){
   $.ajax({
@@ -31,9 +44,9 @@ function getLobbies(){
     method: 'GET',
     credentials: 'include',
     success: createLobbiesList,
-    error: show_error_message
-  }
-  );
+    error: show_error_message,
+    complete: scheduleStateUpdate
+  });
 }
 
 function createLobby(){
@@ -47,7 +60,8 @@ function createLobby(){
     data: data,
     credentials: 'include',
     success: navigateToGame,
-    error: show_error_message
+    error: show_error_message,
+    complete: scheduleStateUpdate
   });
 }
 
@@ -63,6 +77,7 @@ function deleteLobby(){
     credentials: 'include',
     success: getLobbies,
     error: show_error_message,
+    complete: scheduleStateUpdate
   });
 }
 
@@ -168,6 +183,14 @@ function createLobbyListElement(lobby){
   return lobbyBox;
 }
 
+function scheduleStateUpdate(){
+  clearTimeout(timer);
+  timer = setTimeout(updateState,newLobbies() ? 2000 : 15000);
+}
+
+function newLobbies(){
+  return listOfLobbies.children().toArray().some(el => el.textContent.includes('id'));
+}
 
 function show_message(message){
   listOfLobbies.empty();
