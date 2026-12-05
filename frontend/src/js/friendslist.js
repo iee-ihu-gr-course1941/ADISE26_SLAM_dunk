@@ -7,13 +7,14 @@ let outgoingRequestList;
 let friendslist;
 let sendFriendRequestButton;
 let usernameInput;
+let idInput;
 export function initFriendslist(){
   friendslist = document.getElementById("friends-list-ul");
   requestlist = document.getElementById("request-list-ul");
   sendFriendRequestButton = document.getElementById("send-friend-request");
   outgoingRequestList = document.getElementById("out-request-list-ul");
   usernameInput = document.getElementById("username-input");
-  
+  idInput = document.getElementById("id-input");
   if(!friendslist){
     return;
   }
@@ -235,7 +236,8 @@ function createNewIncomingRequestListItem(item){
 
 function handleFriendRequest(){
   let username = usernameInput.value;
-  sendFriendRequest(username,0);
+  let id = idInput.value; 
+  sendFriendRequest(username,id);
 }
 
 function showMessage(message){
