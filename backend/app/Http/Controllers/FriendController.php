@@ -6,39 +6,111 @@ use App\Models\Friend;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class FriendController extends Controller
 {
     /**
      * GET /api/v1/friends
-     * get accepted friend requests from either direction
+     * get accepted friend requests from either direction (now with live presence)
      */
     public function index(Request $request): JsonResponse{
         $userId = $this->getAuthenticatedUserId($request);
+
         $friendships = Friend::userRequests($userId)
             ->where('status', 'accepted')
-            ->with(['sender:id,username', 'receiver:id,username'])
+            ->with(['sender:id,username,last_active', 'receiver:id,username,last_active'])
             ->get();
 
-        $friends = collect();
-        foreach ($friendships as $friendship) {
-            if ($friendship->sender_id === $userId){
-                $friend = $friendship->receiver;
-            }else{
-                $friend = $friendship->sender;
-            }
-            if ($friend !== null){
-                $friends->push([
-                    'id' => $friend->id,
-                    'username' => $friend->username,
-                ]);
+        $friendUsers = $friendships
+            ->map(fn (Friend $f) => $f->sender_id === $userId ? $f->receiver : $f->sender)
+            ->filter()
+            ->unique('id')
+            ->values();
+
+        if ($friendUsers->isEmpty()) {
+            return response()->json(['friends' => []]);
+        }
+
+        $friendIds = $friendUsers->pluck('id')->all();
+
+        // Query for all waiting/in_progress games involving friends
+        $activeGames = DB::table('games')
+            ->whereIn('status', ['waiting', 'in_progress'])
+            ->where(function ($q) use ($friendIds) {
+                $q->whereIn('player1_id', $friendIds)
+                  ->orWhereIn('player2_id', $friendIds);
+            })
+            ->select('id', 'mode', 'status', 'player1_id', 'player2_id')
+            ->get();
+
+        $statusByUserId = [];
+        foreach ($activeGames as $game) {
+            foreach ([$game->player1_id, $game->player2_id] as $playerId) {
+                if ($playerId === null || !in_array($playerId, $friendIds)) {
+                    continue;
+                }
+                $playerId = (int) $playerId;
+
+                if ($game->status === 'in_progress') {
+                    $statusByUserId[$playerId] = [
+                        'status' => 'in_game',
+                        'mode' => $game->mode,
+                        'lobby_id' => null,
+                    ];
+                } elseif ($game->status === 'waiting' &&
+                    $game->mode === 'pvp' &&
+                    $game->player2_id === null &&
+                    !isset($statusByUserId[$playerId]))
+                {
+                    $statusByUserId[$playerId] = [
+                        'status' => 'in_lobby',
+                        'lobby_id' =>(int) $game->id,
+                    ];
+                }
             }
         }
-        $friends = $friends
-            ->unique('id')
-            ->sortBy('username')
-            ->values();
+        $onlineCutoff = Carbon::now()->subMinutes(2);
+
+        $friends = $friendUsers
+            ->map(function (User $friend) use ($statusByUserId, $onlineCutoff): array{
+                $id = (int) $friend->id;
+
+                if (isset($statusByUserId[$id])) {
+                    $presence = $statusByUserId[$id]['status'];
+                    $lobbyId = $statusByUserId[$id]['lobby_id'] ?? null;
+                } elseif ($friend->last_active !== null && Carbon::parse($friend->last_active)->gte($onlineCutoff)) {
+                    $presence = 'online';
+                    $lobbyId = null;
+                } else {
+                    $presence = 'offline';
+                    $lobbyId = null;
+                }
+
+                return [
+                    'id' => $id,
+                    'username' => $friend->username,
+                    'presence' => $presence,
+                    'lobby_id' => $lobbyId,
+                ];
+        })
+            ->sortBy([
+                // sort the friends by their active status first (in_game > in_lobby > online > offline), then by username
+                fn (array $a, array $b) => match ($a['presence']) {
+                    'in_game' => 0,
+                    'in_lobby' => 1,
+                    'online' => 2,
+                    default => 3,
+                } <=> match ($b['presence']) {
+                    'in_game' => 0,
+                    'in_lobby' => 1,
+                    'online' => 2,
+                    default => 3,
+                },
+                ['username', 'asc']
+            ])->values();
+
 
         return response()->json([
             'friends' => $friends,
@@ -54,7 +126,7 @@ class FriendController extends Controller
 
         $pending = Friend::userRequests($userId)
             ->where('status','pending')
-            ->with(['sender:id,username', 'receiver:id,username'])
+            ->with(['sender:id,username,last_active', 'receiver:id,username,last_active'])
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->get();
