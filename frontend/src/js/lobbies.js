@@ -189,7 +189,7 @@ function scheduleStateUpdate(){
 }
 
 function newLobbies(){
-  return listOfLobbies.children().toArray().some(el => el.textContent.includes('id'));
+  return listOfLobbies.children().toArray().some(element => element.textContent.includes('id'));
 }
 
 function show_message(message){
