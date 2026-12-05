@@ -8,6 +8,7 @@ let friendslist;
 let sendFriendRequestButton;
 let usernameInput;
 let idInput;
+let timer;
 export function initFriendslist(){
   friendslist = document.getElementById("friends-list-ul");
   requestlist = document.getElementById("request-list-ul");
@@ -19,11 +20,36 @@ export function initFriendslist(){
     return;
   }
   sendFriendRequestButton.addEventListener("click",handleFriendRequest);
-  getAllFriends();
-  getAllFriendRequests();
+  timer = null;
+  updateStateHandler();
 }
 
 //Fetcharei olous tous filous tou xrhsth kai dhmiourgei mia list me ta profile kai koumpia gia remove
+
+function updateStateHandler(){
+  $.ajax({
+    url: GET_ALL_FRIENDS_ENDPOINT,
+    accepts: "application/json",
+    method: 'GET',
+    credentials: 'include',
+    success: createFriendsList,
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
+  });
+
+  $.ajax({
+    url: GET_ALL_FRIEND_REQUESTS_ENDPOINT,
+    accepts: "application/json",
+    method: 'GET',
+    credentials: 'include',
+    success: createRequestLists,
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
+  });
+}
+
+//Fetcharei ola ta requests pros kai apo to xrhsth kai dhmiourgei mia list
+//Tha do pou tha thn balo thn list
 function getAllFriends(){
   $.ajax({
     url: GET_ALL_FRIENDS_ENDPOINT,
@@ -31,12 +57,11 @@ function getAllFriends(){
     method: 'GET',
     credentials: 'include',
     success: createFriendsList,
-    error: show_error_message
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
   });
 }
 
-//Fetcharei ola ta requests pros kai apo to xrhsth kai dhmiourgei mia list
-//Tha do pou tha thn balo thn list
 function getAllFriendRequests(){
   $.ajax({
     url: GET_ALL_FRIEND_REQUESTS_ENDPOINT,
@@ -44,7 +69,8 @@ function getAllFriendRequests(){
     method: 'GET',
     credentials: 'include',
     success: createRequestLists,
-    error: show_error_message
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
   });
 }
 
@@ -59,7 +85,8 @@ function sendFriendRequest(username,id){
     data: data,
     credentials: 'include',
     success: getAllFriendRequests,
-    error: show_error_message
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
   });
 }
 
@@ -71,7 +98,8 @@ function acceptFriendRequest(requestId){
     method: 'POST',
     credentials: 'include',
     success: getAllFriendRequests,
-    error: show_error_message
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
   });
 }
 
@@ -83,7 +111,8 @@ function rejectFriendRequest(requestId){
     method: 'POST',
     credentials: 'include',
     success: getAllFriendRequests,
-    error: show_error_message
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
   });
 }
 
@@ -95,7 +124,8 @@ function cancelOutgoingFriendRequest(id){
     method: 'DELETE',
     credentials: 'include',
     success: getAllFriendRequests,
-    error: show_error_message
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
   });
 }
 
@@ -107,7 +137,8 @@ function removeFriend(friendUserId){
     method: 'DELETE',
     credentials: 'include',
     success: getAllFriends,
-    error: show_error_message
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
   });
 }
 
@@ -244,6 +275,15 @@ function showMessage(message){
   const messageDiv = document.createElement("div");
   messageDiv.textContent = message;
   return messageDiv
+}
+
+function schedule_friends_and_requests_update(){
+  clearTimeout(timer);
+  timer = setTimeout(updateStateHandler,doIhavePending() ? 2000 : 15000);
+}
+
+function doIhavePending(){
+  return Array.from(requestlist.children).some(element => element.textContent.includes('pending'));
 }
 
 function show_error_message(){
