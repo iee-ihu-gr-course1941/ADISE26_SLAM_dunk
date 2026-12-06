@@ -211,6 +211,7 @@ function createScene(){
       }
       if(data.game.winner_id !== null){
         showGameWinner(data);
+        blockPiecesAndCards();
       }
       showLegalMoves();
     }
@@ -413,6 +414,16 @@ function showGameWinner(data){
     winner: data.game.winner_username,
     winType: data.game.win_type,
   });
+}
+
+function blockPiecesAndCards(){
+  let i = 0;
+  for(i=0;i<draggables.length;i++){
+    draggables[i].userData.owner = null;
+  }
+  window.removeEventListener("pointerdown",selectedPawn);
+  window.removeEventListener("pointerdown",handleSelectCard);
+  window.removeEventListener("pointerdown",movePawn);
 }
 
 window.createScene = createScene;
