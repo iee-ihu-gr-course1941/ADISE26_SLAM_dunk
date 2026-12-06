@@ -52,6 +52,19 @@
         <button id="create-lobby-button" class="create-lobby-button">+ Create Lobby</button>
         <button id="delete-lobby-button" class="delete-lobby-button">&times; Delete Lobby</button>
       </div>
+
+      <div class="overlay" id="create-lobby-overlay" hidden>
+        <div class="modal">
+          <h2>Create New Lobby</h2>
+          <label for="turn-seconds-input">Turn duration (seconds)</label>
+          <input type="number" id="turn-seconds-input" placeholder="E.g: 30">
+          <div class="buttons">
+            <button type="button" id="cancel-create-lobby">Cancel</button>
+            <button type="button" id="confirm-create-lobby">Confirm</button>
+          </div>
+        </div>
+      </div>
+
       <div id="list-lobbies-div">
         <div id="list-lobbies"></div>
       </div>
