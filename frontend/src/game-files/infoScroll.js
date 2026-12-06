@@ -106,6 +106,7 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
     //κουμπι "Show info"
     const showButton = document.createElement("button");
     showButton.textContent = "Show info";
+    showButton.className = "app-button"; //ιδιο στυλ με τα υπολοιπα κουμπια (απο το buttons.css)
     Object.assign(showButton.style, {
         position: "fixed",
         right: "24px",
@@ -113,12 +114,6 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
         zIndex: "10",
         display: "none",
         padding: "16px 36px",
-        font: "24px Inter, Arial, sans-serif",
-        color: "#000",
-        border: "1px solid #070606",
-        background: "linear-gradient(to bottom, #d56502, #c58700)",
-        boxShadow: "0 3px 8px rgba(0, 0, 0, 0.35)",
-        cursor: "pointer",
     });
 
     closeButton.addEventListener("click", () => {

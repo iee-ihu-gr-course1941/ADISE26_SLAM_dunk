@@ -109,10 +109,25 @@ a.prototype-link {
   /*προσθηκη position, size και gradient απο το figma*/
   position: absolute;
   left: 501px;
-  top: 455px;
-  width: 917px;
-  height: 461px;
+  top: 460px;
+  width: 930px;
+  height: 390px;
   background: linear-gradient(to bottom, rgba(208, 98, 0, 1), rgba(255, 175, 0, 1));
+}
+
+/*πλαισιο με το ιδιο στυλ με τα κουμπια του main menu (χρωμα, περιγραμμα, γωνιες, σκια)*/
+.about-frame-7 {
+  border: 1px solid rgba(60, 30, 0, 0.25);
+  border-radius: 12px;
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 1), rgba(197, 135, 0, 1));
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/*ιδιο χρωμα γραμματων με τα κουμπια του main menu*/
+.text-9 .text-black {
+  color: #1a0b00;
 }
 
 .text-8 {
@@ -190,4 +205,14 @@ a.prototype-link {
     padding-left: 16px;
     padding-right: 16px;
   }
+}
+
+/*θεση και μεγεθος του κουμπιου Back*/
+.about-1 .about-back-button {
+  position: absolute;
+  left: 875px;
+  top: 880px;
+  width: 190px;
+  height: 90px;
+  font-size: 34px;
 }

@@ -107,7 +107,7 @@ Prosorina gia testing
   text-align: left;
   font-family: var(--font-family-inter);
   font-weight: normal;
-  font-size: 64px;
+  font-size: 60px;
   text-decoration: none;
   text-transform: none;
   color: var(--text-black);
@@ -159,7 +159,7 @@ Prosorina gia testing
   /*προσθηκη position, width και white-space*/
   position: absolute;
   left: 843px;
-  top: 738px;
+  top: 744px;
   width: 324px;
   white-space: nowrap;
 }
@@ -304,6 +304,23 @@ Prosorina gia testing
 .rectangle-iee-3:active,
 .rectangle-about-4:active {
   filter: brightness(0.92);
+}
+
+/*ιδιο περιγραμμα με τα κουμπια του main menu*/
+.rectangle-iee-3,
+.rectangle-about-4 {
+  border: 1px solid rgba(60, 30, 0, 0.25);
+}
+
+/*ιδιο χρωμα και παχος γραμματων με τα κουμπια του main menu*/
+.text-5,
+.text-8 {
+  font-weight: 700;
+}
+
+.text-5 .text-black,
+.text-8 .text-black {
+  color: #1a0b00;
 }
 
 /*κειμενα, εικονιδια και εικονες (δεντρα, ναος κλπ)*/
