@@ -20,8 +20,22 @@ const routes = {
   "/settings": "/pages/settings.html"
 };
 
+//σελιδες που ανοιγουν χωρις login 
+const publicPages = ["/", "/about"];
+
 const handleLocation = async () => {
-  const path = window.location.pathname;
+  let path = window.location.pathname;
+  //αν η σελιδα χρειαζεται login ρωταμε το backend αν ειμαστε συνδεδεμενοι (αλλιως γυρναμε στην αρχικη)
+  if (!publicPages.includes(path)) {
+    const response = await fetch("/api/v1/profile", {
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) {
+      window.history.replaceState({}, "", "/");
+      path = "/";
+    }
+  }
   const route = routes[path] || routes[404];
   const html = await fetch(route).then((data) => data.text());
   document.getElementById("main-page").innerHTML = html;
