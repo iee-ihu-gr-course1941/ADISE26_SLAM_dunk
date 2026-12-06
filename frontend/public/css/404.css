@@ -1,0 +1,23 @@
+/*τα κειμενα της σελιδας 404 στο κεντρο, το ενα κατω απο το αλλο*/
+.not-found-content {
+  position: absolute;
+  left: 0px;
+  top: 438px;
+  width: 1920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  color: #1a0b00;
+  white-space: nowrap;
+}
+
+.not-found-title {
+  margin: 0;
+  font-size: 120px;
+}
+
+.not-found-text {
+  margin: 0;
+  font-size: 56px;
+}
