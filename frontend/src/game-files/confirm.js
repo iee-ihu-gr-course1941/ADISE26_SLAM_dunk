@@ -50,12 +50,13 @@ const Confirm = {
             });
         });
         document.body.appendChild(template.content);
-        console.log(options);
   },
   _close(confirmEl) {
         confirmEl.classList.add("confirm--close");
         confirmEl.addEventListener("animationend", () => {
-            document.body.removeChild(confirmEl);
+          if(confirmEl.parentNode){
+            confirmEl.parentNode.removeChild(confirmEl);
+          }
         });
     },
   };

@@ -30,10 +30,6 @@ function createScene(){
         RED: "#C41E3A", //Red player piece color
         BLUE: "#1565C0", //Blue player piece color
     };
-    const PAWNS_ROTATION = {
-        RED: ((3 * Math.PI)/2),
-        BLUE: -((3 * Math.PI)/2)
-    }
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
     const draggables = []; //Set gia ta pionia pou einai paralhla kai draggable
@@ -211,6 +207,9 @@ function createScene(){
       createGameCards(data.game);
       if(oldNeutralCard && oldNeutralCard !== data.game.neutral_card_id){
         playSoundEffect(cardExchangeSound);
+      }
+      if(data.game.winner_id !== null){
+        showGameWinner(data);
       }
       showLegalMoves();
     }
@@ -405,6 +404,10 @@ function decideGameStatusColor(status){
       break;
   }
   return styling;
+}
+
+function showGameWinner(data){
+  
 }
 
 window.createScene = createScene;
