@@ -82,8 +82,8 @@ function confirmation(){
 //Dhmiourgei neo pvp lobby
 function handlePvPLobbyCreation(){
   input = document.getElementById("turn-seconds-input");
-  let inputValue = input.value;
-  if(inputValue > 6000 || inputValue < 15 || inputValue !== Number()){
+  let inputValue = Number(input.value);
+  if(inputValue > 6000 || inputValue < 15){
     showInputError("Invalid input, please try between 15 and 6000");
     return;
   }
@@ -95,8 +95,8 @@ function handlePvPLobbyCreation(){
 //Dhmiourgei neo pvc lobby
 function handleCPULobbyCreation(){
   input = document.getElementById("turn-seconds-input");
-  let inputValue = input.value;
-  if(inputValue > 6000 || inputValue < 15 || inputValue !== Number()){
+  let inputValue = Number(input.value);
+  if(inputValue > 6000 || inputValue < 15){
     showInputError("Invalid input, please try between 15 and 6000");
     return;
   }
@@ -236,11 +236,6 @@ function joinLobby(id){
     success: navigateToGame,
     error: show_error_message
   });
-}
-
-function show_result(data){
-  listOfLobbies = data;
-  console.log(listOfLobbies);
 }
 
 function createLobbiesList(data){
