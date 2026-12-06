@@ -12,6 +12,10 @@ use InvalidArgumentException;
 use LogicException;
 use App\Models\User;
 use App\Services\LeaderboardService;
+use App\Models\Game;
+use App\Models\Card;
+use App\Models\CardMove;
+use App\Models\GamePiece;
 
 class GameController extends Controller
 {
@@ -185,31 +189,24 @@ class GameController extends Controller
     private function getCurrentGameId(Request $request, string $action): int
     {
         $userId = $this->getAuthenticatedUserId($request);
-        $games = DB::table('games')
-            ->where(function ($query) use ($userId) {
-                $query->where('player1_id', $userId);
-                $query->orWhere('player2_id', $userId);
-            })
-            ->whereIn('status', ['waiting', 'in_progress'])
+        $games = Game::forUser($userId)
+            ->active()
             ->limit(2)
             ->get();
-        if (count($games) > 1) {
+        if ($games->count() > 1) {
             abort(400, 'User has more than one game in progress');
         }
-        if (count($games) === 1) {
-            return (int)$games[0]->id;
+        if ($games->count() === 1) {
+            return $games->first()->id;
         }
 
         if ($action === 'show') {
-            $lastGame = DB::table('games')
-                ->where(function ($query) use ($userId) {
-                    $query->where('player1_id', $userId);
-                    $query->orWhere('player2_id', $userId);
-                })
-                ->where('status', 'finished')
+            $lastGame = Game::forUser($userId)
+                ->where('status','finished')
                 ->orderByDesc('updated_at')
                 ->orderByDesc('id')
                 ->first();
+
             if ($lastGame !== null) {
                 return (int)$lastGame->id;
             }
@@ -219,71 +216,45 @@ class GameController extends Controller
 
 
     //only called inside transactions
+    //Only called inside transactions
     private function loadGame(int $gameId): array
     {
-        $row = DB::table('games')->where('id', $gameId)->lockForUpdate()->first();
-        if ($row === null) {
+        $record = Game::with([
+            'player1:id,username',
+            'player2:id,username',
+            'winner:id,username',
+            'pieces',
+        ])
+            ->whereKey($gameId)
+            ->lockForUpdate()
+            ->first();
+
+        if ($record === null) {
             abort(404, 'Game not found');
         }
 
-        //queriee bualder,,, he returns the ooobjects! convert database roaw rowaw to arraah raayy
-        //the typecast (array) changes the database row object into an associative php array (i loooove php)
-        $game = (array)$row;
-        $integerFields = [
-            'id', 'player1_id', 'current_turn', 'turn_duration_seconds',
-            'p1_card1_id', 'p1_card2_id', 'p2_card1_id', 'p2_card2_id',
-            'neutral_card_id',
-        ];
-        foreach ($integerFields as $field) {
-            //typecast (int) converts database values "2" str to int
-            $game[$field] = (int)$game[$field];
-        }
-        if ($game['player2_id'] !== null) {
-            $game['player2_id'] = (int)$game['player2_id'];
-        }
-        if ($game['winner_id'] !== null) {
-            $game['winner_id'] = (int)$game['winner_id'];
-        }
+        //keep existing fields without adding relationship objects
+        $game = $record->attributesToArray();
 
+        $game['p1_username'] = $record->player1?->username;
 
-        $userIds = array_values(array_filter([
-            $game['player1_id'],
-            $game['player2_id'],
-            $game['winner_id'],
-        ], fn ($id) => $id !== null));
-
-        $usernamesById = [];
-        if (!empty($userIds)) {
-            $userRows = DB::table('users')
-                ->whereIn('id', $userIds)
-                ->select('id', 'username')
-                ->get();
-
-            foreach ($userRows as $u) {
-                $usernamesById[(int) $u->id] = $u->username;
-            }
-        }
-
-        $game['p1_username'] = $usernamesById[$game['player1_id']] ?? null;
         $game['p2_username'] = $game['player2_id'] !== null
-            ? ($usernamesById[$game['player2_id']] ?? null)
+            ? $record->player2?->username
             : ($game['mode'] === 'pvc' ? 'CPU' : null);
-        $game['winner_username'] = $game['winner_id'] !== null
-            ? ($usernamesById[$game['winner_id']] ?? null)
-            : ($game['status'] === 'finished' && $game['mode'] === 'pvc' ? 'CPU' : null);
 
-        $game['pieces'] = [];
-        $rows = DB::table('game_pieces')->where('game_id', $gameId)->get();
-        foreach ($rows as $row) {
-            $piece = (array)$row;
-            $piece['id'] = (int)$piece['id'];
-            $piece['game_id'] = (int)$piece['game_id'];
-            $piece['owner'] = (int)$piece['owner'];
-            $piece['x'] = (int)$piece['x'];
-            $piece['y'] = (int)$piece['y'];
-            $piece['is_alive'] = (bool)$piece['is_alive'];
-            $game['pieces'][$piece['piece_code']] = $piece;
-        }
+        $game['winner_username'] = $game['winner_id'] !== null
+            ? $record->winner?->username
+            : (
+            $game['status'] === 'finished'
+            && $game['mode'] === 'pvc'
+                ? 'CPU'
+                : null
+            );
+
+        //keep piece code keys and an empty array for waiting games
+        $game['pieces'] = $record->pieces
+            ->keyBy('piece_code')
+            ->toArray();
 
         return $game;
     }
@@ -291,14 +262,13 @@ class GameController extends Controller
     private function loadCardMoves(): void
     {
         $this->cardMoves = [];
-        $rows = DB::table('card_moves')->get();
-        foreach ($rows as $row) {
-            $cardMove = (array)$row;
-            $cardId = (int)$cardMove['card_id'];
 
-            $this->cardMoves[$cardId][] = [
-                'dx' => (int)$cardMove['dx'],
-                'dy' => (int)$cardMove['dy'],
+        $moves = CardMove::all();
+
+        foreach ($moves as $move) {
+            $this->cardMoves[$move->card_id][] = [
+                'dx' => $move->dx,
+                'dy' => $move->dy,
             ];
         }
     }
@@ -319,16 +289,17 @@ class GameController extends Controller
         abort(403, 'You are not a player in this game.');
     }
 
-    private function startGame(array $game, int $player){
-        if ($player !== 1){
-            abort (403, 'Only player 1 can start the game.');
+    private function startGame(array $game, int $player)
+    {
+        if ($player !== 1) {
+            abort(403, 'Only player 1 can start the game.');
         }
 
-        if ($game['status'] !== 'waiting'){
+        if ($game['status'] !== 'waiting') {
             abort(403, 'Only a waiting game can be started.');
         }
 
-        //pvp needs another user, pvc reserves player 2 for the cpu
+        //PvP needs another user and PvC reserves player 2 for the CPU
         if ($game['mode'] === 'pvp') {
             if ($game['player2_id'] === null) {
                 abort(409, 'Wait for player 2 to join');
@@ -345,39 +316,56 @@ class GameController extends Controller
             abort(409, 'Invalid game mode');
         }
 
-        if ($game['turn_duration_seconds'] <= 0){
+        if ($game['turn_duration_seconds'] <= 0) {
             abort(409, 'The turn duration must be greater than 0.');
         }
 
-        if (count($game['pieces']) !== 0){
-            abort(409, 'The controller initializes pieces; the waiting board must be empty.');
+        if (count($game['pieces']) !== 0) {
+            abort(
+                409,
+                'The controller initializes pieces; the waiting board must be empty.'
+            );
         }
 
         $cardIds = [
-            $game['p1_card1_id'], $game['p1_card2_id'],
-            $game['p2_card1_id'], $game['p2_card2_id'], $game['neutral_card_id'],
+            $game['p1_card1_id'],
+            $game['p1_card2_id'],
+            $game['p2_card1_id'],
+            $game['p2_card2_id'],
+            $game['neutral_card_id'],
         ];
-        if(count(array_unique($cardIds)) !==5){
+
+        if (count(array_unique($cardIds)) !== 5) {
             abort(409, 'The game must have 5 different cards.');
         }
-        $cards = DB::table('cards')->whereIn('id', $cardIds)->get();
-        if (count($cards) !== 5){
+
+        //Read cards using Eloquent
+        $cards = Card::whereIn('id', $cardIds)->get();
+
+        if (count($cards) !== 5) {
             abort(409, 'A selected cards ID was not found.');
         }
-        foreach ($cardIds as $cardId){
+
+        foreach ($cardIds as $cardId) {
             $this->getCardMoves($cardId);
         }
 
-        //neutral card's seal selects the first player at game-start
-        foreach ($cards as $card){
-            $card = (array) $card;
-            if ((int) $card['id'] === $game['neutral_card_id']){
+        //Neutral card seal selects the first player
+        foreach ($cards as $card) {
+            $card = $card->attributesToArray();
+
+            if ((int) $card['id'] === $game['neutral_card_id']) {
                 $game['current_turn'] = (int) $card['starting_player'];
             }
         }
-        if ($game['current_turn'] !== 1 && $game['current_turn'] !== 2){
+
+        if (
+            $game['current_turn'] !== 1
+            && $game['current_turn'] !== 2
+        ) {
             abort(409, 'The neutral card has an invalid starting player.');
         }
+
         $game['pieces'] = $this->initialPieces($game['id']);
         $game['status'] = 'in_progress';
         $game['winner_id'] = null;
@@ -417,16 +405,19 @@ class GameController extends Controller
         return $pieces;
     }
 
-    private function saveGame(array $game):void{
-        // read previous status before updating game
-        $savedStatus = DB::table('games')
-            ->where('id', $game['id'])
-            ->value('status');
-        if($savedStatus === null){
+    private function saveGame(array $game): void
+    {
+        $record = Game::whereKey($game['id'])
+            ->lockForUpdate()
+            ->first();
+
+        if ($record === null) {
             abort(404, 'Game not found');
         }
 
-        DB::table('games')->where('id', $game['id'])->update([
+        $savedStatus = $record->status;
+
+        $record->fill([
             'status' => $game['status'],
             'current_turn' => $game['current_turn'],
             'winner_id' => $game['winner_id'],
@@ -438,13 +429,17 @@ class GameController extends Controller
             'neutral_card_id' => $game['neutral_card_id'],
             'turn_started_at' => $game['turn_started_at'],
             'turn_expires_at' => $game['turn_expires_at'],
-            'updated_at' => now()->toDateTimeString(),
         ]);
+
+        $record->updated_at = now()->toDateTimeString();
+        $record->save();
+
         foreach ($game['pieces'] as $piece) {
-            // The first array identifies the piece The second contains its state
-            // updateOrInsert creates it on start, or updates it on later turns
-            DB::table('game_pieces')->updateOrInsert(
-                ['game_id' => $game['id'], 'piece_code' => $piece['piece_code']],
+            //the relationship supplies game_id when creating a piece
+            $record->pieces()->updateOrCreate(
+                [
+                    'piece_code' => $piece['piece_code'],
+                ],
                 [
                     'owner' => $piece['owner'],
                     'type' => $piece['type'],
@@ -454,8 +449,12 @@ class GameController extends Controller
                 ]
             );
         }
+
         //update stats only when the game first becomes finished
-        if($savedStatus !== 'finished' && $game['status'] === 'finished'){
+        if (
+            $savedStatus !== 'finished'
+            && $game['status'] === 'finished'
+        ) {
             app(LeaderboardService::class)->recordResult($game);
         }
     }
