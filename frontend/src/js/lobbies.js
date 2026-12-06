@@ -31,11 +31,15 @@ function initializeLobbies(){
   overlay = document.getElementById("create-lobby-overlay");
   cancelButton = document.getElementById("cancel-create-lobby");
   confirmButton = document.getElementById("confirm-create-lobby");
-  confirmButton.addEventListener("click",confirmation);
+  confirmButton.addEventListener("click",confirmation); //Confirm button gia koino popup apla analoga me to game mode pou exoume auto tha kalesei thn antistoixh methodo dhmiourgeias game eite PVP eite CPU
   inputError = document.getElementById("input-error");
+
   cancelButton.addEventListener("click",closeLobbyCreation);
-  confirmButton.addEventListener("click",handlePvPLobbyCreation);
+
+  //To create lobby button anoigei to popup pernontas mesa to pvp game mode apla san string
   $("#create-lobby-button").click(openPvPLobbyCreation);
+
+  //To cpu lobby button anoigei to popup pernontas mesa to pvc game mode apla san string
   $(".cpugame").click(openCPULobbyCreation);
   $("#delete-lobby-button").click(deleteLobby);
   backButton = document.getElementById("back");
@@ -44,23 +48,28 @@ function initializeLobbies(){
   updateState();
 }
 
+//Anoigei to lobby popup me pvp sto currentmode perasmeno
 function openPvPLobbyCreation(){
   openLobbyCreation(GAME_MODES.pvp);
 }
 
+//Anoigei to lobby popup me pvc sto currentmode perasmeno
 function openCPULobbyCreation(){
   openLobbyCreation(GAME_MODES.pvc);
 }
 
+//Anoigei to lobby popup me to mode pou perasame analoga me to koumpi pou pathsame
 function openLobbyCreation(mode){
   currentMode = mode;
   overlay.classList.remove("is-hidden");
 }
 
+//Kleinei to lobby creation popup
 function closeLobbyCreation(){
   overlay.classList.add('is-hidden');
 }
 
+//Elegxei pio game mode perasame kai analoga kalei to antistoixo function gia na kanei tous elegxous kai epeita na kalesei to api gia na to dhmiourghsei
 function confirmation(){
   if(currentMode === GAME_MODES.pvc){
     handleCPULobbyCreation();
