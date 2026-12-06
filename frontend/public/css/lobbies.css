@@ -481,6 +481,10 @@ html, body {
   z-index: 1000;
 }
 
+.overlay[hidden] {
+  display: none;
+}
+
 .overlay--close {
   animation-name: overlay---close;
 }
