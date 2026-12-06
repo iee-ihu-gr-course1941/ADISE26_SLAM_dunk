@@ -525,7 +525,7 @@ class GameController extends Controller
         $game['status'] = 'finished';
         $game['winner_id'] = $winnerId;
         $game['winner_username'] = $winnerId !== null
-            ? ($winner === 1 ? ($game['player1_username'] ?? null) : ($game['player2_username'] ?? null))
+            ? ($winner === 1 ? ($game['p1_username'] ?? null) : ($game['p2_username'] ?? null))
             : ($game['mode'] === 'pvc' ? 'CPU' : null);
         $game['win_type'] = $winType;
         $game['turn_started_at'] = null;
