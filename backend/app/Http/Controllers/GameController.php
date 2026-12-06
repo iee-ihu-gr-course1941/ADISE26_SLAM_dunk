@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use LogicException;
+use App\Models\User;
+use App\Services\LeaderboardService;
 
 class GameController extends Controller
 {
@@ -416,6 +418,14 @@ class GameController extends Controller
     }
 
     private function saveGame(array $game):void{
+        // read previous status before updating game
+        $savedStatus = DB::table('games')
+            ->where('id', $game['id'])
+            ->value('status');
+        if($savedStatus === null){
+            abort(404, 'Game not found');
+        }
+
         DB::table('games')->where('id', $game['id'])->update([
             'status' => $game['status'],
             'current_turn' => $game['current_turn'],
@@ -443,6 +453,10 @@ class GameController extends Controller
                     'is_alive' => $piece['is_alive'],
                 ]
             );
+        }
+        //update stats only when the game first becomes finished
+        if($savedStatus !== 'finished' && $game['status'] === 'finished'){
+            app(LeaderboardService::class)->recordResult($game);
         }
     }
 

@@ -26,7 +26,6 @@ class Leaderboard extends Model
             'username'   => 'string',
             'wins'       => 'integer',
             'losses'     => 'integer',
-            'draws'      => 'integer',
             'elo'        => 'integer',
         ];
     }

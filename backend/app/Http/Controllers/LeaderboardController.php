@@ -14,7 +14,7 @@ class LeaderboardController extends Controller
     public function index(): JsonResponse
     {
         $leaderboard = DB::table('leaderboard')
-            ->select('username', 'wins', 'losses', 'draws', 'elo')
+            ->select('username', 'wins', 'losses', 'elo')
             ->orderByDesc('elo')
             ->paginate(13);
 
