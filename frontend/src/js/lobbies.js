@@ -8,6 +8,10 @@ let errorMessage = null;
 let exists;
 let backButton;
 let timer;
+let overlay;
+let input;
+let cancelButton;
+let confirmButton;
 window.initializeLobbies = initializeLobbies;
 const audio = new Audio();
 audio.src = "/audios/user-click.mp3";
@@ -17,13 +21,40 @@ function initializeLobbies(){
   if(listOfLobbies.length === 0){
     return;
   }
-  $("#create-lobby-button").click(createLobby);
+  overlay = document.getElementById("create-lobby-overlay");
+  cancelButton = document.getElementById("cancel-create-lobby");
+  confirmButton = document.getElementById("confirm-create-lobby");
+
+  cancelButton.addEventListener("click",closeLobbyCreation);
+  confirmButton.addEventListener("click",handleLobbyCreation);
+  $("#create-lobby-button").click(openLobbyCreation);
   $(".cpugame").click(createCpuGame); //το κουμπι vs CPU
   $("#delete-lobby-button").click(deleteLobby);
   backButton = document.getElementById("back");
   timer = null;
   initFriendslist();
   updateState();
+}
+
+function openLobbyCreation(){
+  overlay.classList.remove("is-hidden");
+  input.focus();
+}
+
+function closeLobbyCreation(){
+  overlay.classList.add('is-hidden');
+}
+
+function handleLobbyCreation(){
+  input = document.getElementById("turn-seconds-input");
+  let inputValue = input.value;
+  if(inputValue > 6000 || inputValue < 15 || inputValue !== Number()){
+    showInputError("Invalid input, please try between 15 and 6000");
+    return;
+  }
+  else{
+    createLobby(inputValue);
+  }
 }
 
 function updateState(){
@@ -50,9 +81,9 @@ function getLobbies(){
   });
 }
 
-function createLobby(){
+function createLobby(input){
   audio.play();
-  let data = {turn_duration_seconds:6000};
+  let data = {turn_duration_seconds:input};
   let sendData = JSON.stringify(data);
   $.ajax({
     url: GET_LOBBIES_ENDPOINT,

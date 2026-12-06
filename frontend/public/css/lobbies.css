@@ -481,7 +481,7 @@ html, body {
   z-index: 1000;
 }
 
-.overlay[hidden] {
+.overlay.is-hidden {
   display: none;
 }
 
