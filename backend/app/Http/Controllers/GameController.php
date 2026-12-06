@@ -83,9 +83,45 @@ class GameController extends Controller
         return $this->processRequest($request, 'move', $data);
     }
 
+    //each timeout commits before the requested action can fail
+    private function expireOverdueGames(int $userId): void
+    {
+        $gameIds = Game::forUser($userId)
+            ->where('status', 'in_progress')
+            ->whereNotNull('turn_expires_at')
+            ->where('turn_expires_at', '<=', now()->toDateTimeString())
+            ->orderBy('turn_expires_at')
+            ->orderBy('id')
+            ->pluck('id');
+
+        foreach ($gameIds as $gameId) {
+            DB::transaction(function () use ($gameId) {
+                $record = Game::whereKey($gameId)
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($record === null || $record->status !== 'in_progress') {
+                    return;
+                }
+
+                //recheck the current deadline after acquiring the lock
+                $game = $this->loadGame((int) $gameId);
+                $checkedGame = $this->applyTimeout($game);
+
+                if ($checkedGame['status'] !== $game['status']) {
+                    $this->saveGame($checkedGame);
+                }
+            }, 3);
+        }
+    }
+
+
     //shared flow for routes so far, private so it cannot be accessed, the public methods above call it with an action name
     private function processRequest(Request $request, string $action, array $data = []): JsonResponse
     {
+        //finish overdue games before counting active games
+        $userId = $this->getAuthenticatedUserId($request);
+        $this->expireOverdueGames($userId);
         //the function here runs all the changes parallel/together laravel will roll back the changes if some exception occurs
         return DB::transaction(function () use ($request, $action, $data) {
             //1 find the players game and load its board and card moves
