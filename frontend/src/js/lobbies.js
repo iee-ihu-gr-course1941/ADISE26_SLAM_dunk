@@ -62,7 +62,9 @@ function handleLobbyCreation(){
 function showInputError(message){
   inputError.classList.remove('is-hidden');
   inputError.textContent = message;
+  
   clearTimeout(hideTimeout);
+
   hideTimeout = setTimeout(() => {
     inputError.classList.add('is-hidden');
   }, 3000);
