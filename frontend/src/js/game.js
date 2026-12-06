@@ -8,6 +8,7 @@ import { createPieces, modelsLoaded } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
 import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
 import { returnConfirm } from '../game-files/confirm.js';
+import { returnWinner } from "../game-files/gameWinner.js";
 import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
 import { createInfoScroll } from '../game-files/infoScroll.js';
 import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
@@ -407,7 +408,11 @@ function decideGameStatusColor(status){
 }
 
 function showGameWinner(data){
-  
+  const winnerPopup = returnWinner();
+  winnerPopup.open({
+    winner: data.game.winner_id,
+    winType: data.game.win_type,
+  });
 }
 
 window.createScene = createScene;

@@ -1,0 +1,70 @@
+.winner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px;
+  box-sizing: border-box;
+  opacity: 0;
+  animation-name: confirm---open;
+  animation-duration: 0.2s;
+  animation-fill-mode: forwards;
+  display: flex;
+  flex-direction: column;    
+  align-items: center;
+  justify-content: center;
+  gap: 1.25em;
+}
+
+.winner_image {
+  width: 120px;
+  height: auto;
+  opacity: 0;
+  transform: scale(0.75);
+  animation-name: confirm__window---open;
+  animation-duration: 0.2s;
+  animation-fill-mode: forwards;
+  animation-delay: 0.2s;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+}
+
+.winner_name {
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 2em;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.75);
+  animation-name: confirm__window---open;
+  animation-duration: 0.2s;
+  animation-fill-mode: forwards;
+  animation-delay: 0.3s;
+}
+
+.winner_type {
+  color: #ff0000;
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-align: center;
+  padding: 0.4em 0.8em;
+  border: 2px solid #ff0000;
+  border-radius: 5px;
+  background: #222222;
+  opacity: 0;
+  transform: scale(0.75);
+  animation-name: confirm__window---open;
+  animation-duration: 0.2s;
+  animation-fill-mode: forwards;
+  animation-delay: 0.4s;
+}
+
+@keyframes winner__window---open {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
