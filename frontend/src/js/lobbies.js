@@ -12,6 +12,8 @@ let overlay;
 let input;
 let cancelButton;
 let confirmButton;
+let inputError;
+let hideTimeout;
 window.initializeLobbies = initializeLobbies;
 const audio = new Audio();
 audio.src = "/audios/user-click.mp3";
@@ -24,7 +26,7 @@ function initializeLobbies(){
   overlay = document.getElementById("create-lobby-overlay");
   cancelButton = document.getElementById("cancel-create-lobby");
   confirmButton = document.getElementById("confirm-create-lobby");
-
+  inputError = document.getElementById("input-error");
   cancelButton.addEventListener("click",closeLobbyCreation);
   confirmButton.addEventListener("click",handleLobbyCreation);
   $("#create-lobby-button").click(openLobbyCreation);
@@ -55,6 +57,15 @@ function handleLobbyCreation(){
   else{
     createLobby(inputValue);
   }
+}
+
+function showInputError(message){
+  inputError.classList.remove('is-hidden');
+  inputError.textContent = message;
+  clearTimeout(hideTimeout);
+  hideTimeout = setTimeout(() => {
+    inputError.classList.add('is-hidden');
+  }, 3000);
 }
 
 function updateState(){
