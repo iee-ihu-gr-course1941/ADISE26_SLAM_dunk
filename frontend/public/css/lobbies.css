@@ -577,13 +577,18 @@ html, body {
 }
 
 .modal .buttons button#confirm-create-lobby {
-  background: #ff0000;
+  background: linear-gradient(to bottom, #35913a, #2e7d32);
+  border-color: #2e7d32;
   color: #ffffff;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .modal .buttons button#confirm-create-lobby:hover {
-  background: #cc0000;
-  border-color: #cc0000;
+  background: linear-gradient(to bottom, #3ba842, #276a2b);
+  border-color: #276a2b;
+  filter: brightness(1.05);
 }
 
 @keyframes overlay---open {
