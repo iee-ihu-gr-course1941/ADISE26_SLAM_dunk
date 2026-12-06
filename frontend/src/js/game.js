@@ -410,7 +410,7 @@ function decideGameStatusColor(status){
 function showGameWinner(data){
   const winnerPopup = returnWinner();
   winnerPopup.open({
-    winner: data.game.winner_id,
+    winner: data.game.winner_username,
     winType: data.game.win_type,
   });
 }
