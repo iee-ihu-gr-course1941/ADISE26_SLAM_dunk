@@ -252,7 +252,6 @@ class GameController extends Controller
 
 
     //only called inside transactions
-    //Only called inside transactions
     private function loadGame(int $gameId): array
     {
         $record = Game::with([
