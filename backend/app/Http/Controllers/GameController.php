@@ -248,11 +248,19 @@ class GameController extends Controller
             $game['player1_id'],
             $game['player2_id'],
             $game['winner_id'],
-        ]));
+        ], fn ($id) => $id !== null));
 
-        $usernamesbyId= DB::table('users')
-            ->whereIn('id', $userIds)
-            ->pluck('username', 'id');
+        $usernamesById = [];
+        if (!empty($userIds)) {
+            $userRows = DB::table('users')
+                ->whereIn('id', $userIds)
+                ->select('id', 'username')
+                ->get();
+
+            foreach ($userRows as $u) {
+                $usernamesById[(int) $u->id] = $u->username;
+            }
+        }
 
         $game['p1_username'] = $usernamesById[$game['player1_id']] ?? null;
         $game['p2_username'] = $game['player2_id'] !== null
