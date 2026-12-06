@@ -462,6 +462,143 @@ html, body {
   transform: scale(1.05);
 }
 
+.overlay {
+  position: fixed;             
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation-name: overlay---open;
+  animation-duration: 0.2s;
+  animation-fill-mode: forwards;
+  z-index: 1000;
+}
+
+.overlay--close {
+  animation-name: overlay---close;
+}
+
+.modal {
+  width: 100%;
+  max-width: 600px;
+  background: #222222;
+  font-size: 14px;
+  font-family: sans-serif;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  color: white;
+  opacity: 0;
+  transform: scale(0.75);
+  animation-name: modal---open;
+  animation-duration: 0.2s;
+  animation-fill-mode: forwards;
+  animation-delay: 0.2s;
+}
+
+.modal h2 {
+  margin: 0;
+  padding: 1.25em;
+  background: #222222;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.1em;
+  border-bottom: 1px solid #2e2e2e;
+}
+
+.modal label {
+  display: block;
+  padding: 1.25em 1.25em 0.5em;
+  color: #ccc;
+  line-height: 1.8em;
+}
+
+.modal input[type="number"] {
+  display: block;
+  margin: 0 1.25em 1.25em;
+  width: calc(100% - 2.5em);
+  padding: 0.5em 0.75em;
+  font-size: 1em;
+  font-family: sans-serif;
+  color: #fff;
+  background: #2e2e2e;
+  border: 1px solid #444;
+  border-radius: 5px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.modal input[type="number"]:focus {
+  border-color: #ff0000;
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.25);
+}
+
+.modal .buttons {
+  background: #222222;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1.25em;
+  gap: 0.6em;
+}
+
+.modal .buttons button {
+  padding: 0.4em 0.8em;
+  border: 2px solid #ff0000;
+  border-radius: 5px;
+  background: transparent;
+  color: #ff0000;
+  font-weight: bold;
+  font-size: 1.1em;
+  font-family: sans-serif;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.modal .buttons button:hover {
+  background: #ff0000;
+  color: #fff;
+}
+
+.modal .buttons button:focus {
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.modal .buttons button#confirm-create-lobby {
+  background: #ff0000;
+  color: #ffffff;
+}
+
+.modal .buttons button#confirm-create-lobby:hover {
+  background: #cc0000;
+  border-color: #cc0000;
+}
+
+@keyframes overlay---open {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes overlay---close {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes modal---open {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (max-width: 1440px) {
   .lobbies-1 {
     padding: 20px calc(var(--friends-w) + 16px) 20px calc(var(--sidebar-w) + 16px);

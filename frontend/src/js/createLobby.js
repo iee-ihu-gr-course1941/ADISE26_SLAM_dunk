@@ -15,6 +15,10 @@ const createLobby = {
     message.className = "message";
     message.textContent = options.message;
 
+    const textField = document.createElement("input");
+    textField.type = "text";
+    textField.placeholder = "turn time";
+
     const okButton = document.createElement("button");
     okButton.className = "ok-button";
     okButton.textContent = options.okText;
