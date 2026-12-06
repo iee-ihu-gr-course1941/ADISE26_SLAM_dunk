@@ -79,6 +79,7 @@ function confirmation(){
   }
 }
 
+//Dhmiourgei neo pvp lobby
 function handlePvPLobbyCreation(){
   input = document.getElementById("turn-seconds-input");
   let inputValue = input.value;
@@ -91,6 +92,7 @@ function handlePvPLobbyCreation(){
   }
 }
 
+//Dhmiourgei neo pvc lobby
 function handleCPULobbyCreation(){
   input = document.getElementById("turn-seconds-input");
   let inputValue = input.value;
@@ -103,6 +105,8 @@ function handleCPULobbyCreation(){
   }
 }
 
+
+//Deixnei error an tuxon dosoume lathos dedomena sto textfield tou lobby creation
 function showInputError(message){
   inputError.classList.remove('is-hidden');
   inputError.textContent = message;
