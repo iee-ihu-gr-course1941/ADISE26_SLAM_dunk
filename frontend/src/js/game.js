@@ -70,10 +70,10 @@ function createScene(){
         50,
     );
     //oi times einai FOV, oi diastaseis, to near kai to far clipping plane
-    camera.position.z = 5; //to position einai idiothta tou Object3D superclass thn opoia thn klhronomoun ola ta antikeimena ths threejs
-    camera.position.y = 5; //exei xrhsimes idiothtes opos x,y,z
-    camera.position.x = 5; //auta mas epitrepoun na orisoume tis suntetagmenes x,y,z enos antikeimenou to opoio klhronomei thn Object3D
-    camera.lookAt(0,0,0); //Xrhsimh idiothta cameras gia na thn baloume na koitaei ekei pou theloume arxika
+    camera.position.z = 2.5; //to position einai idiothta tou Object3D superclass thn opoia thn klhronomoun ola ta antikeimena ths threejs
+    camera.position.y = 6; //exei xrhsimes idiothtes opos x,y,z
+    camera.position.x = 8; //auta mas epitrepoun na orisoume tis suntetagmenes x,y,z enos antikeimenou to opoio klhronomei thn Object3D
+    camera.lookAt(3,0,2.3); //Xrhsimh idiothta cameras gia na thn baloume na koitaei ekei pou theloume arxika
     scene.add(camera); //epeita to camera instance mas prepei na mpei sto scene
 
     const controls = new OrbitControls(camera, canvas);
@@ -211,7 +211,7 @@ function createScene(){
       if(oldNeutralCard && oldNeutralCard !== data.game.neutral_card_id){
         playSoundEffect(cardExchangeSound);
       }
-      if(data.game.winner_id !== null){
+      if(data.game.status === "finished"){
         showGameWinner(data);
         blockPiecesAndCards();
       }
