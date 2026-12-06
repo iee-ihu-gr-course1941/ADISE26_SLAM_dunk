@@ -237,6 +237,9 @@ function createScene(){
       if(!canvas.isConnected){ //φυγαμε απο τη σελιδα, σταματαμε
         return;
       }
+      if(data.game.status === "finished"){ //με το που τελειωνει το game σταματαμε το polling
+        return;
+      }
       const newData = await getGameStatus();
       if(newData && newData.game && newData.game.updated_at !== data.game.updated_at){
         drawGame(newData);
