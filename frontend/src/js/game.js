@@ -93,8 +93,10 @@ function createScene(){
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.render(scene, camera);
 
+    /*
     const axesHelper = new THREE.AxesHelper(5);
     scene.add(axesHelper);
+    */
 
     const boardBlocks = createBoardBlocks();
     scene.add(boardBlocks);
