@@ -14,6 +14,11 @@ let cancelButton;
 let confirmButton;
 let inputError;
 let hideTimeout;
+let currentMode;
+const GAME_MODES = {
+  pvc: "pvc",
+  pvp: "pvp"
+}
 window.initializeLobbies = initializeLobbies;
 const audio = new Audio();
 audio.src = "/audios/user-click.mp3";
@@ -26,11 +31,12 @@ function initializeLobbies(){
   overlay = document.getElementById("create-lobby-overlay");
   cancelButton = document.getElementById("cancel-create-lobby");
   confirmButton = document.getElementById("confirm-create-lobby");
+  confirmButton.addEventListener("click",confirmation);
   inputError = document.getElementById("input-error");
   cancelButton.addEventListener("click",closeLobbyCreation);
-  confirmButton.addEventListener("click",handleLobbyCreation);
-  $("#create-lobby-button").click(openLobbyCreation);
-  $(".cpugame").click(createCpuGame); //το κουμπι vs CPU
+  confirmButton.addEventListener("click",handlePvPLobbyCreation);
+  $("#create-lobby-button").click(openPvPLobbyCreation);
+  $(".cpugame").click(openCPULobbyCreation);
   $("#delete-lobby-button").click(deleteLobby);
   backButton = document.getElementById("back");
   timer = null;
@@ -38,16 +44,33 @@ function initializeLobbies(){
   updateState();
 }
 
-function openLobbyCreation(){
+function openPvPLobbyCreation(){
+  openLobbyCreation(GAME_MODES.pvp);
+}
+
+function openCPULobbyCreation(){
+  openLobbyCreation(GAME_MODES.pvc);
+}
+
+function openLobbyCreation(mode){
+  currentMode = mode;
   overlay.classList.remove("is-hidden");
-  input.focus();
 }
 
 function closeLobbyCreation(){
   overlay.classList.add('is-hidden');
 }
 
-function handleLobbyCreation(){
+function confirmation(){
+  if(currentMode === GAME_MODES.pvc){
+    handleCPULobbyCreation();
+  }
+  else{
+    handlePvPLobbyCreation();
+  }
+}
+
+function handlePvPLobbyCreation(){
   input = document.getElementById("turn-seconds-input");
   let inputValue = input.value;
   if(inputValue > 6000 || inputValue < 15 || inputValue !== Number()){
@@ -59,10 +82,22 @@ function handleLobbyCreation(){
   }
 }
 
+function handleCPULobbyCreation(){
+  input = document.getElementById("turn-seconds-input");
+  let inputValue = input.value;
+  if(inputValue > 6000 || inputValue < 15 || inputValue !== Number()){
+    showInputError("Invalid input, please try between 15 and 6000");
+    return;
+  }
+  else{
+    createCpuGame(inputValue);
+  }
+}
+
 function showInputError(message){
   inputError.classList.remove('is-hidden');
   inputError.textContent = message;
-  
+
   clearTimeout(hideTimeout);
 
   hideTimeout = setTimeout(() => {
@@ -97,7 +132,6 @@ function getLobbies(){
 function createLobby(input){
   audio.play();
   let data = {turn_duration_seconds:input};
-  let sendData = JSON.stringify(data);
   $.ajax({
     url: GET_LOBBIES_ENDPOINT,
     method: 'POST',
@@ -112,10 +146,9 @@ function createLobby(input){
 }
 
 //ιδια λογικη με την createLobby αλλα στελνουμε και mode pvc για να μπορει να παιξει σαν player 2 ο CPU
-function createCpuGame(){
+function createCpuGame(input){
   audio.play();
-  let data = {turn_duration_seconds:6000, mode:"pvc"};
-  let sendData = JSON.stringify(data);
+  let data = {turn_duration_seconds:input, mode:GAME_MODES.pvc};
   $.ajax({
     url: GET_LOBBIES_ENDPOINT,
     method: 'POST',
