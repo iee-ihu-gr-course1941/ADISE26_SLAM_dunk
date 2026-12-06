@@ -374,7 +374,7 @@ function renderResult(data){
   status.classList.add(classOfGameStatus);
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
-  const player2 = playingCurrently === data.game.player2_id;
+  const player2 = playingCurrently === 2;
   const textCurrenltyPlaying = document.getElementById("currently-playing-text");
   const orb = document.getElementById("currently-playing-orb");
   let name = player2 ? data.game.p2_username : data.game.p1_username;
@@ -410,7 +410,7 @@ function decideGameStatusColor(status){
 function showGameWinner(data){
   const winnerPopup = returnWinner();
   winnerPopup.open({
-    winner: data.game.winner_id,
+    winner: data.game.winner_username,
     winType: data.game.win_type,
   });
 }

@@ -18,6 +18,7 @@ function initializeLobbies(){
     return;
   }
   $("#create-lobby-button").click(createLobby);
+  $(".cpugame").click(createCpuGame); //το κουμπι vs CPU
   $("#delete-lobby-button").click(deleteLobby);
   backButton = document.getElementById("back");
   timer = null;
@@ -50,7 +51,26 @@ function getLobbies(){
 }
 
 function createLobby(){
+  audio.play();
   let data = {turn_duration_seconds:6000};
+  let sendData = JSON.stringify(data);
+  $.ajax({
+    url: GET_LOBBIES_ENDPOINT,
+    method: 'POST',
+    accepts: "application/json",
+    "Content-Type": "application/json",
+    data: data,
+    credentials: 'include',
+    success: navigateToGame,
+    error: show_error_message,
+    complete: scheduleStateUpdate
+  });
+}
+
+//ιδια λογικη με την createLobby αλλα στελνουμε και mode pvc για να μπορει να παιξει σαν player 2 ο CPU
+function createCpuGame(){
+  audio.play();
+  let data = {turn_duration_seconds:6000, mode:"pvc"};
   let sendData = JSON.stringify(data);
   $.ajax({
     url: GET_LOBBIES_ENDPOINT,
