@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
-import { forfeitGame, getGameStatus, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
+import { forfeitGame, getGameStatus, handleWaitingExit, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces, modelsLoaded } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
@@ -17,7 +17,7 @@ import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, lo
 //τα αρχεια του game βρισκονται στον φακελο public
 const ASSETS = import.meta.env.BASE_URL;
 
-function createScene(){
+async function createScene(){
   //to div mesa sto opoio tha einai to game scene mas
   //einai anejarthto apo alla divs pou tuxon na mpoune mesa sto game scene
     const canvas = document.querySelector("canvas.render");
@@ -51,6 +51,9 @@ function createScene(){
     let selected = null;
     let hovered = null;
     let playingCurrently = null;
+
+    let startingGameData = await getGameStatus();
+    console.log(startingGameData);
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
@@ -357,7 +360,7 @@ function createScene(){
         message: "By clicking this button after the game has already begun you forfeit, meaning you lose the game and your opponent get the win, do you still wish to leave?",
         okText: "Ok",
         cancelText: "Cancel",
-        onOk: () => handleForfeit(data),
+        onOk: () => handleForfeit(startingGameData),
         onCancel: () => console.log("canceled"),
       })
     }
@@ -413,12 +416,14 @@ function createScene(){
 
 function handleForfeit(data){
   if(data.game.status === "waiting"){
+    handleWaitingExit();
     return;
   }
   else{
     forfeitGame();
   }
 }
+
 
 function renderResult(data){
   const gameMode = data.game.mode;

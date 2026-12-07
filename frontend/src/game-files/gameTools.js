@@ -4,6 +4,7 @@ const GET_GAME_STATE_ENDPOINT = "/api/v1/game";
 const START_GAME_ENDPOINT = "/api/v1/game/start";
 const MOVE_ENDPOINT = "/api/v1/game/move";
 const FORFEIT_GAME_ENDPOINT = "/api/v1/game/forfeit";
+const DELETE_LOBBY_AFTER_EXIT_ENDPOINT = "/api/v1/lobbies"; 
 let data = null;
 let draggable = null;
 let previousX = null; 
@@ -177,6 +178,16 @@ export function forfeitGame(){
     credentials: 'include',
     success: changeWindow,
   });
+}
+
+export function handleWaitingExit(){
+  $.ajax({
+    url: DELETE_LOBBY_AFTER_EXIT_ENDPOINT,
+    method: 'DELETE',
+    accepts: "application/json",
+    credentials: 'include',
+    success: changeWindow
+  })
 }
 
 function changeWindow(){
