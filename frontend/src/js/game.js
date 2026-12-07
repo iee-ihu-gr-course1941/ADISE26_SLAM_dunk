@@ -53,8 +53,6 @@ async function createScene(){
     let playingCurrently = null;
 
     let startingGameData = await getGameStatus();
-    console.log(startingGameData);
-    renderResult(startingGameData);
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
@@ -237,7 +235,7 @@ async function createScene(){
         playSoundEffect(cardExchangeSound);
       }
       if(data.game.status === "finished"){
-        showGameWinner(data);
+        showGameWinner(data,sounds,winnerSoundEffect);
         //Pername ta draggables kai to function reference ths handleSelectCard oste na akurosoume ton owner tous
         //Dhladh na mhn mporeis na ta janapiaseis, kai na akurosoume ton event listener ths kartas
         blockPiecesAndCards(draggables, handleSelectCard);
