@@ -29,7 +29,7 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
         bottom: "-24px",
         width: SCROLL_WIDTH + "px",
         height: SCROLL_HEIGHT + "px",
-        zIndex: "10",
+        zIndex: "1",
     });
 
     //canvas για τον παπυρο
@@ -166,8 +166,6 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
         renderer.render(scene, camera);
     });
 
-
-    
     //φορτωση μοντελου/μεγεθος να χωραει στο κουτι/κεντραρισμα
     new GLTFLoader().load(modelPath, (gltf) => {
         const model = gltf.scene;
