@@ -74,7 +74,7 @@ export async function getGameStatus() {
   }
 }
 
-export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect, onMoved){
+export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect, drawGame){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
     playSoundEffect(movePawnSoundEffect);
     const convertedX = 4 - draggable.position.x;
@@ -82,7 +82,7 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
     if(convertedX !==(4 - previousX) || convertedY !== previousZ){
       move(draggable.userData.piece_code,selectedCard.userData.card_id,convertedX,convertedY)
       .then(() => getGameStatus())
-      .then((newData) => onMoved(newData)) //"ζωγραφιζουμε" κατευθειαν τα νεα δεδομενα χωρις να περιμενουμε το polling
+      .then((newData) => drawGame(newData)) //"ζωγραφιζουμε" κατευθειαν τα νεα δεδομενα χωρις να περιμενουμε το polling
       .catch(err => console.log(err));
     }
     highlightSelectedPawn(draggable,false);
