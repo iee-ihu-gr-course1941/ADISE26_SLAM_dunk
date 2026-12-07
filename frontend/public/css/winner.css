@@ -16,6 +16,7 @@
   align-items: center;
   justify-content: center;
   gap: 1.25em;
+  z-index: 4;
 }
 
 .winner_image {

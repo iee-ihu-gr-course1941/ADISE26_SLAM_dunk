@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
-import { playSoundEffect } from "./sounds.js"; //ηχοι του X και του "Show info"
 import { getHideInfo } from "../js/settings.js"; //αν το info ειναι κρυμμενο απο τα settings
+import { playSoundEffect } from "./sounds.js"; //ηχοι του X και του "Show info"
 
 //ΑΚΟΥΣΑΤΕ ΑΚΟΥΣΑΤΕ! ΙΔΟΥ ο θαυματουργος παπυρος με τις οδηγιες του παιχνιδιου!
 //φτιαχνεται σε δικο του canvas οπου απο πανω μπαινει κειμενο σε HTML, ενα Χ για κλεισιμο και ενα κουμπι "Show info" για επανεμφανιση
@@ -111,7 +111,7 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
         position: "fixed",
         right: "24px",
         bottom: "24px",
-        zIndex: "10",
+        zIndex: "2",
         display: "none",
         padding: "16px 36px",
     });
