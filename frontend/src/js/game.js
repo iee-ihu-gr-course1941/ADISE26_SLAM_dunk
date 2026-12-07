@@ -113,6 +113,7 @@ function createScene(){
     const cardExchangeSound = createSoundEffect(sounds, ASSETS + "audios/card-exchange.mp3"); //ηχος οταν αλλαζουν θεση οι καρτες
     const gongStartGameSound = createSoundEffect(sounds, ASSETS + "audios/gong-start-game.mp3");
     const movePawnSound = createSoundEffect(sounds, ASSETS + "audios/pawn-move.mp3");
+    const eatPawnSound = createSoundEffect(sounds, ASSETS + "audios/pawn-eat.mp3"); //ηχος για οταν τρωγεται ενα πιονι
 
     //η εικονα του board πανω στα μπλοκ
     const boardTexture = new THREE.TextureLoader().load(ASSETS + "textures/board.jpg");
@@ -145,6 +146,7 @@ function createScene(){
 
     let gameCards = []; //οι 5 καρτες που ειναι τωρα στη σκηνη, για να τις σβηνουμε οταν ξαναζωγραφιζουμε
     let listening = false; //αν εχουν μπει ηδη τα listeners, για να μην μπουν δυο φορες
+    let capturedPawns = []; //τα πιονια που μολις φαγωθηκαν και πεφτουν/σβηνουν στο renderloop
 
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
@@ -182,7 +184,17 @@ function createScene(){
       renderResult(data);
       //σβηνουμε ολα τα πιονια και τα ξαναφτιαχνουμε (τα φαγωμενα δεν ξαναμπαινουν)
       for(const pawn of draggables){
-        scene.remove(pawn);
+        //βρισκουμε το ιδιο πιονι στα νεα δεδομενα και αν εχει φαγωθει δεν το σβηνουμε αμεσως
+        //το βαζουμε στα capturedPawns για να πεσει και να σβησει σιγα σιγα στο renderloop
+        const newPiece = Object.values(data.game.pieces).find((piece) => piece.piece_code === pawn.userData.piece_code);
+        if(newPiece && !newPiece.is_alive){
+          pawn.userData.fade = 1; //1=φαινεται ολοκληρο, 0=εχει σβησει τελειως
+          capturedPawns.push(pawn);
+          playSoundEffect(eatPawnSound);
+        }
+        else{
+          scene.remove(pawn);
+        }
       }
       draggables.length = 0;
       pieces.clear();
@@ -200,6 +212,14 @@ function createScene(){
         const piece_y = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.height : PAWN_TYPES.student.height;
         const rotation = ROTATION[piece.owner][piece.type];
         const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive,rotation);
+        //αν σε αυτο το τετραγωνο υπαρχει πιονι που μολις φαγωθηκε αυτο το πιονι ειναι αυτο που το εφαγε
+        //ξεκιναμε κατα 1.2 πιο ψηλα (οσο και στο drag) και κατεβαινει μαζι με το φαγωμενο πιονι στο renderloop
+        const ateSomething = capturedPawns.some((captured) => captured.position.x === pawn.position.x && captured.position.z === pawn.position.z);
+        if(ateSomething){
+          pawn.userData.groundY = pawn.position.y;
+          pawn.position.y = pawn.position.y + 1.2;
+          pawn.userData.landing = true;
+        }
         pieces.add(pawn.userData.piece_code);
         draggables.push(pawn);
         scene.add(pawn);
@@ -250,7 +270,7 @@ function createScene(){
     }
 
     function handleSelectItem(event){
-      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSound);
+      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSound,drawGame);
       showLegalMoves();
     }
 
@@ -346,6 +366,32 @@ function createScene(){
         }
         return;
       }
+
+      //το πιονι που εφαγε κατεβαινει σε καθε frame με την ιδια ταχυτητα με το φαγωμενο μεχρι να φτασει στο εδαφος
+      for(const pawn of draggables){
+        if(pawn.userData.landing){
+          pawn.position.y -= 0.05;
+          if(pawn.position.y <= pawn.userData.groundY){
+            pawn.position.y = pawn.userData.groundY;
+            pawn.userData.landing = false;
+          }
+        }
+      }
+      //σε καθε frame τα φαγωμενα πιονια κατεβαινουν λιγο πιο κατω και γινονται πιο διαφανα
+      for(const pawn of capturedPawns){
+        pawn.position.y -= 0.05; //ιδια ταχυτητα με το πιονι που το εφαγε, μενουν παντα 1.2 μακρια
+        pawn.userData.fade -= 0.05;
+        pawn.traverse((child) => {
+          if(child.isMesh){
+            child.material.transparent = true;
+            child.material.opacity = pawn.userData.fade;
+          }
+        });
+        if(pawn.userData.fade <= 0){
+          scene.remove(pawn); //οταν σβησει τελειως το πιονι βγαινουμε απο τη σκηνη
+        }
+      }
+      capturedPawns = capturedPawns.filter((pawn) => pawn.userData.fade > 0); //κραταμε μονο οσα δεν εχουν σβησει ακομα
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous
       renderer.render(scene, camera);
       window.requestAnimationFrame(renderloop);

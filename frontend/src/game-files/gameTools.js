@@ -74,7 +74,7 @@ export async function getGameStatus() {
   }
 }
 
-export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect){
+export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect, onMoved){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
     playSoundEffect(movePawnSoundEffect);
     const convertedX = 4 - draggable.position.x;
@@ -82,10 +82,15 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
     if(convertedX !==(4 - previousX) || convertedY !== previousZ){
       move(draggable.userData.piece_code,selectedCard.userData.card_id,convertedX,convertedY)
       .then(() => getGameStatus())
+      .then((newData) => onMoved(newData)) //"ζωγραφιζουμε" κατευθειαν τα νεα δεδομενα χωρις να περιμενουμε το polling
       .catch(err => console.log(err));
     }
     highlightSelectedPawn(draggable,false);
-    draggable.position.y = draggable.position.y - 0.5;
+    //αν στο τετραγωνο υπαρχει αλλο πιονι (δλδ το τρωμε) το αφηνουμε ψηλα και κατεβαινει μαζι με το φαγωμενο στο renderloop
+    const eating = draggables.some((pawn) => pawn !== draggable && pawn.position.x === draggable.position.x && pawn.position.z === draggable.position.z);
+    if(!eating){
+      draggable.position.y = draggable.position.y - 1.2; //ιδιο νουμερο με το πανω (1.2) για να γυρισει στο υψος του
+    }
     draggable = null;
     return null;
   }
@@ -118,7 +123,7 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
   }
   previousX = draggable.position.x;
   previousZ = draggable.position.z;
-  draggable.position.y = draggable.position.y + 0.5;
+  draggable.position.y = draggable.position.y + 1.2; //1.2 υψος για να περναει παντα πανω απο τα αλλα πιονια
   highlightSelectedPawn(draggable,true);
   return draggable;
 }
