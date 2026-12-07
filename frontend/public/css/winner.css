@@ -34,11 +34,11 @@
   color: #ffffff;
   font-family: sans-serif;
   font-weight: bold;
-  font-size: 2em;
+  font-size: 2.75em;
   text-align: center;
   opacity: 0;
   transform: scale(0.75);
-  animation-name: confirm__window---open;
+  animation-name: winner__window---open;
   animation-duration: 0.2s;
   animation-fill-mode: forwards;
   animation-delay: 0.3s;
@@ -48,7 +48,7 @@
   color: #fed403;
   font-family: sans-serif;
   font-weight: bold;
-  font-size: 1.1em;
+  font-size: 1.5em;
   text-align: center;
   padding: 0.4em 0.8em;
   border: 2px solid #fed403;
@@ -56,10 +56,45 @@
   background: #222222;
   opacity: 0;
   transform: scale(0.75);
-  animation-name: confirm__window---open;
+  animation-name: winner__window---open;
   animation-duration: 0.2s;
   animation-fill-mode: forwards;
   animation-delay: 0.4s;
+}
+
+.back-to-lobbies-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5em 1em;
+  margin-top: 0.5em;
+  cursor: pointer;
+  color: #fed403;
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 0.85em;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: transparent;
+  border: 2px solid #fed403;
+  border-radius: 5px;
+  opacity: 0;
+  transform: scale(0.75);
+  animation-name: winner__window---open;
+  animation-duration: 0.2s;
+  animation-fill-mode: forwards;
+  animation-delay: 0.5s;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.back-to-lobbies-button:hover {
+  background: #fed403;
+  color: #222222;
+}
+
+.back-to-lobbies-button:active {
+  transform: scale(0.98);
 }
 
 @keyframes winner__window---open {
