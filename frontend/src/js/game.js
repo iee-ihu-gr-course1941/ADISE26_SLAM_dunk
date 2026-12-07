@@ -54,6 +54,7 @@ async function createScene(){
 
     let startingGameData = await getGameStatus();
     console.log(startingGameData);
+    renderResult(startingGameData);
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
@@ -117,6 +118,7 @@ async function createScene(){
     const gongStartGameSound = createSoundEffect(sounds, ASSETS + "audios/gong-start-game.mp3");
     const movePawnSound = createSoundEffect(sounds, ASSETS + "audios/pawn-move.mp3");
     const eatPawnSound = createSoundEffect(sounds, ASSETS + "audios/pawn-eat.mp3"); //ηχος για οταν τρωγεται ενα πιονι
+    const winnerSoundEffect = createSoundEffect(sounds, ASSETS + "audios/winnermusic.mp3");
 
     //η εικονα του board πανω στα μπλοκ
     const boardTexture = new THREE.TextureLoader().load(ASSETS + "textures/board.jpg");
@@ -265,12 +267,13 @@ async function createScene(){
         return;
       }
       if(data.game.status === "finished"){ //με το που τελειωνει το game σταματαμε το polling
-        showGameWinner(data);
+        showGameWinner(data,sounds,winnerSoundEffect);
         blockPiecesAndCards(draggables, handleSelectCard);
         return;
       }
       const newData = await getGameStatus();
       if(newData && newData.game && newData.game.updated_at !== data.game.updated_at){
+        renderResult(newData);
         drawGame(newData);
       }
       setTimeout(pollGame, 2000);
@@ -468,7 +471,11 @@ function decideGameStatusColor(status){
   return styling;
 }
 
-function showGameWinner(data){
+function showGameWinner(data,sounds,winnerSoundEffect){
+  if(sounds.backgroundSound.isPlaying){
+    sounds.backgroundSound.stop();
+  }
+  playSoundEffect(winnerSoundEffect);
   const winnerPopup = returnWinner();
   winnerPopup.open({
     winner: data.game.winner_username,
