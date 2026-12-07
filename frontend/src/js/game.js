@@ -233,7 +233,9 @@ function createScene(){
       }
       if(data.game.status === "finished"){
         showGameWinner(data);
-        blockPiecesAndCards();
+        //Pername ta draggables kai to function reference ths handleSelectCard oste na akurosoume ton owner tous
+        //Dhladh na mhn mporeis na ta janapiaseis, kai na akurosoume ton event listener ths kartas
+        blockPiecesAndCards(draggables, handleSelectCard);
       }
       showLegalMoves();
     }
@@ -260,6 +262,8 @@ function createScene(){
         return;
       }
       if(data.game.status === "finished"){ //με το που τελειωνει το game σταματαμε το polling
+        showGameWinner(data);
+        blockPiecesAndCards(draggables, handleSelectCard);
         return;
       }
       const newData = await getGameStatus();
@@ -467,7 +471,7 @@ function showGameWinner(data){
   });
 }
 
-function blockPiecesAndCards(){
+function blockPiecesAndCards(draggables,handleSelectCard){
   let i = 0;
   for(i=0;i<draggables.length;i++){
     draggables[i].userData.owner = null;
