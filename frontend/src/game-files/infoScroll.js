@@ -99,7 +99,7 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
         boxShadow: "0 2px 5px rgba(0, 0, 0, 0.4)",
         cursor: "pointer",
         padding: "0",
-        zIndex: "2",
+        zIndex: "4",
     });
     box.appendChild(closeButton);
 
@@ -166,6 +166,8 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
         renderer.render(scene, camera);
     });
 
+
+    
     //φορτωση μοντελου/μεγεθος να χωραει στο κουτι/κεντραρισμα
     new GLTFLoader().load(modelPath, (gltf) => {
         const model = gltf.scene;
