@@ -276,6 +276,12 @@ function handleFriendRequest(){
   let username = usernameInput.value;
   let id = idInput.value; 
   sendFriendRequest(username,id);
+  clearInputs(usernameInput,idInput);
+}
+
+function clearInputs(usernameInput,idInput){
+  usernameInput.value = "";
+  idInput.value = "";
 }
 
 function showMessage(message){

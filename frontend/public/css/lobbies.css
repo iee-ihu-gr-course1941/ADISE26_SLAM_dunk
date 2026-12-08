@@ -240,6 +240,41 @@ html, body {
   transform: translateY(-1px);
 }
 
+#username-input,
+#id-input {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  font-family: var(--font-family-inter);
+  font-size: 16px;
+  color: black;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  outline: none;
+  margin-top: 10px;
+  box-sizing: border-box;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.request-send-heading{
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+#username-input:focus,
+#id-input:focus {
+  border-color: #d56502;
+  box-shadow: 0 0 0 3px rgba(213, 101, 2, 0.25);
+}
+
+#send-friend-request img {
+  width: 20px;
+  height: 20px;
+}
+
 
 .friends-list-heading {
   font-family: var(--font-family-inter);
