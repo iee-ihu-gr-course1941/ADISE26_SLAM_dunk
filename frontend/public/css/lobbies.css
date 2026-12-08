@@ -169,7 +169,7 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 2rem 1.25rem;
+  padding: 1rem 1rem;
   z-index: 2;
   transition: background 0.2s ease, transform 0.15s ease;
 }
@@ -316,13 +316,13 @@ html, body {
 .invite-button{
   padding: 5px 10px;
   font-family: 'Inter', sans-serif;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.2px;
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  margin-top: 10px;
+  margin-top: 0px;
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -349,7 +349,54 @@ html, body {
   transform: translateY(-1px);
 }
 .remove-button{
+  padding: 5px 10px;
+  right: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 0px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+  min-width: 50px;
+  background: linear-gradient(to bottom, #d32f2f, #c62828);
+}
 
+.friends-list-ul li > div:last-child {
+  display: flex;
+  flex-direction: row;
+  gap: 10px
+}
+
+
+.remove-friend-icon{
+  width: 15px;
+}
+
+.remove-button:hover{
+  background: linear-gradient(to bottom, #e53935, #a82222);
+  filter: brightness(1.05);
+  box-shadow:
+    0 8px 20px rgba(198, 40, 40, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.friendInfo{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  font-size: 16px;
 }
 
 .friendUsername{
@@ -360,8 +407,6 @@ html, body {
 #friends-list-ul li img{
   width: 25px;
 }
-
-
 
 .request-list-ul li{
   text-align: center;
