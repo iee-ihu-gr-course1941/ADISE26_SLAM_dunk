@@ -898,15 +898,18 @@ html, body {
 }
 
 .modal {
-  width: 100%;
+   width: 100%;
   max-width: 600px;
-  background: #222222;
+  background: linear-gradient(to bottom, rgba(204, 125, 0, 1), rgba(255, 240, 152, 1));
   font-size: 14px;
-  font-family: sans-serif;
-  border-radius: 5px;
+  font-family: 'Inter', sans-serif;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-  color: white;
+  border: 1px solid rgba(7, 6, 6, 1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: black;
   opacity: 0;
   transform: scale(0.75);
   animation-name: modal---open;
@@ -918,17 +921,21 @@ html, body {
 .modal h2 {
   margin: 0;
   padding: 1.25em;
-  background: #222222;
-  color: #ffffff;
-  font-weight: bold;
-  font-size: 1.1em;
-  border-bottom: 1px solid #2e2e2e;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  color: black;
+  font-weight: 700;
+  font-size: 1.3em;
+  border-bottom: 1px solid rgba(7, 6, 6, 1);
+  letter-spacing: -0.3px;
 }
 
 .modal label {
-  display: block;
+   display: block;
   padding: 1.25em 1.25em 0.5em;
-  color: #ccc;
+  color: black;
+  font-size: 1.05em;
+  font-weight: 500;
   line-height: 1.8em;
 }
 
@@ -936,29 +943,34 @@ html, body {
   display: block;
   margin: 0 1.25em 1.25em;
   width: calc(100% - 2.5em);
-  padding: 0.5em 0.75em;
-  font-size: 1em;
-  font-family: sans-serif;
-  color: #fff;
-  background: #2e2e2e;
-  border: 1px solid #444;
-  border-radius: 5px;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-family: var(--font-family-inter);
+  color: black;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
   outline: none;
   box-sizing: border-box;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .modal input[type="number"]:focus {
-  border-color: #ff0000;
-  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.25);
+  border-color: #d56502;
+  box-shadow: 0 0 0 3px rgba(213, 101, 2, 0.25);
 }
 
 .modal .buttons {
-  background: #222222;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
   display: flex;
   justify-content: flex-end;
   padding: 1.25em;
   gap: 0.6em;
+  border-top: 1px solid rgba(7, 6, 6, 1);
 }
 
 .modal .buttons button {
