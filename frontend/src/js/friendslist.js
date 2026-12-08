@@ -246,6 +246,10 @@ function createNewOutgoingRequestListItem(item){
   const requestLastActive = document.createElement("div");
   requestStatus.textContent = item.status;
   requestUsername.textContent = "To: " + item.receiver.username;
+  const requestProfileImage = document.createElement("img");
+  requestProfileImage.src = "/css/images/profile.png";
+  requestProfileImage.classList.add("profile-image");
+  requestUsername.append(requestProfileImage);
   let date = item.receiver.last_active.slice(0,10);
   requestLastActive.textContent = "Last Active: " + date;
   requestInfo.append(requestUsername,requestStatus,requestLastActive);
@@ -271,6 +275,9 @@ function createNewIncomingRequestListItem(item){
   const requestLastActive = document.createElement("div");
   requestStatus.textContent = item.status;
   requestUsername.textContent = "From: " + item.sender.username;
+  const requestProfileImage = document.createElement("img");
+  requestProfileImage.src = "/css/images/profile.png";
+  requestUsername.append(requestProfileImage);
   let date = item.receiver.last_active.slice(0,10);
   requestLastActive.textContent = "Last Active: " + date;
   requestInfo.append(requestUsername,requestStatus,requestLastActive);

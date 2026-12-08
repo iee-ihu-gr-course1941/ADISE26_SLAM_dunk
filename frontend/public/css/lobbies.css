@@ -526,6 +526,14 @@ html, body {
   width: 25px;
 }
 
+#request-list-ul li img{
+  width: 25px;
+}
+
+#out-request-list-ul li img{
+  width: 25px;
+}
+
 .request-list-ul li{
   text-align: center;
   align-items: center;
@@ -536,6 +544,21 @@ html, body {
   align-items: center;
   list-style: none;
 }
+
+#out-request-list-ul .requestInfo > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#request-list-ul .requestInfo > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 
 
 .friends-list-heading {
