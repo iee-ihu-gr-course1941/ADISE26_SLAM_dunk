@@ -275,6 +275,32 @@ html, body {
   height: 20px;
 }
 
+.request-list-heading,
+.out-request-list-heading{
+  font-family: var(--font-family-inter);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-black);
+  margin: 1rem 0 0.75rem;
+}
+
+#request-list,
+#out-request-list{
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.request-list-ul li,
+.out-request-list-ul li{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #fff;
+}
 
 .friends-list-heading {
   font-family: var(--font-family-inter);
