@@ -162,8 +162,8 @@ html, body {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.1), 
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   display: flex;
   flex-direction: column;
@@ -176,14 +176,6 @@ html, body {
 
 .friends-list-div img{
   width: 100px;
-}
-
-.friends-list-ul li{
-  list-style: none;
-}
-
-.out-request-list-ul li{
-  list-style: none;
 }
 
 .friendInfo{
@@ -275,32 +267,113 @@ html, body {
   height: 20px;
 }
 
-.request-list-heading,
+.friends-list-heading{
+  text-align: center;
+  
+}
+.request-list-heading{
+  text-align: center;
+  font-size: 24px;
+  margin-top: 25px;
+}
 .out-request-list-heading{
-  font-family: var(--font-family-inter);
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--text-black);
-  margin: 1rem 0 0.75rem;
+  text-align: center;
+  font-size: 24px;
+  margin-top: 25px;
+}
+.request-send-heading{
+  text-align: center;
+  font-size: 24px;
+  margin-top: 25px;
 }
 
-#request-list,
-#out-request-list{
+#friends-list-ul > div{
+  text-align: center;
   width: 100%;
-  max-height: 220px;
-  overflow-y: auto;
+}
+#request-list-ul > div{
+  text-align: center;
+  width: 100%;
+}
+#out-request-list-ul > div{
+  text-align: center;
+  width: 100%;
 }
 
-.request-list-ul li,
-.out-request-list-ul li{
+#friends-list-ul li{
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 12px 14px;
   border-radius: 12px;
-  color: #fff;
+  background: linear-gradient(to bottom, #d56502, #c58700);
+  border: 1px solid rgba(7,6,6,1);
+  color: black;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
+
+.invite-button{
+  padding: 5px 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: linear-gradient(to bottom, #35913a, #2e7d32);
+  border-color: #2e7d32;
+  color: #ffffff;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.invite-button:hover{
+  background: linear-gradient(to bottom, #3ba842, #276a2b);
+  filter: brightness(1.05);
+  box-shadow:
+    0 8px 20px rgba(46, 125, 50, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+.remove-button{
+
+}
+
+.friendUsername{
+  align-items: center;
+  display: flex;
+}
+
+#friends-list-ul li img{
+  width: 25px;
+}
+
+
+
+.request-list-ul li{
+  text-align: center;
+  align-items: center;
+  list-style: none;
+}
+.out-request-list-ul li{
+  text-align: center;
+  align-items: center;
+  list-style: none;
+}
+
 
 .friends-list-heading {
   font-family: var(--font-family-inter);

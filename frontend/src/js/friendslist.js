@@ -174,7 +174,11 @@ function createNewFriendsListItem(item){
   const friendInfo = document.createElement("div");
   friendInfo.classList.add("friendInfo");
   const friendUsername = document.createElement("div");
+  const friendIcon = document.createElement("img");
+  friendIcon.src = "/css/images/profile.png";
   friendUsername.textContent = item.username;
+  friendUsername.append(friendIcon);
+  friendUsername.classList.add("friendUsername");
   const friendLobby = document.createElement("div");
   friendLobby.textContent = item.lobby_id === null ? "No Lobby" : item.lobby_id;
   const friendActivity = document.createElement("div");
@@ -183,8 +187,10 @@ function createNewFriendsListItem(item){
   const buttonsRow = document.createElement("div");
   const inviteButton = document.createElement("button");
   inviteButton.textContent = "Invite";
+  inviteButton.classList.add("invite-button");
   const removeButton = document.createElement("button");
   removeButton.textContent = "Remove";
+  removeButton.classList.add("remove-button");
   removeButton.addEventListener("click",() => removeFriend(item.id));
   buttonsRow.append(inviteButton,removeButton);
   friendBox.append(friendInfo,buttonsRow);
@@ -263,9 +269,15 @@ function createNewIncomingRequestListItem(item){
   const buttonsRow = document.createElement("div");
   const acceptButton = document.createElement("button");
   acceptButton.textContent = "Accept";
+  const acceptImage = document.createElement("img");
+  acceptImage.src = "/css/images/check.png";
   acceptButton.addEventListener("click",() => acceptFriendRequest(item.id));
+  acceptButton.append(acceptImage);
   const declineButton = document.createElement("button");
   declineButton.textContent = "Decline";
+  const declineImage = document.createElement("img");
+  declineImage.src = "/css/images/decline.png";
+  declineButton.append(declineImage);
   declineButton.addEventListener("click",() => rejectFriendRequest(item.id));
   buttonsRow.append(acceptButton,declineButton);
   requestBox.append(requestInfo,buttonsRow);
