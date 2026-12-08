@@ -8,8 +8,11 @@ const controlsGuide ={
     guideWindow.className = "camera-guide";
 
     const leftMouseInfo = document.createElement("div");
+    leftMouseInfo.className = "guide-row";
     const RightMouseInfo = document.createElement("div");
+    RightMouseInfo.className = "guide-row";
     const MiddleMouseInfo = document.createElement("div");
+    MiddleMouseInfo.className = "guide-row";
 
     const leftMouseText = document.createElement("span");
     leftMouseText.textContent = "You can move the camera angel with left mouse held down and dragging the mouse";
@@ -19,35 +22,32 @@ const controlsGuide ={
     MiddleMouseText.textContent = "You can zoom in and out with middle mouse";
 
     const imageLeftMouse = document.createElement("img");
-    imageLeftMouse.className = "winner_image";
+    imageLeftMouse.className = "guide-icon";
     imageLeftMouse.src = "/css/images/leftmouse.png";
 
     const imageMiddleMouse = document.createElement("img");
-    imageMiddleMouse.className = "winner_image";
+    imageMiddleMouse.className = "guide-icon";
     imageMiddleMouse.src = "/css/images/middlemouse.png";
 
     const imageRightMouse = document.createElement("img");
-    imageRightMouse.className = "winner_image";
+    imageRightMouse.className = "guide-icon";
     imageRightMouse.src = "/css/images/rightmouse.png";
 
     leftMouseInfo.append(imageLeftMouse,leftMouseText);
-    RightMouseInfo.append(imageRightMouse,leftMouseText);
-    MiddleMouseInfo.append(imageLeftMouse,leftMouseText);
+    RightMouseInfo.append(imageRightMouse,RightMouseText);
+    MiddleMouseInfo.append(imageMiddleMouse,MiddleMouseText);
 
     const okButton = document.createElement("button");
-    okButton.addEventListener("click",close);
+    okButton.className = "guide-ok-button";
+    okButton.textContent = options.okText;
+
+     okButton.addEventListener("click", () => {
+      guideWindow.remove(); 
+    });
 
     guideWindow.append(leftMouseInfo,RightMouseInfo,MiddleMouseInfo,okButton);
-
+    document.body.appendChild(guideWindow);
   }
-}
-function close(guideWindow){
-  guideWindow.classList.add("confirm--close");
-  confirmEl.addEventListener("animationend", () => {
-      if(confirmEl.parentNode){
-        confirmEl.parentNode.removeChild(confirmEl);
-      }
-  });
 }
 
 export function returnCameraGuide(){
