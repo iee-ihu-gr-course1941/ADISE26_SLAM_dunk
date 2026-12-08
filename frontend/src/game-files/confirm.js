@@ -1,3 +1,5 @@
+import { playClickSound } from "../js/clickSound.js"; //click sound effect στα κουμπια του confirm
+
 const Confirm = {
   open(options){
     if(document.querySelector(".confirm")){
@@ -38,6 +40,7 @@ const Confirm = {
 
       //Function gia to button ok gia na fugoume apo to game
       btnOk.addEventListener("click", () => {
+            playClickSound(); //click sound effect στο ok
             options.onOk();
             this._close(confirmEl);
       });
@@ -45,6 +48,7 @@ const Confirm = {
       //Function gia otan patame to cancel h to close
       [btnClose, btnCancel].forEach((element) => {
             element.addEventListener("click", () => {
+                playClickSound(); //click sound effect στο cancel και το x
                 options.onCancel();
                 this._close(confirmEl);
             });

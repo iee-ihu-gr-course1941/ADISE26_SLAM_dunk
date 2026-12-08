@@ -1,3 +1,5 @@
+import { playClickSound } from "../js/clickSound.js"; //click sound effect για Return to Lobbies
+
 const Winner = {
   open(options){
     if(document.querySelector(".winner")){
@@ -31,7 +33,10 @@ const Winner = {
 };
 
 function returnToLobbies(){
-  window.location.href = "/lobbies";
+  playClickSound(); //click sound effect
+  setTimeout(() => { //περιμενουμε λιγο για να ακουστει ο ηχος πριν φυγουμε απο τη σελιδα (οπως στο login)
+    window.location.href = "/lobbies";
+  }, 200);
 }
 
 export function returnWinner(){
