@@ -1,3 +1,4 @@
+import { playClickSound } from "./clickSound.js"; //click sound effect
 const GET_ALL_FRIENDS_ENDPOINT = "/api/v1/friends";
 const GET_ALL_FRIEND_REQUESTS_ENDPOINT = "/api/v1/friend-requests";
 const SEND_FRIEND_REQUEST_ENDPOINT = "/api/v1/friend-requests";
@@ -200,6 +201,8 @@ function createNewFriendsListItem(item){
   removeIcon.classList.add("remove-friend-icon");
   removeButton.append(removeIcon);
   removeButton.addEventListener("click",() => removeFriend(item.id));
+  inviteButton.addEventListener("click", playClickSound); //click sound effect στα κουμπια Invite/Remove
+  removeButton.addEventListener("click", playClickSound); 
   buttonsRow.append(inviteButton,removeButton);
   friendBox.append(friendInfo,buttonsRow);
   return friendBox;
@@ -261,6 +264,7 @@ function createNewOutgoingRequestListItem(item){
   cancelButton.classList.add("cancel-button");
   cancelButton.textContent = "Cancel";
   cancelButton.addEventListener("click",() => cancelOutgoingFriendRequest(item.id));
+  cancelButton.addEventListener("click", playClickSound); //click sound effect στο κουμπι cancel
   cancelButton.append(cancelImage);
   buttonsRow.append(cancelButton);
   requestBox.append(requestInfo,buttonsRow);
@@ -296,6 +300,8 @@ function createNewIncomingRequestListItem(item){
   declineImage.src = "/css/images/decline.png";
   declineButton.append(declineImage);
   declineButton.addEventListener("click",() => rejectFriendRequest(item.id));
+  acceptButton.addEventListener("click", playClickSound); //click sound effect στα κουμπια Accept/Decline
+  declineButton.addEventListener("click", playClickSound);
   buttonsRow.append(acceptButton,declineButton);
   requestBox.append(requestInfo,buttonsRow);
   return requestBox;

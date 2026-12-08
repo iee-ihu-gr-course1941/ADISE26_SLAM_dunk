@@ -1,4 +1,5 @@
 import { initFriendslist } from "./friendslist.js";
+import { playClickSound } from "./clickSound.js"; //click sound effects
 const GET_LOBBIES_ENDPOINT = "/api/v1/lobbies"; //get all the lobbies //create a new lobby
 const DELETE_LOBBY_ENDPOINT = "/api/v1/lobbies"; //delete a lobby you own
 
@@ -20,8 +21,6 @@ const GAME_MODES = {
   pvp: "pvp"
 }
 window.initializeLobbies = initializeLobbies;
-const audio = new Audio();
-audio.src = "/audios/user-click.mp3";
 
 function initializeLobbies(){
   listOfLobbies = $("#list-lobbies");
@@ -42,6 +41,8 @@ function initializeLobbies(){
   //To cpu lobby button anoigei to popup pernontas mesa to pvc game mode apla san string
   $(".cpugame").click(openCPULobbyCreation);
   $("#delete-lobby-button").click(deleteLobby);
+  //εφαρμοζουμε το click sound effect σε ολα τα κουμπια της σελιδας
+  $("#create-lobby-button, #delete-lobby-button, .cpugame, .findlobby, #cancel-create-lobby, #confirm-create-lobby, #prev-page-button, #next-page-button, #send-friend-request").click(playClickSound);
   backButton = document.getElementById("back");
   timer = null;
   initFriendslist();
@@ -143,7 +144,6 @@ function getLobbies(){
 }
 
 function createLobby(input){
-  audio.play();
   let data = {turn_duration_seconds:input};
   $.ajax({
     url: GET_LOBBIES_ENDPOINT,
@@ -160,7 +160,6 @@ function createLobby(input){
 
 //ιδια λογικη με την createLobby αλλα στελνουμε και mode pvc για να μπορει να παιξει σαν player 2 ο CPU
 function createCpuGame(input){
-  audio.play();
   let data = {turn_duration_seconds:input, mode:GAME_MODES.pvc};
   $.ajax({
     url: GET_LOBBIES_ENDPOINT,
@@ -279,6 +278,7 @@ function createLobbyListElement(lobby){
   joinLobbyButton.classList.add("join-lobby-button");
   //Mexri edo einai apla h dhmiourgeia ton divs
   joinLobbyButton.addEventListener("click", () => joinLobby(lobby.id));
+  joinLobbyButton.addEventListener("click", playClickSound); //click sound effect στο Join
    //function sto join lobby
    //meso jquery
 

@@ -12,6 +12,8 @@ import { returnWinner } from "../game-files/gameWinner.js";
 import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
 import { createInfoScroll } from '../game-files/infoScroll.js';
 import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
+import { getMusicVolume } from './settings.js'; //ενταση μουσικης απ τα settings
+import { playClickSound } from './clickSound.js'; //click sound effect
 import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
 
 //τα αρχεια του game βρισκονται στον φακελο public
@@ -60,6 +62,7 @@ async function createScene(){
 
     const leaveGameButton = document.getElementById("leave-lobby-button");
     leaveGameButton.addEventListener("click",openConfirmation);
+    leaveGameButton.addEventListener("click",playClickSound); //click sound effect στο Leave
     const Confirm = returnConfirm();
     
     //Gia thn dhmiourgeia mias skhnhs kanoume ena neo instance tou scene object
@@ -512,6 +515,7 @@ function showGameWinner(data,sounds,winnerSoundEffect){
   if(sounds.backgroundSound.isPlaying){
     sounds.backgroundSound.stop();
   }
+  winnerSoundEffect.setVolume(getMusicVolume()); //εφαρμοζουμε την ενταση μουσικης απ τα settings
   playSoundEffect(winnerSoundEffect);
   const winnerPopup = returnWinner();
   winnerPopup.open({
