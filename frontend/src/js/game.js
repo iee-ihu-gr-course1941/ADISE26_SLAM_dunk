@@ -6,15 +6,16 @@ import { forfeitGame, getGameStatus, handleWaitingExit, movePawn, selectedPawn, 
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces, modelsLoaded } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
+import { returnCameraGuide } from '../game-files/cameraControlsPopup.js';
 import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
 import { returnConfirm } from '../game-files/confirm.js';
 import { returnWinner } from "../game-files/gameWinner.js";
 import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
 import { createInfoScroll } from '../game-files/infoScroll.js';
 import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
-import { getMusicVolume } from './settings.js'; //ενταση μουσικης απ τα settings
-import { playClickSound } from './clickSound.js'; //click sound effect
 import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
+import { playClickSound } from './clickSound.js'; //click sound effect
+import { getMusicVolume } from './settings.js'; //ενταση μουσικης απ τα settings
 
 //τα αρχεια του game βρισκονται στον φακελο public
 const ASSETS = import.meta.env.BASE_URL;
@@ -59,6 +60,10 @@ async function createScene(){
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
     startGameButton.addEventListener("click",handleStartGame);
+
+    const cameraGuideButton = document.getElementById("controls-guide-button");
+    cameraGuideButton.addEventListener("click",handleOpenCameraGuide);
+    const cameraGuide = returnCameraGuide();
 
     const leaveGameButton = document.getElementById("leave-lobby-button");
     leaveGameButton.addEventListener("click",openConfirmation);
@@ -383,6 +388,14 @@ async function createScene(){
         onOk: () => handleForfeit(startingGameData),
         onCancel: () => console.log("canceled"),
       })
+    }
+
+    function handleOpenCameraGuide(){
+      cameraGuide.open({
+        title: "Gamera Guide",
+        message: "Short guide to camera controls in the game scene",
+        okText: "Ok",
+      });
     }
 
     const renderloop = () => {
