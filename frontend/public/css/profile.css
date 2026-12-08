@@ -51,32 +51,35 @@ html, body {
   position: absolute;      
   pointer-events: none;    
   z-index: 0;             
-  opacity: 1;
 }
 
 .tree-branch-onitama-3 { 
   left: 33.28vw;
   top: 2.87vh;
-  width: 35.83vw;
+  width: auto;
   height: 55.18vh; 
+  opacity: 0.5;
 }
 .temple-with-branches-4 {
   left: 0;
   top: -9.54vh;
-  width: 34.79vw;
+  width: auto;
   height: 110.37vh;
+  opacity: 0.6;
 }
 .tree-with-braches-5 {
-  right: 0;
-  bottom: 0;
-  width: 54vw;
-  height: auto;
+  right: -11.11vh;
+  top: 28.7vh;
+  width: auto;
+  height: 72.13vh;
+  opacity: 0.5;
 }
 .tree-branch-right-6 { 
-  left: 62.86vw;
+  right: -17.59vh;
   top: -32.68vh;
-  width: 47.03vw;
+  width: auto;
   height: 93.70vh;
+  opacity: 0.7;
 }
 
 .player-stats-div,
