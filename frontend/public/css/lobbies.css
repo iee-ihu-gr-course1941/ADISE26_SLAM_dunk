@@ -454,9 +454,14 @@ html, body {
   cursor: pointer;
   border-radius: 12px;
   border: none;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(4px);
-  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(3px);
+  color: black;
   font-size: 28px;
   width: 60px;
   height: 60px;
@@ -469,7 +474,13 @@ html, body {
 
 .arrow-back-button:hover,
 .arrow-front-button:hover {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(3px);
   transform: scale(1.05);
 }
 
