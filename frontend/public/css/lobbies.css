@@ -219,10 +219,6 @@ html, body {
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
-#send-friend-request img{
-  width: 25px;
-}
-
 #send-friend-request:hover{
   background: linear-gradient(to bottom, #3ba842, #276a2b);
   filter: brightness(1.05);
@@ -269,7 +265,6 @@ html, body {
 
 .friends-list-heading{
   text-align: center;
-  
 }
 .request-list-heading{
   text-align: center;
@@ -300,7 +295,37 @@ html, body {
   width: 100%;
 }
 
+#request-list-ul li img{
+  width: 25px;
+}
+
 #friends-list-ul li{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(to bottom, #d56502, #c58700);
+  border: 1px solid rgba(7,6,6,1);
+  color: black;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#request-list-ul li{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(to bottom, #d56502, #c58700);
+  border: 1px solid rgba(7,6,6,1);
+  color: black;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#out-request-list-ul li{
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -348,6 +373,72 @@ html, body {
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transform: translateY(-1px);
 }
+
+.accept-button{
+  padding: 5px 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 0px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: linear-gradient(to bottom, #35913a, #2e7d32);
+  border-color: #2e7d32;
+  color: #ffffff;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.accept-button:hover{
+  background: linear-gradient(to bottom, #3ba842, #276a2b);
+  filter: brightness(1.05);
+  box-shadow:
+    0 8px 20px rgba(46, 125, 50, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.decline-button:hover{
+  background: linear-gradient(to bottom, #e53935, #a82222);
+  filter: brightness(1.05);
+  box-shadow:
+    0 8px 20px rgba(198, 40, 40, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+.decline-button{
+  padding: 5px 10px;
+  right: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 0px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+  min-width: 50px;
+  background: linear-gradient(to bottom, #d32f2f, #c62828);
+}
+
 .remove-button{
   padding: 5px 10px;
   right: 0;

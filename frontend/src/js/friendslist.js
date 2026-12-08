@@ -280,9 +280,11 @@ function createNewIncomingRequestListItem(item){
   const acceptImage = document.createElement("img");
   acceptImage.src = "/css/images/check.png";
   acceptButton.addEventListener("click",() => acceptFriendRequest(item.id));
+  acceptButton.classList.add("accept-button");
   acceptButton.append(acceptImage);
   const declineButton = document.createElement("button");
   declineButton.textContent = "Decline";
+  declineButton.classList.add("decline-button");
   const declineImage = document.createElement("img");
   declineImage.src = "/css/images/decline.png";
   declineButton.append(declineImage);
