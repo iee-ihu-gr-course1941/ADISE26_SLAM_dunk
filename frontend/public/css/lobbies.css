@@ -170,13 +170,76 @@ html, body {
   align-items: center;
   justify-content: flex-start;
   padding: 2rem 1.25rem;
-  z-index: 20;
+  z-index: 2;
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .friends-list-div img{
   width: 100px;
 }
+
+.friends-list-ul li{
+  list-style: none;
+}
+
+.out-request-list-ul li{
+  list-style: none;
+}
+
+.friendInfo{
+  font-size: 17px;
+}
+
+.requestInfo{
+  font-size: 17px;
+}
+
+.friends-list-div img.cancel-image {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+#send-friend-request{
+  padding: 10px 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: linear-gradient(to bottom, #35913a, #2e7d32);
+  border-color: #2e7d32;
+  color: #ffffff;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+#send-friend-request img{
+  width: 25px;
+}
+
+#send-friend-request:hover{
+  background: linear-gradient(to bottom, #3ba842, #276a2b);
+  filter: brightness(1.05);
+  box-shadow:
+    0 8px 20px rgba(46, 125, 50, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
 
 .friends-list-heading {
   font-family: var(--font-family-inter);
@@ -409,8 +472,8 @@ html, body {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.1), 
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(3px);
   color: black;
@@ -457,8 +520,8 @@ html, body {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.1), 
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(3px);
   color: black;
@@ -477,15 +540,15 @@ html, body {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.1), 
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(3px);
   transform: scale(1.05);
 }
 
 .overlay {
-  position: fixed;             
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;

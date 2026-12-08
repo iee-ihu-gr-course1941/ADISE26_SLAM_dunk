@@ -172,6 +172,7 @@ function createFriendsList(data){
 function createNewFriendsListItem(item){
   const friendBox = document.createElement("li");
   const friendInfo = document.createElement("div");
+  friendInfo.classList.add("friendInfo");
   const friendUsername = document.createElement("div");
   friendUsername.textContent = item.username;
   const friendLobby = document.createElement("div");
@@ -225,6 +226,7 @@ function createOutgoingRequestList(data){
 function createNewOutgoingRequestListItem(item){
   const requestBox = document.createElement("li");
   const requestInfo = document.createElement("div");
+  requestInfo.classList.add("requestInfo");
   const requestUsername = document.createElement("div");
   const requestStatus = document.createElement("div");
   const requestLastActive = document.createElement("div");
@@ -234,9 +236,14 @@ function createNewOutgoingRequestListItem(item){
   requestLastActive.textContent = "Last Active: " + date;
   requestInfo.append(requestUsername,requestStatus,requestLastActive);
   const buttonsRow = document.createElement("div");
+  const cancelImage = document.createElement("img");
+  cancelImage.src = "/css/images/trashcan.png";
+  cancelImage.classList.add("cancel-image");
   const cancelButton = document.createElement("button");
+  cancelButton.classList.add("delete-lobby-button");
   cancelButton.textContent = "Cancel";
   cancelButton.addEventListener("click",() => cancelOutgoingFriendRequest(item.id));
+  cancelButton.append(cancelImage);
   buttonsRow.append(cancelButton);
   requestBox.append(requestInfo,buttonsRow);
   return requestBox;
@@ -258,7 +265,7 @@ function createNewIncomingRequestListItem(item){
   acceptButton.textContent = "Accept";
   acceptButton.addEventListener("click",() => acceptFriendRequest(item.id));
   const declineButton = document.createElement("button");
-  declineButton.textContent = "Remove";
+  declineButton.textContent = "Decline";
   declineButton.addEventListener("click",() => rejectFriendRequest(item.id));
   buttonsRow.append(acceptButton,declineButton);
   requestBox.append(requestInfo,buttonsRow);
