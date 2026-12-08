@@ -150,6 +150,7 @@ async function createScene(){
     let gameCards = []; //οι 5 καρτες που ειναι τωρα στη σκηνη, για να τις σβηνουμε οταν ξαναζωγραφιζουμε
     let listening = false; //αν εχουν μπει ηδη τα listeners, για να μην μπουν δυο φορες
     let capturedPawns = []; //τα πιονια που μολις φαγωθηκαν και πεφτουν/σβηνουν στο renderloop
+    let secondsLeft = 0; //μετραει ποσα δευτερολεπτα μενουν στον γυρο (τα παιρνουμε απ' το backend)
 
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
@@ -185,6 +186,8 @@ async function createScene(){
       data = newData;
       playingCurrently = data.game.current_turn;
       renderResult(data);
+      secondsLeft = getSecondsLeft(data); //με καθε νεο game state το timer ξαναπαιρνει την τιμη του backend
+      showTimer(secondsLeft, data);
       //σβηνουμε ολα τα πιονια και τα ξαναφτιαχνουμε (τα φαγωμενα δεν ξαναμπαινουν)
       for(const pawn of draggables){
         //βρισκουμε το ιδιο πιονι στα νεα δεδομενα και αν εχει φαγωθει δεν το σβηνουμε αμεσως
@@ -257,6 +260,19 @@ async function createScene(){
       //prosoxh prepei na mporei na epilejei mono dikes tou kartes
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
       setTimeout(pollGame, 2000); //ξεκιναει το polling
+      setTimeout(countDown, 1000); //ξεκιναει η αντιστροφη μετρηση του timer
+    }
+
+    //μειωνουμε τον χρονο ανα 1 δευτερολεπτο και το εμφανιζουμε στο banner (ιδια λογικη με pollGame)
+    function countDown(){
+      if(!canvas.isConnected){ //οταν φευγουμε απ τη σελιδα σταματαμε
+        return;
+      }
+      if(secondsLeft > 0){
+        secondsLeft = secondsLeft - 1;
+      }
+      showTimer(secondsLeft, data);
+      setTimeout(countDown, 1000);
     }
 
     //καθε 2 δευτ. ρωταμε το backend, και αν αλλαξε το game (updated_at) το ξαναζωγραφιζουμε
@@ -451,6 +467,29 @@ function renderResult(data){
   }
   document.getElementById("playerblue-username").textContent = data.game.p2_username;
   document.getElementById("playerred-username").textContent = data.game.p1_username;
+}
+
+//ποσα δευτερα μενουν στον γυρο = ποτε ληγει ο γυρος (turn_expires_at) - τι ωρα ειναι στον server (server_time)
+//παιρνουμε την ωρα του server γιατι αν παιρναμε του υπολογιστη μας μπορει να υπηρχε καθυστερηση
+function getSecondsLeft(data){
+  if(!data.game.turn_expires_at){ //πριν το start δεν υπαρχει χρονος
+    return 0;
+  }
+  const expires = new Date(data.game.turn_expires_at.replace(" ", "T")); //απ την ημερομηνια που στελνει το backend κραταμε μονο την ωρα και μετατρεπουμε το κειμενο σε date object
+  const now = new Date(data.server_time.replace(" ", "T")); 
+  return Math.max(0, Math.round((expires - now)/1000)); //μετατροπη απο ms σε δευτερολεπτα και ποτε κατω απο 0
+}
+
+//γραφουμε τον χρονο σε μορφη: λεπτα:δευτερολεπτα
+function showTimer(secondsLeft, data){
+  const timer = document.getElementById("turn-timer");
+  if(!data || data.game.status !== "in_progress"){
+    timer.textContent = "";
+    return;
+  }
+  const minutes = Math.floor(secondsLeft/60); //για να βγει δεκαδικος
+  const seconds = secondsLeft%60;
+  timer.textContent = "Time left: " + minutes + ":" + String(seconds).padStart(2, "0"); //παντα 2 ψηφια στα δευτερολεπτα και αμα δεν υπαρχει 2ο βαζουμε το 0
 }
 
 function decideGameStatusColor(status){
