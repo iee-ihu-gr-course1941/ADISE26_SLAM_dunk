@@ -254,7 +254,7 @@ function createNewOutgoingRequestListItem(item){
   cancelImage.src = "/css/images/trashcan.png";
   cancelImage.classList.add("cancel-image");
   const cancelButton = document.createElement("button");
-  cancelButton.classList.add("delete-lobby-button");
+  cancelButton.classList.add("cancel-button");
   cancelButton.textContent = "Cancel";
   cancelButton.addEventListener("click",() => cancelOutgoingFriendRequest(item.id));
   cancelButton.append(cancelImage);
