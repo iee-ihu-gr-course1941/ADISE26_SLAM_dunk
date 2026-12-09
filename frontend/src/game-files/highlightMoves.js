@@ -14,7 +14,6 @@ export function deleteHightlightSquares(scene) {
 
 export function createHighlightSquares(x, z, scene, px, pz) {
     console.log(px, pz);
-    //const DEG_PI_OVER_TWO_ROTATION = -Math.PI / 2;
     const moveSquareGeometry = new THREE.BoxGeometry(1, 1, 1);
     const moveSquareMaterial = new THREE.ShaderMaterial({
         uniforms:{
@@ -54,8 +53,6 @@ export function createHighlightSquares(x, z, scene, px, pz) {
     moveSquare.position.set(x, 0.5, z);
     moveSquare.userData = { legal_move: true };
     playerSquare.position.set(px, 0.5, pz);
-    //moveSquare.rotateX(DEG_PI_OVER_TWO_ROTATION);
-    //playerSquare.rotateX(DEG_PI_OVER_TWO_ROTATION);
     highlightSquares.push(moveSquare);
     highlightSquares.push(playerSquare);
     scene.add(moveSquare);
