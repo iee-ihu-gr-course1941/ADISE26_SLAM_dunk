@@ -1011,6 +1011,20 @@ html, body {
   filter: brightness(1.05);
 }
 
+.kois{
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
+  opacity: 0.7;
+  z-index: 0;
+  position: absolute;
+  left: 620px;
+  top: 350px;
+  width: 650px;
+  height: 550px;
+  max-width: none;
+}
+
 @keyframes overlay---open {
   from { opacity: 0; }
   to   { opacity: 1; }

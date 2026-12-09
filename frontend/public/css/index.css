@@ -80,6 +80,7 @@ Prosorina gia testing
     rgba(213, 101, 2, 1),
     rgba(197, 135, 0, 1)
   );
+  z-index: 1;
 }
 
 .rectangle-about-4 {
@@ -98,6 +99,7 @@ Prosorina gia testing
     rgba(213, 101, 2, 1),
     rgba(197, 135, 0, 1)
   );
+  z-index: 1;
 }
 
 .text-5 {
@@ -117,6 +119,7 @@ Prosorina gia testing
   top: 522px;
   width: 579px;
   white-space: nowrap;
+  z-index: 1;
 }
 
 .iee-logo-6 {
@@ -130,6 +133,7 @@ Prosorina gia testing
   width: 122px;
   height: 115px;
   max-width: none;
+  z-index: 1;
 }
 
 .info-7 {
@@ -143,6 +147,7 @@ Prosorina gia testing
   width: 106px;
   height: 106px;
   max-width: none;
+  z-index: 1;
 }
 
 .text-8 {
@@ -162,6 +167,7 @@ Prosorina gia testing
   top: 744px;
   width: 324px;
   white-space: nowrap;
+  z-index: 1;
 }
 
 .text-9 {
@@ -181,6 +187,7 @@ Prosorina gia testing
   top: 374px;
   width: 367px;
   white-space: nowrap;
+  z-index: 1;
 }
 
 .tree-branch-onitama-10 {
@@ -194,6 +201,21 @@ Prosorina gia testing
   top: 31px;
   width: 688px;
   height: 596px;
+  max-width: none;
+}
+
+.kois{
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
+  opacity: 0.7;
+  z-index: 0;
+  /*προσθηκη position και size απο το figma (το plug in ειχε width:100% και height:auto)*/
+  position: absolute;
+  left: 620px;
+  top: 350px;
+  width: 650px;
+  height: 550px;
   max-width: none;
 }
 
@@ -250,6 +272,7 @@ Prosorina gia testing
   width: 838px;
   height: 271px;
   max-width: none;
+  z-index: 1;
 }
 
 .index-1 {
@@ -261,6 +284,7 @@ Prosorina gia testing
   width: 1920px;
   height: 1080px;
   overflow: hidden;
+  z-index: 1;
 }
 
 /*μεταφορα των @media sections εκτος του .about-1 που τα τοποθετησε το plug in (πλεον σωστη εμφανιση της σελιδας με αναλογο padding σε καθε παρθυρο)*/
