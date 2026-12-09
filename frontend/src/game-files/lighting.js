@@ -5,7 +5,7 @@ export function createAmbientLights(){
   return ambience;
 }
 export function createSun(){
-  const sun = new THREE.DirectionalLight('#ffb347', 3.0);
+  const sun = new THREE.DirectionalLight('#FFDAB0', 3.0);
   sun.position.set(10, 10, 10);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
