@@ -5,8 +5,10 @@ export function createAmbientLights(){
   return ambience;
 }
 export function createSun(){
-  const sun = new THREE.DirectionalLight("#ffffff", 1);
-  sun.position.set(10,10,10);
+  const sun = new THREE.DirectionalLight('#ffb347', 3.0);
+  sun.position.set(10, 10, 10);
   sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0005;
   return sun;
 }
