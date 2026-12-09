@@ -10,15 +10,15 @@ import { returnCameraGuide } from '../game-files/cameraControlsPopup.js';
 import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
 import { returnConfirm } from '../game-files/confirm.js';
 import { returnWinner } from "../game-files/gameWinner.js";
-import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
+import { createHighlightSquares, deleteHightlightSquares, time } from '../game-files/highlightMoves.js';
 import { createInfoScroll } from '../game-files/infoScroll.js';
 import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
 import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
 import { playClickSound } from './clickSound.js'; //click sound effect
 import { getMusicVolume } from './settings.js'; //ενταση μουσικης απ τα settings
-
 //τα αρχεια του game βρισκονται στον φακελο public
 const ASSETS = import.meta.env.BASE_URL;
+
 
 async function createScene(){
   //to div mesa sto opoio tha einai to game scene mas
@@ -398,6 +398,7 @@ async function createScene(){
       });
     }
 
+    const clock = new THREE.Clock();
     const renderloop = () => {
       //οταν φυγουμε απο τη σελιδα του game σταματαει η μουσικη και το render
       if(!canvas.isConnected){
@@ -431,6 +432,7 @@ async function createScene(){
           scene.remove(pawn); //οταν σβησει τελειως το πιονι βγαινουμε απο τη σκηνη
         }
       }
+      time.value = clock.getElapsedTime();
       capturedPawns = capturedPawns.filter((pawn) => pawn.userData.fade > 0); //κραταμε μονο οσα δεν εχουν σβησει ακομα
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous
       renderer.render(scene, camera);

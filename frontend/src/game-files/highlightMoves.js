@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import fragmentShader from "../shaders/fragment-move-square.glsl?raw";
 import vertexShader from "../shaders/vertex-move-square.glsl?raw";
 
+
+export const time ={value:0.0};
 const highlightSquares = [];
 export function deleteHightlightSquares(scene) {
     for (const mesh of highlightSquares) {
@@ -18,7 +20,7 @@ export function createHighlightSquares(x, z, scene, px, pz) {
     const moveSquareMaterial = new THREE.ShaderMaterial({
         uniforms:{
           uColor: {value: new THREE.Color('#FAAB00')},
-          uTime: {value:0.0},
+          uTime: time,
           uSelected: {value: 1.0},
           uIntensity: {value: 2.5},
           uHeight: {value: 0.5}
@@ -33,7 +35,7 @@ export function createHighlightSquares(x, z, scene, px, pz) {
     const playerSquareMaterial = new THREE.ShaderMaterial({
         uniforms:{
           uColor: {value: new THREE.Color('#008AE6')},
-          uTime: {value:0.0},
+          uTime: time,
           uSelected: {value: 1.0},
           uIntensity: {value: 2.5},
           uHeight: {value: 0.5}
