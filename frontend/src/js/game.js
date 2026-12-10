@@ -19,7 +19,6 @@ import { getMusicVolume } from './settings.js'; //ενταση μουσικης 
 //τα αρχεια του game βρισκονται στον φακελο public
 const ASSETS = import.meta.env.BASE_URL;
 
-
 async function createScene(){
   //to div mesa sto opoio tha einai to game scene mas
   //einai anejarthto apo alla divs pou tuxon na mpoune mesa sto game scene
@@ -102,11 +101,6 @@ async function createScene(){
     renderer.toneMappingExposure = 0.8;
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.render(scene, camera);
-
-    /*
-    const axesHelper = new THREE.AxesHelper(5);
-    scene.add(axesHelper);
-    */
 
     const boardBlocks = createBoardBlocks();
     scene.add(boardBlocks);

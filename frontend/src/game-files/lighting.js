@@ -4,6 +4,7 @@ export function createAmbientLights(){
   const ambience = new THREE.AmbientLight("#ffffff", 0.3);
   return ambience;
 }
+
 export function createSun(){
   const sun = new THREE.DirectionalLight('#FFDAB0', 3.0);
   sun.position.set(10, 10, 10);
