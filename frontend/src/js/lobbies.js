@@ -406,15 +406,7 @@ function scheduleStateUpdate(){
 }
 
 function newLobbies(){
-  let flagLobbies = false;
-  let flagInvites = false;
-  let flag = false;
-  flagLobbies = listOfLobbies.children().toArray().some(element => element.textContent.includes('id'));
-  flagInvites = listOfLobbyInvites.children().toArray().some(element => element.textContent.includes('id'));
-  if(flagLobbies || flagInvites){
-    flag = true;
-  }
-  return flag;
+  return flagLobbies = listOfLobbies.children().toArray().some(element => element.textContent.includes('id'));
 }
 
 function show_message(message){
