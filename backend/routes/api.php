@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Middleware\PostmanTestUser;
 use App\Http\Controllers\LobbyController;
+use App\Http\Controllers\LobbyInviteController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
