@@ -323,9 +323,16 @@ function createInviteElements(invite){
   let acceptLobbyButton = document.createElement("button");
   acceptLobbyButton.textContent = "Accept";
   acceptLobbyButton.classList.add("join-lobby-button");
+
+  let declineLobbyButton = document.createElement("button");
+  declineLobbyButton.textContent = "Decline";
+  declineLobbyButton.classList.add("join-lobby-button");
   //Mexri edo einai apla h dhmiourgeia ton divs
-  acceptLobbyButton.addEventListener("click", () => joinLobby(lobby.id));
+  acceptLobbyButton.addEventListener("click", () => acceptInvite(lobby.id));
   acceptLobbyButton.addEventListener("click", playClickSound); //click sound effect στο Join
+
+  declineLobbyButton.addEventListener("click", () => declineInvite(lobby.id));
+  declineLobbyButton.addEventListener("click", playClickSound); //click sound effect στο Join
    //function sto join lobby
    //meso jquery
 
