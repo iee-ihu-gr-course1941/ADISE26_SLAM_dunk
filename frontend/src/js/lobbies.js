@@ -304,11 +304,11 @@ function createLobbiesList(data){
 
 function createInvitesList(data){
   listOfLobbyInvites.empty();
-  if(data.length === 0){
+  if(data.invites.length === 0){
     show_message_invites("No invites to join!");
     return;
   }
-  let elements = data.map(function (invite){
+  let elements = data.invites.map(function (invite){
     return createInviteElements(invite);
   });
   listOfLobbyInvites.append(elements);
@@ -406,7 +406,7 @@ function scheduleStateUpdate(){
 }
 
 function newLobbies(){
-  return flagLobbies = listOfLobbies.children().toArray().some(element => element.textContent.includes('id'));
+  return listOfLobbies.children().toArray().some(element => element.textContent.includes('id'));
 }
 
 function show_message(message){
