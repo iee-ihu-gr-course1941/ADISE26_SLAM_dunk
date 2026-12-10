@@ -39,23 +39,44 @@ class LobbyInviteController extends Controller
      * POST /api/v1/lobbies/{id}/invite
      * Invite a friend to the authenticated user's waiting PvP lobby
      */
-    public function store(){
-
+    public function store(Request $request, int $id): JsonResponse{
+        $userId = (int) $request->user()->getAuthIdentifier();
     }
 
     /**
      * POST /api/v1/lobby-invites/{inviteId}/accept
      * Accept a pending invite and atomically join the lobby as Player 2
      */
-    public function accept(){
-
+    public function accept(Request $request, int $inviteId): JsonResponse{
+        $userId = (int) $request->user()->getAuthIdentifier();
     }
 
     /**
      * POST /api/v1/lobby-invites/{inviteId}/decline
      * Decline an incoming pending lobby invite
      */
-    public function decline(){
+    public function decline(Request $request, int $inviteId): JsonResponse{
+        $userId = (int) $request->user()->getAuthIdentifier();
 
+        return DB::transaction(function () use ($inviteId, $userId){
+           $invite = DB::table('lobby_invites')
+               -> where('id', $inviteId)->lockForUpdate()->first();
+
+           if (!$invite){
+               return response()->json(['message' => 'Invite not found or already processed.'], 404);
+           }
+           if ((int) $invite->receiver_id !== $userId) {
+               return response()->json(['message' => 'You can only decline invites sent to you.'], 403);
+           }
+           if ($invite->status !== 'pending') {
+               return response()->json(['message' => 'This invite is no longer pending.'], 409);
+           }
+           DB::table('lobby_invites')
+               ->where('id', $inviteId)->update([
+                   'status' => 'declined',
+                   'updated_at' => now(),
+               ]);
+           return response()->json(['message' => 'Invite declined.']);
+        });
     }
 }
