@@ -218,7 +218,7 @@ function getAllMyLobbyInvites(){
 function declineInvite(){
   $.ajax({
     url: `/api/v1/lobby-invites/${inviteId}/decline`,
-    
+
   })
 }
 
@@ -293,6 +293,46 @@ function createInvitesList(data){
     return createInviteElements(invite);
   });
   listOfLobbyInvites.append(elements);
+}
+
+
+function createInviteElements(invite){
+  let inviteBox = document.createElement("div");
+  inviteBox.classList.add("lobby-box");
+
+  let inviteInfo = document.createElement("div");
+  inviteInfo.classList.add("lobby-info");
+
+  let inviteUsername = document.createElement("span");
+  inviteUsername.textContent = "Host: "+invite.sender_username;
+  inviteUsername.classList.add("lobby-host");
+
+  let inviteCreationTime = document.createElement("span");
+  inviteCreationTime.textContent = invite.created_at;
+  inviteCreationTime.classList.add("lobby-time-created");
+
+
+  let inviteId = document.createElement("span");
+  inviteId.textContent = "id: "+invite.id;
+  inviteId.classList.add("lobby-id");
+
+  let inviteTurnDurationSeconds = document.createElement("span");
+  inviteTurnDurationSeconds.textContent = "Turn time: "+invite.turn_duration_seconds + "s";
+  inviteTurnDurationSeconds.classList.add("lobby-duration");
+
+  let acceptLobbyButton = document.createElement("button");
+  acceptLobbyButton.textContent = "Accept";
+  acceptLobbyButton.classList.add("join-lobby-button");
+  //Mexri edo einai apla h dhmiourgeia ton divs
+  acceptLobbyButton.addEventListener("click", () => joinLobby(lobby.id));
+  acceptLobbyButton.addEventListener("click", playClickSound); //click sound effect στο Join
+   //function sto join lobby
+   //meso jquery
+
+  inviteInfo.append(inviteUsername,inviteTurnDurationSeconds,inviteId,inviteCreationTime,acceptLobbyButton);
+  inviteBox.append(inviteInfo);
+
+  return lobbyBox;
 }
 
 function createLobbyListElement(lobby){
