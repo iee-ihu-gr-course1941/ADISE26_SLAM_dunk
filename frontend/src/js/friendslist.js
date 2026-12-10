@@ -167,7 +167,6 @@ function createRequestLists(data){
 //mono to cancel den dokimasa akoma//
 
 function createFriendsList(data){
-  console.log(data.friends);
   friendslist.replaceChildren();
   if(data.friends.length === 0){
     const message = showMessage("You have no friends");
@@ -199,12 +198,6 @@ function createNewFriendsListItem(item){
   friendInfo.append(friendUsername,friendLobby,friendActivity);
   friendInfo.classList.add("friendInfo");
   const buttonsRow = document.createElement("div");
-  const inviteButton = document.createElement("button");
-  const inviteIcon = document.createElement("img");
-  inviteIcon.src = "/css/images/send.png";
-  inviteButton.textContent = "Invite";
-  inviteButton.classList.add("invite-button");
-  inviteButton.append(inviteIcon);
   const removeButton = document.createElement("button");
   removeButton.textContent = "Remove";
   removeButton.classList.add("remove-button");
@@ -213,10 +206,8 @@ function createNewFriendsListItem(item){
   removeIcon.classList.add("remove-friend-icon");
   removeButton.append(removeIcon);
   removeButton.addEventListener("click",() => removeFriend(item.id));
-  inviteButton.addEventListener("click",() => sendInvite(item.id));
-  inviteButton.addEventListener("click", playClickSound); //click sound effect στα κουμπια Invite/Remove
   removeButton.addEventListener("click", playClickSound); 
-  buttonsRow.append(inviteButton,removeButton);
+  buttonsRow.append(removeButton);
   friendBox.append(friendInfo,buttonsRow);
   return friendBox;
 }
