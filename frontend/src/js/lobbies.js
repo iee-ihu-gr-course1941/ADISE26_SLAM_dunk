@@ -1,9 +1,11 @@
-import { initFriendslist } from "./friendslist.js";
 import { playClickSound } from "./clickSound.js"; //click sound effects
+import { initFriendslist } from "./friendslist.js";
 const GET_LOBBIES_ENDPOINT = "/api/v1/lobbies"; //get all the lobbies //create a new lobby
 const DELETE_LOBBY_ENDPOINT = "/api/v1/lobbies"; //delete a lobby you own
+const GET_INVITES_ENDPOINT = "/api/v1/lobby-invites" //get the lobby invites of the user
 
 let listOfLobbies;
+let listOfLobbyInvites;
 let errorTimeout = null;
 let errorMessage = null;
 let exists;
@@ -24,6 +26,7 @@ window.initializeLobbies = initializeLobbies;
 
 function initializeLobbies(){
   listOfLobbies = $("#list-lobbies");
+  listOfLobbyInvites = $("#list-lobbies-invites");
   if(listOfLobbies.length === 0){
     return;
   }
@@ -129,6 +132,16 @@ function updateState(){
     error: show_error_message,
     complete: scheduleStateUpdate
   });
+
+  $.ajax({
+    url: GET_INVITES_ENDPOINT,
+    method: 'GET',
+    accepts: "application/json",
+    credentials: 'include',
+    success: createInvitesList,
+    error: show_error_message,
+    complete: scheduleStateUpdate
+  });
 }
 
 function getLobbies(){
@@ -190,6 +203,27 @@ function deleteLobby(){
   });
 }
 
+function getAllMyLobbyInvites(){
+  $.ajax({
+    url: GET_INVITES_ENDPOINT,
+    method: 'GET',
+    accepts: "application/json",
+    credentials: 'include',
+    success: createInvitesList,
+    error: show_error_message,
+    complete: scheduleStateUpdate
+  });
+}
+
+function declineInvite(){
+  $.ajax({
+    url: `/api/v1/lobby-invites/${inviteId}/decline`,
+    
+  })
+}
+
+
+
 function show_error_message(data){
   if(errorTimeout !==null){
     //An to timeoute den einai null, svise to timeout
@@ -249,6 +283,18 @@ function createLobbiesList(data){
   listOfLobbies.append(elements);
 }
 
+function createInvitesList(data){
+  listOfLobbyInvites.empty();
+  if(data.length === 0){
+    show_message_invites("No invites to join!");
+    return;
+  }
+  let elements = data.map(function (invite){
+    return createInviteElements(invite);
+  });
+  listOfLobbyInvites.append(elements);
+}
+
 function createLobbyListElement(lobby){
   let lobbyBox = document.createElement("div");
   lobbyBox.classList.add("lobby-box");
@@ -294,7 +340,15 @@ function scheduleStateUpdate(){
 }
 
 function newLobbies(){
-  return listOfLobbies.children().toArray().some(element => element.textContent.includes('id'));
+  let flagLobbies = false;
+  let flagInvites = false;
+  let flag = false;
+  flagLobbies = listOfLobbies.children().toArray().some(element => element.textContent.includes('id'));
+  flagInvites = listOfLobbyInvites.children().toArray().some(element => element.textContent.includes('id'));
+  if(flagLobbies || flagInvites){
+    flag = true;
+  }
+  return flag;
 }
 
 function show_message(message){
@@ -303,6 +357,14 @@ function show_message(message){
   noLobbiesMessage.textContent = message;
   noLobbiesMessage.classList.add("no-lobbies");
   listOfLobbies.append(noLobbiesMessage);
+}
+
+function show_message_invites(message){
+  listOfLobbyInvites.empty();
+  let noInvitesMessage = document.createElement("div");
+  noInvitesMessage.textContent = message;
+  noInvitesMessage.classList.add("no-lobbies");
+  listOfLobbyInvites.append(noInvitesMessage);
 }
 
 initializeLobbies();
