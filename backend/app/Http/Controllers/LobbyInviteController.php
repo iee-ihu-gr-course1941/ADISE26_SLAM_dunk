@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Friend;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -42,10 +43,91 @@ class LobbyInviteController extends Controller
      */
     public function store(Request $request, int $id): JsonResponse{
         $userId = (int) $request->user()->getAuthIdentifier();
+        $data = $request->validate([
+            'receiver_id' => 'required_without:username|prohibits:username|integer|exists:users,id',
+            'username' => 'required_without:receiver_id|prohibits:receiver_id|string|max:50|exists:users,username',
+        ]);
+
+        $receiver = isset($data['receiver_id'])
+            ? DB::table('users')
+                ->where('id', (int) $data['receiver_id'])
+                ->first(['id', 'username'])
+            : DB::table('users')
+                ->where('username', $data['username'])
+                ->first(['id', 'username']);
+
+        $receiverId = (int) $receiver->id;
+
+        if ($userId === $receiverId) {
+            return response()->json(['message' => 'You cannot invite yourself.'], 422);
+        }
+
+        // Friendship Guardrail
+        $areFriends = Friend::betweenUsers($userId, $receiverId)
+            ->where('status', 'accepted')
+            ->exists();
+        if (!$areFriends) {
+            return response()->json(['message' => 'You can only invite accepted friends.'], 403);
+        }
+
+        return DB::transaction(function () use ($id, $userId, $receiverId, $receiver){
+            $game = DB::table('games')
+                ->where('id', $id)
+                ->lockForUpdate()
+                ->first();
+
+            if (!$game) {
+                return response()->json(['message' => 'Lobby not found.'], 404);
+            }
+            if ((int) $game->player1_id !== $userId) {
+                return response()->json(['message' => 'Only a lobby host can send invites.'], 403);
+            }
+            if($game->mode !== 'pvp' || $game->status !== 'waiting' || $game->player2_id !== null){
+                return response()->json(['message' => 'This lobby is no longer available.'], 409);
+            }
+
+            $existing = DB::table('lobby_invites')
+                ->where('game_id', $id)
+                ->where('receiver_id', $receiverId)
+                ->lockForUpdate()
+                ->first();
+
+            if ($existing) {
+                if ($existing->status === 'pending') {
+                    return response()->json(['message' => 'An invite has already been sent to this friend.'], 409);
+                }
+                // Re-send if previously declined
+                DB::table('lobby_invites')->where('id', $existing->id)->update([
+                    'status' => 'pending',
+                    'updated_at' => now(),
+                ]);
+                $inviteId = (int) $existing->id;
+            } else {
+                $inviteId = DB::table('lobby_invites')->insertGetId([
+                    'game_id' => $id,
+                    'sender_id' => $userId,
+                    'receiver_id' => $receiverId,
+                    'status' => 'pending',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            return response()->json([
+                'message' => 'Invite sent.',
+                'invite' => [
+                    'id' => $inviteId,
+                    'game_id' => $id,
+                    'receiver_id' => $receiverId,
+                    'receiver_username' => $receiver->username,
+                    'status' => 'pending',
+                ],
+            ], 201);
+        });
     }
 
     /**
-     * POST /api/v1/lobby-invites/{inviteId}/accept
+     * POST /api/v1/lobbies/{inviteId}/accept
      * Accept a pending invite and atomically join the lobby as Player 2
      */
     public function accept(Request $request, int $inviteId): JsonResponse{
