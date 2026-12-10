@@ -50,6 +50,66 @@ class LobbyInviteController extends Controller
      */
     public function accept(Request $request, int $inviteId): JsonResponse{
         $userId = (int) $request->user()->getAuthIdentifier();
+
+        // Single Game Guardrail
+        $hasActiveGame = DB::table('games')
+            ->where(function ($query) use ($userId) {
+                $query->where('player1_id', $userId)
+                    ->orWhere('player2_id', $userId);
+            })
+            ->whereIn('status', ['waiting', 'in_progress'])
+            ->exists();
+
+        if ($hasActiveGame) {
+            return response()->json(['message' => 'Cannot accept invite while in an active game.'], 400);
+        }
+
+        return DB::transaction (function () use ($inviteId, $userId) {
+            $invite = DB::table('lobby_invites')
+                ->where('id', $inviteId)->lockForUpdate()->first();
+
+            // Error handling
+            if (!$invite) {
+                return response()->json(['message' => 'Invite not found'], 404);
+            }
+            if ((int) $invite->receiver_id !== $userId) {
+                return response()->json(['message' => 'You can only accept invites sent to you.'], 403);
+            }
+            if ($invite->status !== 'pending') {
+                return response()->json(['message' => 'This invite is no longer pending.'], 409);
+            }
+
+            $game = DB::table('games')->where('id', $invite->game_id)->lockForUpdate()->first();
+            if (!$game || $game->status !== 'waiting' || $game->mode !== 'pvp' || $game->player2_id !== null) {
+                return response()->json(['message' => 'This lobby is no longer available.'], 409);
+            }
+
+            DB::table('games')->where('id', $game->id)->update([
+                'player2_id' => $userId,
+                'updated_at' => now(),
+            ]);
+
+            DB::table('lobby_invites')->where('id', $inviteId)->update([
+                'status' => 'accepted',
+                'updated_at' => now(),
+            ]);
+
+            // Decline any other pending invites
+            DB::table('lobby_invites')
+                ->where('game_id', $game->id)
+                ->where('id', '!=', $inviteId)
+                ->where('status', 'pending')
+                ->update([
+                    'status' => 'declined`',
+                    'updated_at' => now(),
+                ]);
+
+            $updatedGame = DB::table('games')->where('id', $game->id)->first();
+            return response()->json([
+                'message' => 'Invite accepted.',
+                'game' => $updatedGame,
+            ]);
+        });
     }
 
     /**
