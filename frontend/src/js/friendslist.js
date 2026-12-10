@@ -143,6 +143,18 @@ function removeFriend(friendUserId){
   });
 }
 
+function sendInvite(id){
+  $.ajax({
+    url: `/api/v1/lobbies/${id}/invite`,
+    accepts: "application/json",
+    method: 'POST',
+    credentials: 'include',
+    success: getAllFriends,
+    error: show_error_message,
+    complete: schedule_friends_and_requests_update
+  });
+}
+
 function createRequestLists(data){
   createOutgoingRequestList(data);
   createIncomingRequestList(data);
@@ -201,6 +213,7 @@ function createNewFriendsListItem(item){
   removeIcon.classList.add("remove-friend-icon");
   removeButton.append(removeIcon);
   removeButton.addEventListener("click",() => removeFriend(item.id));
+  inviteButton.addEventListener("click",() => sendInvite(item.id));
   inviteButton.addEventListener("click", playClickSound); //click sound effect στα κουμπια Invite/Remove
   removeButton.addEventListener("click", playClickSound); 
   buttonsRow.append(inviteButton,removeButton);

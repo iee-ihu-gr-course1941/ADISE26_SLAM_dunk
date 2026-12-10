@@ -215,11 +215,30 @@ function getAllMyLobbyInvites(){
   });
 }
 
-function declineInvite(){
+function acceptInvite(inviteId){
   $.ajax({
     url: `/api/v1/lobby-invites/${inviteId}/decline`,
+    method: 'POST',
+    accepts: "application/json",
+    "Content-Type": "application/json",
+    credentials: 'include',
+    success: navigateToGame,
+    error: show_error_message,
+    complete: scheduleStateUpdate
+  });
+}
 
-  })
+function declineInvite(inviteId){
+  $.ajax({
+    url: `/api/v1/lobby-invites/${inviteId}/decline`,
+    method: 'POST',
+    accepts: "application/json",
+    "Content-Type": "application/json",
+    credentials: 'include',
+    success: getAllMyLobbyInvites,
+    error: show_error_message,
+    complete: scheduleStateUpdate
+  });
 }
 
 
