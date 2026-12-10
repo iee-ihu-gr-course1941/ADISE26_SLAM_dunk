@@ -21,7 +21,8 @@ class LobbyInviteController extends Controller
             ->where('li.receiver_id', $userId)
             ->where('li.status', 'pending')
             ->where('g.status', 'waiting')
-            ->where('g.type', 'pvp')
+            ->where('g.mode', 'pvp')
+            ->whereNull('g.player2_id')
             ->select(
                 'li.id',
                 'li.game_id',
