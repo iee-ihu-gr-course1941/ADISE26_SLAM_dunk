@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
 import { forfeitGame, getGameStatus, handleWaitingExit, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
+import { createGrass, uTime } from '../game-files/grass.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces, modelsLoaded } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
@@ -110,6 +111,9 @@ async function createScene(){
     const boardBlocks = createBoardBlocks();
     scene.add(boardBlocks);
     createGrid(scene);
+
+    const grass = createGrass();
+    scene.add(grass);
 
     const ambience = createAmbientLights();
     const sun = createSun();
@@ -440,6 +444,8 @@ async function createScene(){
           scene.remove(pawn); //οταν σβησει τελειως το πιονι βγαινουμε απο τη σκηνη
         }
       }
+
+      uTime.value = clock.getElapsedTime();
       time.value = clock.getElapsedTime();
       capturedPawns = capturedPawns.filter((pawn) => pawn.userData.fade > 0); //κραταμε μονο οσα δεν εχουν σβησει ακομα
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous
