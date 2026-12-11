@@ -29,6 +29,17 @@ function createFriendsList(data){
   });
 }
 
+function sendInvite(id){
+  $.ajax({
+    url: `/api/v1/lobbies/${id}/invite`,
+    accepts: "application/json",
+    method: 'POST',
+    credentials: 'include',
+    success: createFriendsList,
+    error: show_error_message,
+  });
+}
+
 function createNewFriendsListItem(item){
     const friendBox = document.createElement("li");
     const friendInfo = document.createElement("div");
@@ -70,8 +81,29 @@ const inviteList = {
       return;
     }
     options = Object.assign({},{title: "", cancelText: "", gameId: "", onCancel: function(){}}, options);
+    const inviteListWindow = document.createElement("div");
+    inviteListWindow.className = "inviteList";
+
+    const closeButton = document.createElement("button");
+    closeButton.className = "back-to-lobbies-button";
+    closeButton.textContent = "Return to Lobbies";
+
+    closeButton.addEventListener("click",_close);
+
+    inviteListWindow.append(friendsList,closeButton);
+    document.body.appendChild(inviteListWindow);
+
+    const confirmEl = document.querySelector(".inviteList");
     getFriendsList();
-  }
+  },
+  _close(confirmEl) {
+        confirmEl.classList.add("confirm--close");
+        confirmEl.addEventListener("animationend", () => {
+          if(confirmEl.parentNode){
+            confirmEl.parentNode.removeChild(confirmEl);
+          }
+        });
+    },
 }
 export function returnInviteList(){
   return inviteList;
