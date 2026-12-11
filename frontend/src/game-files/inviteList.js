@@ -3,7 +3,7 @@ const GET_FRIENDS_ENDPOINT = "/api/v1/friends"
 let friendsList = document.createElement("ul");
 friendsList.classList.add("invite-list");
 
-function getFriendsList(gameId){
+function getFriendsList(){
   $.ajax({
     url: GET_FRIENDS_ENDPOINT,
     accepts: "application/json",
@@ -14,7 +14,7 @@ function getFriendsList(gameId){
   });
 }
 
-function createFriendsList(data, gameId){
+function createFriendsList(data){
   friendsList.replaceChildren();
   if(data.friends.length === 0){
     const message = showMessage("You have no friends");
@@ -80,19 +80,29 @@ const inviteList = {
     if(document.querySelector(".invite-list")){
       return;
     }
-    options = Object.assign({},{title: "", cancelText: "", gameId: "", onCancel: function(){}}, options);
+    options = Object.assign({},{title: "", cancelText: "", gameId: "", gameMode: "", onCancel: function(){}}, options);
+    getFriendsList();
     const inviteListWindow = document.createElement("div");
     inviteListWindow.className = "inviteList";
+
+    const cpuGameText = document.createElement("span");
+    cpuGameText.textContent = "Cannot invite anyone in a cpu game";
+    cpuGameText.classList.add("cpuGameText");
 
     const closeButton = document.createElement("button");
     closeButton.className = "back-to-lobbies-button";
     closeButton.textContent = "Close";
 
-    inviteListWindow.append(friendsList,closeButton);
+    if(options.gameMode === "pvp"){
+      inviteListWindow.append(friendsList,closeButton);
+    }
+    else{
+      inviteListWindow.append(cpuGameText,closeButton);
+    }
+
     document.body.appendChild(inviteListWindow);
 
     const confirmEl = document.querySelector(".inviteList");
-    getFriendsList();
 
     confirmEl.addEventListener("click", (event) => {
             if (event.target === confirmEl) {
@@ -101,16 +111,15 @@ const inviteList = {
       });
 
       closeButton.addEventListener("click",() =>{
+          options.onCancel();
           this._close(confirmEl);
       });
   },
   _close(confirmEl) {
-        confirmEl.classList.add("confirm--close");
-        confirmEl.addEventListener("animationend", () => {
           if(confirmEl.parentNode){
             confirmEl.parentNode.removeChild(confirmEl);
           }
-        });
+        ;
     },
 }
 export function returnInviteList(){

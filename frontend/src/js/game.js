@@ -400,7 +400,9 @@ async function createScene(){
     function handleOpenInviteList(){
       inviteList.open({
         title: "Friends",
-        gameId: startingGameData.game_id
+        gameId: startingGameData.game_id,
+        gameMode: startingGameData.mode,
+        onCancel: () => console.log("closed")
       });
     }
 
