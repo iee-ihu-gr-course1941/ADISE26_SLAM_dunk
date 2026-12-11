@@ -10,6 +10,7 @@ import { createPieces, modelsLoaded } from '../game-files/pieceFactory.js';
 import { returnCameraGuide } from '../game-files/cameraControlsPopup.js';
 import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
 import { returnConfirm } from '../game-files/confirm.js';
+import { createGroundPlane } from '../game-files/createGroundPlane.js';
 import { returnWinner } from "../game-files/gameWinner.js";
 import { createHighlightSquares, deleteHightlightSquares, time } from '../game-files/highlightMoves.js';
 import { createInfoScroll } from '../game-files/infoScroll.js';
@@ -114,6 +115,9 @@ async function createScene(){
 
     const grass = createGrass();
     scene.add(grass);
+
+    const groundPlane = createGroundPlane();
+    scene.add(groundPlane);
 
     const ambience = createAmbientLights();
     const sun = createSun();
