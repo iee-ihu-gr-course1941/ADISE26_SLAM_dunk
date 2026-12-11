@@ -5,15 +5,15 @@ import grassVertexShader from '../shaders/vertex-grass.glsl?raw';
 export const uTime ={value:0.0};
 export function createGrass(){
   const parameter = {
-    count: 30000,
-    areaWidth: 15,
-    areaLength: 15,
+    count: 5000,
+    areaWidth: 10,
+    areaLength: 10,
     darknessRandomnessRange:[0.5,1.0],
     heightRandomnessRange:[0.7,1.0],
     speedRandomnessRange:[0,1.0],
     strengthRandomnessRange:[0.1,0.2],
     bladeThickness:1.0,
-    maxHeightFactor:0.5,
+    maxHeightFactor:0.7,
     color:'#f6d17b'
   }
   const size = {
@@ -25,6 +25,10 @@ export function createGrass(){
 
   const grassGeometry = new THREE.BufferGeometry();
   const positions = new Float32Array(parameter.count*3);
+  const darknessRandomness = new Float32Array(parameter.count);
+  const heightRandomness = new Float32Array(parameter.count);
+  const speedRandomness = new Float32Array(parameter.count);
+  const strengthRandomness = new Float32Array(parameter.count);
   let i = 0;
   for(i=0;i<parameter.count;i++){
     const x = randomBetween(-parameter.areaWidth/2,parameter.areaWidth/2);
@@ -32,8 +36,16 @@ export function createGrass(){
     positions[i*3]=x+2;
     positions[i*3+1]=-1.2;
     positions[i*3+2]=z+2;
+    darknessRandomness[i]=randomBetween(parameter.darknessRandomnessRange[0],parameter.darknessRandomnessRange[1]);
+    heightRandomness[i]=randomBetween(parameter.heightRandomnessRange[0],parameter.heightRandomnessRange[1]);
+    speedRandomness[i]=randomBetween(parameter.speedRandomnessRange[0],parameter.speedRandomnessRange[1]);
+    strengthRandomness[i]=randomBetween(parameter.strengthRandomnessRange[0],parameter.strengthRandomnessRange[1]);
   }
   grassGeometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
+  grassGeometry.setAttribute("darknessRandomness",new THREE.BufferAttribute(darknessRandomness,1));
+  grassGeometry.setAttribute("heightRandomness",new THREE.BufferAttribute(heightRandomness,1));
+  grassGeometry.setAttribute("speedRandomness",new THREE.BufferAttribute(speedRandomness,1));
+  grassGeometry.setAttribute("strengthRandomness",new THREE.BufferAttribute(strengthRandomness,1));
 
   const grassMaterial = new THREE.ShaderMaterial({
     uniforms:{
