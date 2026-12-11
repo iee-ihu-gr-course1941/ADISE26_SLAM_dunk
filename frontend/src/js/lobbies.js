@@ -351,7 +351,7 @@ function createInviteElements(invite){
   acceptLobbyButton.addEventListener("click", playClickSound); //click sound effect στο Join
 
   declineLobbyButton.addEventListener("click", () => declineInvite(invite.id));
-  declineLobbyButton.addEventListener("click", playClickSound); //click sound effect στο Join
+  declineLobbyButton.addEventListener("click", playClickSound);
    //function sto join lobby
    //meso jquery
 
