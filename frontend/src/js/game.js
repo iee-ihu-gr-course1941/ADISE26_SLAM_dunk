@@ -12,6 +12,7 @@ import { returnConfirm } from '../game-files/confirm.js';
 import { returnWinner } from "../game-files/gameWinner.js";
 import { createHighlightSquares, deleteHightlightSquares, time } from '../game-files/highlightMoves.js';
 import { createInfoScroll } from '../game-files/infoScroll.js';
+import { returnInviteList } from "../game-files/inviteList.js";
 import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
 import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
 import { playClickSound } from './clickSound.js'; //click sound effect
@@ -63,6 +64,10 @@ async function createScene(){
     const cameraGuideButton = document.getElementById("controls-guide-button");
     cameraGuideButton.addEventListener("click",handleOpenCameraGuide);
     const cameraGuide = returnCameraGuide();
+
+    const inviteListButton = document.getElementById("open-friends-invites");
+    inviteListButton.addEventListener("click",handleOpenInviteList);
+    const inviteList = returnInviteList();
 
     const leaveGameButton = document.getElementById("leave-lobby-button");
     leaveGameButton.addEventListener("click",openConfirmation);
@@ -389,6 +394,13 @@ async function createScene(){
         title: "Gamera Guide",
         message: "Short guide to camera controls in the game scene",
         okText: "Ok",
+      });
+    }
+
+    function handleOpenInviteList(){
+      inviteList.open({
+        title: "Friends",
+        gameId: startingGameData.game_id
       });
     }
 

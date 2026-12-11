@@ -3,7 +3,7 @@ const GET_FRIENDS_ENDPOINT = "/api/v1/friends"
 let friendsList = document.createElement("ul");
 friendsList.classList.add("invite-list");
 
-function getFriendsList(){
+function getFriendsList(gameId){
   $.ajax({
     url: GET_FRIENDS_ENDPOINT,
     accepts: "application/json",
@@ -14,7 +14,7 @@ function getFriendsList(){
   });
 }
 
-function createFriendsList(data){
+function createFriendsList(data, gameId){
   friendsList.replaceChildren();
   if(data.friends.length === 0){
     const message = showMessage("You have no friends");
@@ -29,11 +29,13 @@ function createFriendsList(data){
   });
 }
 
-function sendInvite(id){
+function sendInvite(id,username,userId){
+  let data = {username:username,id:userId};
   $.ajax({
     url: `/api/v1/lobbies/${id}/invite`,
     accepts: "application/json",
     method: 'POST',
+    data:data,
     credentials: 'include',
     success: createFriendsList,
     error: show_error_message,
@@ -43,19 +45,18 @@ function sendInvite(id){
 function createNewFriendsListItem(item){
     const friendBox = document.createElement("li");
     const friendInfo = document.createElement("div");
-    friendInfo.classList.add("");
+    friendInfo.classList.add("friendInfo");
     const friendUsername = document.createElement("div");
     const friendIcon = document.createElement("img");
     friendIcon.src = "/css/images/profile.png";
     friendUsername.textContent = item.username;
     friendUsername.append(friendIcon);
-    friendUsername.classList.add("");
+    friendUsername.classList.add("friendUsername");
     const friendLobby = document.createElement("div");
     friendLobby.textContent = item.lobby_id === null ? "No Lobby" : item.lobby_id;
     const friendActivity = document.createElement("div");
     friendActivity.textContent = item.presence;
     friendInfo.append(friendUsername,friendLobby,friendActivity);
-    friendInfo.classList.add("");
     const buttonsRow = document.createElement("div");
     const inviteButton = document.createElement("button");
     inviteButton.textContent = "Invite";
@@ -64,8 +65,7 @@ function createNewFriendsListItem(item){
     inviteIcon.src = "/css/images/send.png";
     inviteIcon.classList.add("remove-friend-icon");
     inviteButton.append(inviteIcon);
-    inviteButton.addEventListener("click",() => sendInvite(options.gameId));
-    inviteButton.addEventListener("click", playClickSound);
+    inviteButton.addEventListener("click",() => sendInvite(options.gameId,item.username,item.id));
     buttonsRow.append(inviteButton);
     friendBox.append(friendInfo,buttonsRow);
     return friendBox;
@@ -86,15 +86,23 @@ const inviteList = {
 
     const closeButton = document.createElement("button");
     closeButton.className = "back-to-lobbies-button";
-    closeButton.textContent = "Return to Lobbies";
-
-    closeButton.addEventListener("click",_close);
+    closeButton.textContent = "Close";
 
     inviteListWindow.append(friendsList,closeButton);
     document.body.appendChild(inviteListWindow);
 
     const confirmEl = document.querySelector(".inviteList");
     getFriendsList();
+
+    confirmEl.addEventListener("click", (event) => {
+            if (event.target === confirmEl) {
+                this._close(confirmEl);
+            }
+      });
+
+      closeButton.addEventListener("click",() =>{
+          this._close(confirmEl);
+      });
   },
   _close(confirmEl) {
         confirmEl.classList.add("confirm--close");
