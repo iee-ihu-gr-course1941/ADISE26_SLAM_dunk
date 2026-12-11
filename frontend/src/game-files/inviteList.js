@@ -3,18 +3,25 @@ const GET_FRIENDS_ENDPOINT = "/api/v1/friends"
 let friendsList = document.createElement("ul");
 friendsList.classList.add("invite-list");
 
-function getFriendsList(){
+let currentGameId = null;
+
+function getFriendsList(game_id){
+  currentGameId = game_id;
   $.ajax({
     url: GET_FRIENDS_ENDPOINT,
     accepts: "application/json",
     method: 'GET',
     credentials: 'include',
-    success: createFriendsList,
+    success: onFriendsListLoaded,
     error: show_error_message,
   });
 }
 
-function createFriendsList(data){
+function onFriendsListLoaded(data){
+  createFriendsList(data,currentGameId);
+}
+
+function createFriendsList(data,game_id){
   friendsList.replaceChildren();
   if(data.friends.length === 0){
     const message = showMessage("You have no friends");
@@ -22,7 +29,7 @@ function createFriendsList(data){
     return;
   }
   const createdFriendsList = data.friends.map(function(listItem){
-    return createNewFriendsListItem(listItem);
+    return createNewFriendsListItem(listItem,game_id);
   });
   createdFriendsList.forEach(function(li){
     friendsList.append(li);
@@ -37,12 +44,18 @@ function sendInvite(id,username,userId){
     method: 'POST',
     data:data,
     credentials: 'include',
-    success: createFriendsList,
+    success: show_message_sent,
     error: show_error_message,
   });
 }
 
-function createNewFriendsListItem(item){
+function show_message_sent(){
+  const message = document.createElement("span");
+  message.textContent = "Invite Sent";
+  friendsList.append(message);
+}
+
+function createNewFriendsListItem(item,game_id){
     const friendBox = document.createElement("li");
     const friendInfo = document.createElement("div");
     friendInfo.classList.add("friendInfo");
@@ -65,7 +78,7 @@ function createNewFriendsListItem(item){
     inviteIcon.src = "/css/images/send.png";
     inviteIcon.classList.add("remove-friend-icon");
     inviteButton.append(inviteIcon);
-    inviteButton.addEventListener("click",() => sendInvite(options.gameId,item.username,item.id));
+    inviteButton.addEventListener("click",() => sendInvite(game_id,item.username,item.id));
     buttonsRow.append(inviteButton);
     friendBox.append(friendInfo,buttonsRow);
     return friendBox;
@@ -81,7 +94,9 @@ const inviteList = {
       return;
     }
     options = Object.assign({},{title: "", cancelText: "", gameId: "", gameMode: "", onCancel: function(){}}, options);
-    getFriendsList();
+    let game_id = parseInt(options.gameId);
+    getFriendsList(game_id);
+    console.log(options.game_id);
     const inviteListWindow = document.createElement("div");
     inviteListWindow.className = "inviteList";
 
