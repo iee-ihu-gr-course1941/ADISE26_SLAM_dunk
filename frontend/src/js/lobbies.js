@@ -341,11 +341,11 @@ function createInviteElements(invite){
 
   let acceptLobbyButton = document.createElement("button");
   acceptLobbyButton.textContent = "Accept";
-  acceptLobbyButton.classList.add("join-lobby-button");
+  acceptLobbyButton.classList.add("accept-button");
 
   let declineLobbyButton = document.createElement("button");
   declineLobbyButton.textContent = "Decline";
-  declineLobbyButton.classList.add("decline-lobby-button");
+  declineLobbyButton.classList.add("decline-button");
   //Mexri edo einai apla h dhmiourgeia ton divs
   acceptLobbyButton.addEventListener("click", () => acceptInvite(invite.id));
   acceptLobbyButton.addEventListener("click", playClickSound); //click sound effect στο Join

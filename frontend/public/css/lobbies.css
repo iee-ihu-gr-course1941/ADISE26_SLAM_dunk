@@ -42,7 +42,7 @@ html, body {
 .kois {
   position: absolute;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
 .tree-branch-onitama-4 {
@@ -406,7 +406,7 @@ html, body {
 }
 
 .accept-button{
-  padding: 5px 10px;
+  padding: 10px 20px;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   font-weight: 600;
@@ -450,7 +450,7 @@ html, body {
   transform: translateY(-1px);
 }
 .decline-button{
-  padding: 5px 10px;
+  padding: 10px 20px;
   right: 0;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
@@ -638,20 +638,20 @@ html, body {
 }
 
 .join-lobby-button {
-  padding: 8px 16px;
-  font-size: 20px;
+  padding: 6px 12px;
+  font-size: 15px;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
   color: #fff;
   background-color: #2e7d32;
 }
 
 .join-lobby-button:hover {
-  padding: 8px 16px;
-  font-size: 20px;
+  padding: 6px 12px;
+  font-size: 15px;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
   color: #fff;
   background-color: #276a2b;
@@ -718,7 +718,7 @@ html, body {
 
 #list-lobbies {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   width: 100%;
   max-width: 1100px;
@@ -727,16 +727,18 @@ html, body {
 }
 
 .lobby-box {
-  width: 500px;
-  height: 250px;
-  border-radius: 20px;
+  width: 100%;
+  max-width: 340px;
+  height: 200px;
+  border-radius: 16px;
   background: linear-gradient(to bottom, #d56502, #c58700);
-  padding: 15px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  z-index: 5;
 }
 
 .lobby-box:hover {
@@ -748,23 +750,23 @@ html, body {
 .lobby-info {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 18px;
+  gap: 6px;
+  font-size: 14px;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   color: black;
 }
 
 .lobby-host {
-  font-size: 25px;
+  font-size: 18px;
   font-weight: 700;
   color: #0f172a;
-  padding-bottom: 14px;
+  padding-bottom: 8px;
   border-bottom: 1px solid rgb(10, 10, 10);
   letter-spacing: -0.3px;
 }
 
 .lobby-time-created {
-  font-size: 18px;
+  font-size: 13px;
   color: black;
   font-style: normal;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
@@ -772,7 +774,7 @@ html, body {
 
 .lobby-id {
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-  font-size: 20px;
+  font-size: 14px;
   font-weight: 600;
   color: black;
   border-radius: 999px;
@@ -780,7 +782,7 @@ html, body {
 }
 
 .lobby-duration {
-  font-size: 21px;
+  font-size: 15px;
   font-weight: 700;
   color: black;
   border-radius: 999px;
@@ -1023,6 +1025,125 @@ html, body {
   max-width: none;
 }
 
+#list-lobbies-invites-div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex: 0 0 auto;
+  z-index: 2;
+}
+
+#list-lobbies-invites {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+  justify-items: center;
+  align-items: stretch;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#list-lobbies-invites li {
+  width: 100%;
+  max-width: 340px;
+  min-height: 200px;
+  border-radius: 16px;
+  background: linear-gradient(to bottom, #d56502, #c58700);
+  border: 1px solid rgba(7, 6, 6, 1);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  color: black;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  z-index: 5;
+}
+
+#list-lobbies-invites li:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+#list-lobbies-invites .invite-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: black;
+}
+
+
+#list-lobbies-invites .invite-host {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(10, 10, 10);
+  letter-spacing: -0.3px;
+}
+
+
+#list-lobbies-invites .invite-time-created {
+  font-size: 13px;
+  color: black;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
+#list-lobbies-invites .invite-lobby-id {
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+  border-radius: 999px;
+  width: 50%;
+}
+
+
+#list-lobbies-invites .invite-duration {
+  font-size: 15px;
+  font-weight: 700;
+  color: black;
+  border-radius: 999px;
+}
+
+
+#list-lobbies-invites .invite-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+
+#list-lobbies-invites .no-invites {
+  grid-column: 1 / -1;
+  align-self: center;
+  margin: auto;
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: black;
+  padding: 15px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  font-size: 25px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
 @keyframes overlay---open {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -1031,6 +1152,24 @@ html, body {
 @keyframes overlay---close {
   from { opacity: 1; }
   to   { opacity: 0; }
+}
+
+@media (max-width: 1600px) {
+  #list-lobbies-invites {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1200px) {
+  #list-lobbies-invites {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  #list-lobbies-invites {
+    grid-template-columns: 1fr;
+  }
 }
 
 @keyframes modal---open {
@@ -1046,10 +1185,21 @@ html, body {
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1600px) {
+  #list-lobbies {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1200px) {
+  #list-lobbies {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
   #list-lobbies {
     grid-template-columns: 1fr;
-    max-width: 600px;
   }
 }
 
