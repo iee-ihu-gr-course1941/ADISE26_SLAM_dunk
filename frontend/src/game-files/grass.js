@@ -5,16 +5,16 @@ import grassVertexShader from '../shaders/vertex-grass.glsl?raw';
 export const uTime ={value:0.0};
 export function createGrass(){
   const parameter = {
-    count: 30000,
-    areaWidth: 10,
-    areaLength: 10,
-    darknessRandomnessRange:[0.5,1.0],
-    heightRandomnessRange:[0.7,1.0],
-    speedRandomnessRange:[0,1.0],
-    strengthRandomnessRange:[0.1,0.2],
-    bladeThickness:0.5,
-    maxHeightFactor:0.2,
-    color:'#26D132'
+    count: 30000, //<------------posothta trigonon
+    areaWidth: 10, //<----------width tou pediou
+    areaLength: 10, //<---------platos tou pediou
+    darknessRandomnessRange:[0.5,1.0], //<---------------tuxaia apoxrosh
+    heightRandomnessRange:[0.7,1.0], //<----------------tuxaio upsos
+    speedRandomnessRange:[0,1.0], //<-------------me ti taxuthta tha kounaei o aeras
+    strengthRandomnessRange:[0.1,0.2], //<--------------------poso dunata tha kounaei o aeras
+    bladeThickness:0.5, //<------------POSO PAXU THA EINAI ENA TRIGONO
+    maxHeightFactor:0.2, //<-----------UPSOS GRASIDIOU
+    color:'#77cc7d' //<------------GIA ALLAGH XROMATOS GRASIDIOU
   }
   const size = {
     width: window.innerWidth,
