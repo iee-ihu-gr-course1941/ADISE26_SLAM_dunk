@@ -217,14 +217,13 @@ function getAllMyLobbyInvites(){
 
 function acceptInvite(inviteId){
   $.ajax({
-    url: `/api/v1/lobby-invites/${inviteId}/decline`,
+    url: `/api/v1/lobby-invites/${inviteId}/accept`,
     method: 'POST',
     accepts: "application/json",
     "Content-Type": "application/json",
     credentials: 'include',
     success: navigateToGame,
     error: show_error_message,
-    complete: scheduleStateUpdate
   });
 }
 
