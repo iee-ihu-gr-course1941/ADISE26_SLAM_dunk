@@ -402,7 +402,7 @@ function createLobbyListElement(lobby){
 
 function scheduleStateUpdate(){
   clearTimeout(timer);
-  timer = setTimeout(updateState,newLobbies() ? 2000 : 3000);
+  timer = setTimeout(updateState,newLobbies() ? 2000 : 15000);
 }
 
 function newLobbies(){
