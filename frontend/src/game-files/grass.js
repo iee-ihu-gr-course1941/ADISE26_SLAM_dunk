@@ -5,15 +5,15 @@ import grassVertexShader from '../shaders/vertex-grass.glsl?raw';
 export const uTime ={value:0.0};
 export function createGrass(){
   const parameter = {
-    count: 2500,
+    count: 30000,
     areaWidth: 10,
     areaLength: 10,
     darknessRandomnessRange:[0.5,1.0],
     heightRandomnessRange:[0.7,1.0],
     speedRandomnessRange:[0,1.0],
     strengthRandomnessRange:[0.1,0.2],
-    bladeThickness:1.0,
-    maxHeightFactor:0.7,
+    bladeThickness:0.5,
+    maxHeightFactor:0.2,
     color:'#26D132'
   }
   const size = {
@@ -34,7 +34,7 @@ export function createGrass(){
     const x = randomBetween(-parameter.areaWidth/2,parameter.areaWidth/2);
     const z = randomBetween(-parameter.areaLength/2,parameter.areaLength/2);
     positions[i*3]=x+2;
-    positions[i*3+1]=-1.1;
+    positions[i*3+1]=-0.91;
     positions[i*3+2]=z+2;
     darknessRandomness[i]=randomBetween(parameter.darknessRandomnessRange[0],parameter.darknessRandomnessRange[1]);
     heightRandomness[i]=randomBetween(parameter.heightRandomnessRange[0],parameter.heightRandomnessRange[1]);
