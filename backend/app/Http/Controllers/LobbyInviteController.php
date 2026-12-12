@@ -182,7 +182,7 @@ class LobbyInviteController extends Controller
                 ->where('id', '!=', $inviteId)
                 ->where('status', 'pending')
                 ->update([
-                    'status' => 'declined`',
+                    'status' => 'rejected',
                     'updated_at' => now(),
                 ]);
 
@@ -216,10 +216,10 @@ class LobbyInviteController extends Controller
            }
            DB::table('lobby_invites')
                ->where('id', $inviteId)->update([
-                   'status' => 'declined',
+                   'status' => 'rejected',
                    'updated_at' => now(),
                ]);
-           return response()->json(['message' => 'Invite declined.']);
+           return response()->json(['message' => 'Invite rejected.']);
         });
     }
 }
