@@ -14,7 +14,7 @@ export function createGrass(){
     strengthRandomnessRange:[0.1,0.2],
     bladeThickness:1.0,
     maxHeightFactor:0.7,
-    color:'#f6d17b'
+    color:'#26D132'
   }
   const size = {
     width: window.innerWidth,
