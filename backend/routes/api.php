@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Middleware\PostmanTestUser;
 use App\Http\Controllers\LobbyController;
+use App\Http\Controllers\LobbyInviteController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -46,6 +47,12 @@ Route::prefix('v1')->group(function () {
         Route::post('/friend-requests/{requestId}/reject', [FriendController::class, 'reject'])->whereNumber('requestId');
         Route::delete('/friend-requests/{requestId}', [FriendController::class, 'cancel'])->whereNumber('requestId');
 
+
+        //Lobby Invite Endpoints
+        Route::get('/lobby-invites', [LobbyInviteController::class, 'index']);
+        Route::post('/lobbies/{id}/invite', [LobbyInviteController::class, 'store']);
+        Route::post('/lobby-invites/{inviteId}/accept', [LobbyInviteController::class, 'accept']);
+        Route::post('/lobby-invites/{inviteId}/decline', [LobbyInviteController::class, 'decline']);
     });
 
 

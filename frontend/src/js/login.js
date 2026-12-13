@@ -1,6 +1,7 @@
 //Code for the IEE Login to 1st fetch the user code through the redirect url with a GET request to the apps-login endpoint in the
 //Backend -> Routes -> api/v1/apps/login
 //Non Authenticated Users cannot see the websites data being returned
+import { playClickSound } from "./clickSound.js";
 const APPS_LOGIN_ENDPOINT = "/api/v1/apps-login";
 const APPS_USER_INFORMATION_ENDPOINT = "/api/v1/profile";
 let loginButton;
@@ -34,8 +35,10 @@ export function getLoginReady() {
 //h GET einai proairetikh
 
 function loginAppsRedirect() {
-  //Redirect prokalei to page genika na kanei reload kai den krataei ta data kai den kalei ta functions
-  window.location.href = APPS_LOGIN_ENDPOINT;
+  playClickSound(); //click sound effect
+  setTimeout(() => { //περιμενουμε λιγο για να ακουστει ο ηχος πριν φυγουμε απο τη σελιδα
+    window.location.href = APPS_LOGIN_ENDPOINT; //Redirect prokalei to page genika na kanei reload kai den krataei ta data kai den kalei ta functions
+  }, 200);
 }
 
 //Fetch function

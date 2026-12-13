@@ -2,6 +2,9 @@
 <link rel="stylesheet" href="/css/game.css" />
 <link rel="stylesheet" href="/css/confirm.css"/>
 <link rel="stylesheet" href="/css/winner.css"/>
+<link rel="stylesheet" href="/css/buttons.css"/>
+<link rel="stylesheet" href="/css/guide.css"/>
+<link rel="stylesheet" href="/css/invite.css">
 <div id="root-window">
   <div id="utility-hud">
     <button id="leave-lobby-button">Leave Game</button>
@@ -15,6 +18,8 @@
         <div id="game-winner" class="game-winner"></div>
       </div>
       <div id="currently-playing" class="currently-playing">
+        <!--ο χρονος του καθε γυρου-->
+        <div id="turn-timer" class="turn-timer"></div>
         <span id="currently-playing-text" class="currently-playing-text"></span>
         <div id="currently-playing-orb" class="currently-playing-orb"></div>
       </div>
@@ -38,6 +43,16 @@
         </div>
       </div>
     </div>
+  </div>
+  <div class="open-controls-button-overlay">
+    <button id="open-friends-invites">
+      <img src="/css/images/send.png">
+      Invite
+    </button>
+    <button id="controls-guide-button">
+      <img src="/css/images/camera.png">
+      Camera Info
+    </button>
   </div>
   <canvas class="render"></canvas>
 </div>

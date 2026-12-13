@@ -75,6 +75,12 @@ class LobbyController extends Controller
 
         $userId = (int) $request->user()->getAuthIdentifier();
 
+        //αν το frontend στειλει mode pvc το game ειναι vs CPU (αλλιως μενει pvp)
+        $mode = 'pvp';
+        if ($request->input('mode') === 'pvc') {
+            $mode = 'pvc';
+        }
+
         // Guardrail: Μόνο ένας ενεργός αγώνας ανα χρήστη.
         if ($this->userHasActiveGame($userId)) {
             return response()->json([
@@ -91,7 +97,7 @@ class LobbyController extends Controller
         }
 
         $gameId = DB::table('games')->insertGetId([
-            'mode'                  => 'pvp',
+            'mode'                  => $mode, //απο το if πιο πανω που παιρνουμε το mode (pvc, pvp)
             'player1_id'            => $userId,
             'player2_id'            => null,
             'p1_card1_id'           => $cardIds[0],

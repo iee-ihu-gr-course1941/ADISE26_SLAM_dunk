@@ -5,33 +5,26 @@
       <img src="/css/images/temple-with-branches.png" class="temple-with-branches-5" alt="temple-with-branches" />
       <img src="/css/images/tree-with-braches.png" class="tree-with-braches-6" alt="tree-with-braches" />
       <img src="/css/images/tree-branch-right.png" class="tree-branch-right-7" alt="tree-branch-right" />
+      <img src="/css/images/kois.png" class="kois" alt="">
     
       <div class="sidebar">
           <!--router-link για να αλλαζει σελιδα χωρις reload (αλλιως σταματουσε η μουσικη)-->
-          <a href="/menu" class="back router-link" id="back">
+        <a href="/menu" class="back router-link" id="back">
            <img src="/css/images/back.png"></img>
            <span>Back</span>
           </a>
-        <div class="cpugame">
+        <div class="cpugame" id="cpugame">
           <img src="/css/images/robot.png" id="robot-image"></img>
           <span>vs CPU</span>
-        </div>
-        <div class="findlobby">
-          <img src="/css/images/lobbies.png"></img>
-          <span>Find Lobby</span>
         </div>
         <!--router-link once again-->
         <a href="/rules" class="rules router-link">
           <img src="/css/images/rules.png"></img>
           <span>Rules</span>
         </a>
-        <div class="filters">
-          <img src="/css/images/filters.jpg"></img>
-          <span>Filters</span>
-        </div>
       </div>
       <div class="friends-list-div">
-         <p class="friends-list-heading"><img src="/css/images/friendslist.png" class="friendslist">Friends List</p>
+         <p class="friends-list-heading"><img src="/css/images/friends.png" class="friendslist">Friends List</p>
          <div id="friends-list">
           <ul class="friends-list-ul" id="friends-list-ul"></ul>
          </div>
@@ -43,18 +36,34 @@
          <div id="out-request-list">
           <ul class="out-request-list-ul" id="out-request-list-ul"></ul>
          </div>
-         <p>Send Friend Request To:</p>
+         <p class="request-send-heading">Send Friend Request To:</p>
          <input type="text" placeholder="username" id="username-input">
          <input type="text" placeholder="users id" id="id-input">
-         <button id="send-friend-request">Send</button>
+         <button id="send-friend-request">Send<img src="/css/images/send.png"></button>
       </div>
       <div class="create-delete-buttons">
         <button id="create-lobby-button" class="create-lobby-button">+ Create Lobby</button>
         <button id="delete-lobby-button" class="delete-lobby-button">&times; Delete Lobby</button>
       </div>
+
+      <div class="overlay is-hidden" id="create-lobby-overlay">
+        <div class="modal">
+          <h2>Create New Lobby</h2>
+          <label for="turn-seconds-input">Turn duration (seconds)</label>
+          <input type="number" id="turn-seconds-input" placeholder="E.g: 30">
+          <span id="input-error" class="input-error is-hidden"></span>
+          <div class="buttons">
+            <button type="button" id="cancel-create-lobby">Cancel</button>
+            <button type="button" id="confirm-create-lobby">Confirm</button>
+          </div>
+        </div>
+      </div>
+
+      <h1>Open Lobbies</h1>
       <div id="list-lobbies-div">
         <div id="list-lobbies"></div>
       </div>
+      <!--
       <div class="page-buttons">
         <button type="button" id="prev-page-button" class="arrow-back-button">
           <span class="arrow-back">&lt;</span>
@@ -62,6 +71,11 @@
         <button type="button" id="next-page-button" class="arrow-front-button">
           <span class="arrow-front">&gt;</span> 
       </button>
+      </div>
+      -->
+      <h1>Lobby Invites</h1>
+      <div id="list-lobbies-invites-div">
+        <div id="list-lobbies-invites"></div>
       </div>
     </div>
 

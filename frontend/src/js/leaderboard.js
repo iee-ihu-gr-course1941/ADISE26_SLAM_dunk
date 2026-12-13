@@ -69,7 +69,7 @@ function showPlayers(data) {
         createCell("leaderboard-rank", "#" + (data.from + i)),
         createCell("leaderboard-username", player.username),
         createCell("leaderboard-elo", player.elo + " ELO"),
-        createCell("leaderboard-record", `${player.wins}W ${player.losses}L ${player.draws}D`),
+        createCell("leaderboard-record", `${player.wins}W ${player.losses}L`),
       );
     }
     list.append(row);

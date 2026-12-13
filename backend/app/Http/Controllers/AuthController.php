@@ -167,7 +167,6 @@ class AuthController extends Controller
                 [
                     'wins'   => 0,
                     'losses' => 0,
-                    'draws'  => 0,
                     'elo'    => 1000,
                 ]
             );

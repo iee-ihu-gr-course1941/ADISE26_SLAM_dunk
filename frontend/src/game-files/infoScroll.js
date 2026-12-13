@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
-import { playSoundEffect } from "./sounds.js"; //ηχοι του X και του "Show info"
 import { getHideInfo } from "../js/settings.js"; //αν το info ειναι κρυμμενο απο τα settings
+import { playSoundEffect } from "./sounds.js"; //ηχοι του X και του "Show info"
 
 //ΑΚΟΥΣΑΤΕ ΑΚΟΥΣΑΤΕ! ΙΔΟΥ ο θαυματουργος παπυρος με τις οδηγιες του παιχνιδιου!
 //φτιαχνεται σε δικο του canvas οπου απο πανω μπαινει κειμενο σε HTML, ενα Χ για κλεισιμο και ενα κουμπι "Show info" για επανεμφανιση
@@ -29,7 +29,7 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
         bottom: "-24px",
         width: SCROLL_WIDTH + "px",
         height: SCROLL_HEIGHT + "px",
-        zIndex: "10",
+        zIndex: "1",
     });
 
     //canvas για τον παπυρο
@@ -99,26 +99,21 @@ export function createInfoScroll(modelPath, hdrPath, scrollSounds) { //φορτ�
         boxShadow: "0 2px 5px rgba(0, 0, 0, 0.4)",
         cursor: "pointer",
         padding: "0",
-        zIndex: "2",
+        zIndex: "4",
     });
     box.appendChild(closeButton);
 
     //κουμπι "Show info"
     const showButton = document.createElement("button");
     showButton.textContent = "Show info";
+    showButton.className = "app-button"; //ιδιο στυλ με τα υπολοιπα κουμπια (απο το buttons.css)
     Object.assign(showButton.style, {
         position: "fixed",
         right: "24px",
         bottom: "24px",
-        zIndex: "10",
+        zIndex: "2",
         display: "none",
         padding: "16px 36px",
-        font: "24px Inter, Arial, sans-serif",
-        color: "#000",
-        border: "1px solid #070606",
-        background: "linear-gradient(to bottom, #d56502, #c58700)",
-        boxShadow: "0 3px 8px rgba(0, 0, 0, 0.35)",
-        cursor: "pointer",
     });
 
     closeButton.addEventListener("click", () => {

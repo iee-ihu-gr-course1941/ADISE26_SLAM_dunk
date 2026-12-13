@@ -53,6 +53,8 @@ export function initMenu() {
 
 //οταν παταμε exit σβηνει το token του backend (POST /api/v1/logout) και στο sessionStorage και γυρναμε στην αρχικη
 async function logout() {
+  audio.volume = getSfxVolume(); //click sound effect στο Exit
+  audio.play();
   const token = JSON.parse(sessionStorage.getItem("token"));
   if (token) {
     try {
@@ -68,7 +70,9 @@ async function logout() {
       console.log(error); //αν δεν τρεχει το backend βγαινουμε παλι απο το frontend
     }
   }
-  window.location.replace("/");   //replace για να μην γυρναει το back στο menu μετα το logout
+  setTimeout(() => { //περιμενουμε λιγο για να ακουστει ο ηχος πριν φυγουμε απο τη σελιδα
+    window.location.replace("/");   //replace για να μην γυρναει το back στο menu μετα το logout
+  }, 200);
 }
 
 initMenu(); //αν η σελιδα εχει ηδη μπει απο τον router πριν φορτωσει αυτο το αρχειο την ξεκιναμε εδω

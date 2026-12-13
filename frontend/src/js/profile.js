@@ -5,11 +5,11 @@ let me;
 let profile;
 let wins; // metablhth gia ta wins pou tha paroume apo to response tou server
 let losses; // metablhth gia ta losses pou tha paroume apo to response tou server
-let draws; // metablhth gia tis isopalies tou xrhsth pou tha paroume apo to response tou server
 let elo; // metablhth gia to elo apo to response tou server
 let username; // metablhth gia to username tou xrhsth sto apps
 let full_name; // metablhth gia to plhrh onoma tou xrhsth sto apps
 let iee_id; // metablhth gia to iee_id tou xrhsth sto apps
+let win_percentage;
 let backButton;
 window.initializePlayerProfile = initializePlayerProfile;
 const audio = new Audio();
@@ -30,10 +30,10 @@ function initializePlayerProfile() {
   wins = document.getElementById("profile-wins"); //html id for wins text
   losses = document.getElementById("profile-losses"); //html id for losses text
   elo = document.getElementById("profile-elo"); //html id for elo text
-  draws = document.getElementById("profile-draws"); //html id for draws text
   full_name = document.getElementById("profile-full_name"); //html id for full_name text
   iee_id = document.getElementById("iee-id"); //html id for iee_id text
   backButton = document.getElementById("profile-back-button");
+  win_percentage = document.getElementById("profile-win-percentage");
   backButton.addEventListener("click", playSound);
   getUserInfo();
 }
@@ -65,13 +65,14 @@ async function getUserInfo() {
 }
 
 function inputUserData(me) {
+  console.log(me);
   username.textContent = me.username;
   wins.textContent = me.leaderboard.wins;
   elo.textContent = me.leaderboard.elo;
-  draws.textContent = me.leaderboard.draws;
   losses.textContent = me.leaderboard.losses;
   full_name.textContent = me.full_name;
   iee_id.textContent = me.iee_id;
+  win_percentage.textContent = me.leaderboard.win_rate;
 }
 
 function displayError(error){

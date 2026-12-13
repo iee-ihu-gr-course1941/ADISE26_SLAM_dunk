@@ -4,10 +4,14 @@ const GET_GAME_STATE_ENDPOINT = "/api/v1/game";
 const START_GAME_ENDPOINT = "/api/v1/game/start";
 const MOVE_ENDPOINT = "/api/v1/game/move";
 const FORFEIT_GAME_ENDPOINT = "/api/v1/game/forfeit";
+const DELETE_LOBBY_AFTER_EXIT_ENDPOINT = "/api/v1/lobbies"; 
 let data = null;
 let draggable = null;
 let previousX = null; 
 let previousZ = null;
+let errorTimeout = null;
+let errorMessage = null;
+let exists;
 
 export async function startGame(){
   try{
@@ -20,13 +24,14 @@ export async function startGame(){
       },
     });
     if(!response.ok){
-      throw new Error("Failed to load game state");
+      let text = await response.json();
+      throw new Error(text.message);
     }
     data = await response.json();
     console.log(data);
     return data;
   } catch(error){
-    console.log(error);
+    show_error_message(error);
   }
 }
 
@@ -49,7 +54,7 @@ async function move(piece_code,card_id,x,y){
     }
     await getGameStatus();
   } catch(error){
-    console.log(error);
+    show_error_message(error);
   }
 }
 
@@ -69,12 +74,12 @@ export async function getGameStatus() {
     }
     return await response.json();
   } catch(error){
-    console.log(error);
+    show_error_message(error);
     return null; //και σε σφαλμα επιστρεφουμε null
   }
 }
 
-export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect){
+export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect, drawGame){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
     playSoundEffect(movePawnSoundEffect);
     const convertedX = 4 - draggable.position.x;
@@ -82,10 +87,15 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
     if(convertedX !==(4 - previousX) || convertedY !== previousZ){
       move(draggable.userData.piece_code,selectedCard.userData.card_id,convertedX,convertedY)
       .then(() => getGameStatus())
+      .then((newData) => drawGame(newData)) //"ζωγραφιζουμε" κατευθειαν τα νεα δεδομενα χωρις να περιμενουμε το polling
       .catch(err => console.log(err));
     }
     highlightSelectedPawn(draggable,false);
-    draggable.position.y = draggable.position.y - 0.5;
+    //αν στο τετραγωνο υπαρχει αλλο πιονι (δλδ το τρωμε) το αφηνουμε ψηλα και κατεβαινει μαζι με το φαγωμενο στο renderloop
+    const eating = draggables.some((pawn) => pawn !== draggable && pawn.position.x === draggable.position.x && pawn.position.z === draggable.position.z);
+    if(!eating){
+      draggable.position.y = draggable.position.y - 1.2; //ιδιο νουμερο με το πανω (1.2) για να γυρισει στο υψος του
+    }
     draggable = null;
     return null;
   }
@@ -118,7 +128,7 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
   }
   previousX = draggable.position.x;
   previousZ = draggable.position.z;
-  draggable.position.y = draggable.position.y + 0.5;
+  draggable.position.y = draggable.position.y + 1.2; //1.2 υψος για να περναει παντα πανω απο τα αλλα πιονια
   highlightSelectedPawn(draggable,true);
   return draggable;
 }
@@ -172,6 +182,45 @@ export function forfeitGame(){
     credentials: 'include',
     success: changeWindow,
   });
+}
+
+export function handleWaitingExit(){
+  $.ajax({
+    url: DELETE_LOBBY_AFTER_EXIT_ENDPOINT,
+    method: 'DELETE',
+    accepts: "application/json",
+    credentials: 'include',
+    success: changeWindow
+  })
+}
+
+function show_error_message(data){
+  const gameScreen = document.getElementById("root-window");
+  console.log(gameScreen);
+  if(errorTimeout !==null){
+    //An to timeoute den einai null, svise to timeout
+    clearTimeout(errorTimeout);
+  }
+  //An uparxei to error message div mesa sto DOM
+  if(exists){
+      exists = false;
+      errorMessage.remove();
+      //Svisto kai bale to exists false, dhladh oti pleon den uparxei
+  }
+  console.log(data.message);
+  
+  errorMessage = document.createElement("div");
+  exists = true;//metablhth gia na doume an uparxei to errormessage div mesa sto DOM
+  //profanos otan to dhmiourgoume to thetoume iso me true
+  var x = data;
+  errorMessage.textContent = x.message;
+  errorMessage.classList.add("error-message");
+  gameScreen.append(errorMessage);
+  //Setaroume 2 deuterolepta timer event oste na kanoume remove to error message
+  errorTimeout = setTimeout(() => {
+    errorMessage.remove();
+    errorTimeout = null;
+  }, 2000);
 }
 
 function changeWindow(){

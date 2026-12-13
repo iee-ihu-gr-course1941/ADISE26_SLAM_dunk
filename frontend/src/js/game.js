@@ -2,22 +2,27 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
-import { forfeitGame, getGameStatus, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
+import { forfeitGame, getGameStatus, handleWaitingExit, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
+import { createGrass, uTime } from '../game-files/grass.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
 import { createPieces, modelsLoaded } from '../game-files/pieceFactory.js';
 //γραφικα του game: καρτες, ναοι, παπυρος, ηχοι και highlight κινησεων
+import { returnCameraGuide } from '../game-files/cameraControlsPopup.js';
 import { cardsFactory, setCardHighlight } from '../game-files/cardsFactory.js';
 import { returnConfirm } from '../game-files/confirm.js';
+import { createGroundPlane } from '../game-files/createGroundPlane.js';
 import { returnWinner } from "../game-files/gameWinner.js";
-import { createHighlightSquares, deleteHightlightSquares } from '../game-files/highlightMoves.js';
+import { createHighlightSquares, deleteHightlightSquares, time } from '../game-files/highlightMoves.js';
 import { createInfoScroll } from '../game-files/infoScroll.js';
+import { returnInviteList } from "../game-files/inviteList.js";
 import { createSoundEffect, createSounds, playSoundEffect } from '../game-files/sounds.js';
 import { TEMPLE_POSITIONS, createTempleBlocks, createTempleGrids, loadTemple, loadTempleEnvironment } from '../game-files/temples.js';
-
+import { playClickSound } from './clickSound.js'; //click sound effect
+import { getMusicVolume } from './settings.js'; //ενταση μουσικης απ τα settings
 //τα αρχεια του game βρισκονται στον φακελο public
 const ASSETS = import.meta.env.BASE_URL;
 
-function createScene(){
+async function createScene(){
   //to div mesa sto opoio tha einai to game scene mas
   //einai anejarthto apo alla divs pou tuxon na mpoune mesa sto game scene
     const canvas = document.querySelector("canvas.render");
@@ -51,13 +56,24 @@ function createScene(){
     let selected = null;
     let hovered = null;
     let playingCurrently = null;
+
+    let startingGameData = await getGameStatus();
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
     startGameButton.addEventListener("click",handleStartGame);
 
+    const cameraGuideButton = document.getElementById("controls-guide-button");
+    cameraGuideButton.addEventListener("click",handleOpenCameraGuide);
+    const cameraGuide = returnCameraGuide();
+
+    const inviteListButton = document.getElementById("open-friends-invites");
+    inviteListButton.addEventListener("click",handleOpenInviteList);
+    const inviteList = returnInviteList();
+
     const leaveGameButton = document.getElementById("leave-lobby-button");
     leaveGameButton.addEventListener("click",openConfirmation);
+    leaveGameButton.addEventListener("click",playClickSound); //click sound effect στο Leave
     const Confirm = returnConfirm();
     
     //Gia thn dhmiourgeia mias skhnhs kanoume ena neo instance tou scene object
@@ -70,10 +86,10 @@ function createScene(){
         50,
     );
     //oi times einai FOV, oi diastaseis, to near kai to far clipping plane
-    camera.position.z = 5; //to position einai idiothta tou Object3D superclass thn opoia thn klhronomoun ola ta antikeimena ths threejs
-    camera.position.y = 5; //exei xrhsimes idiothtes opos x,y,z
+    camera.position.z = 0; //to position einai idiothta tou Object3D superclass thn opoia thn klhronomoun ola ta antikeimena ths threejs
+    camera.position.y = 6; //exei xrhsimes idiothtes opos x,y,z
     camera.position.x = 5; //auta mas epitrepoun na orisoume tis suntetagmenes x,y,z enos antikeimenou to opoio klhronomei thn Object3D
-    camera.lookAt(0,0,0); //Xrhsimh idiothta cameras gia na thn baloume na koitaei ekei pou theloume arxika
+    camera.lookAt(3,0,2); //Xrhsimh idiothta cameras gia na thn baloume na koitaei ekei pou theloume arxika
     scene.add(camera); //epeita to camera instance mas prepei na mpei sto scene
 
     const controls = new OrbitControls(camera, canvas);
@@ -93,12 +109,15 @@ function createScene(){
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.render(scene, camera);
 
-    const axesHelper = new THREE.AxesHelper(5);
-    scene.add(axesHelper);
-
     const boardBlocks = createBoardBlocks();
     scene.add(boardBlocks);
     createGrid(scene);
+
+    const grass = createGrass();
+    scene.add(grass);
+
+    const groundPlane = createGroundPlane();
+    scene.add(groundPlane);
 
     const ambience = createAmbientLights();
     const sun = createSun();
@@ -111,6 +130,8 @@ function createScene(){
     const cardExchangeSound = createSoundEffect(sounds, ASSETS + "audios/card-exchange.mp3"); //ηχος οταν αλλαζουν θεση οι καρτες
     const gongStartGameSound = createSoundEffect(sounds, ASSETS + "audios/gong-start-game.mp3");
     const movePawnSound = createSoundEffect(sounds, ASSETS + "audios/pawn-move.mp3");
+    const eatPawnSound = createSoundEffect(sounds, ASSETS + "audios/pawn-eat.mp3"); //ηχος για οταν τρωγεται ενα πιονι
+    const winnerSoundEffect = createSoundEffect(sounds, ASSETS + "audios/winnermusic.mp3");
 
     //η εικονα του board πανω στα μπλοκ
     const boardTexture = new THREE.TextureLoader().load(ASSETS + "textures/board.jpg");
@@ -143,6 +164,8 @@ function createScene(){
 
     let gameCards = []; //οι 5 καρτες που ειναι τωρα στη σκηνη, για να τις σβηνουμε οταν ξαναζωγραφιζουμε
     let listening = false; //αν εχουν μπει ηδη τα listeners, για να μην μπουν δυο φορες
+    let capturedPawns = []; //τα πιονια που μολις φαγωθηκαν και πεφτουν/σβηνουν στο renderloop
+    let secondsLeft = 0; //μετραει ποσα δευτερολεπτα μενουν στον γυρο (τα παιρνουμε απ' το backend)
 
     async function handleStartGame(){
       startGameButton.removeEventListener("click",handleStartGame);
@@ -178,9 +201,21 @@ function createScene(){
       data = newData;
       playingCurrently = data.game.current_turn;
       renderResult(data);
+      secondsLeft = getSecondsLeft(data); //με καθε νεο game state το timer ξαναπαιρνει την τιμη του backend
+      showTimer(secondsLeft, data);
       //σβηνουμε ολα τα πιονια και τα ξαναφτιαχνουμε (τα φαγωμενα δεν ξαναμπαινουν)
       for(const pawn of draggables){
-        scene.remove(pawn);
+        //βρισκουμε το ιδιο πιονι στα νεα δεδομενα και αν εχει φαγωθει δεν το σβηνουμε αμεσως
+        //το βαζουμε στα capturedPawns για να πεσει και να σβησει σιγα σιγα στο renderloop
+        const newPiece = Object.values(data.game.pieces).find((piece) => piece.piece_code === pawn.userData.piece_code);
+        if(newPiece && !newPiece.is_alive){
+          pawn.userData.fade = 1; //1=φαινεται ολοκληρο, 0=εχει σβησει τελειως
+          capturedPawns.push(pawn);
+          playSoundEffect(eatPawnSound);
+        }
+        else{
+          scene.remove(pawn);
+        }
       }
       draggables.length = 0;
       pieces.clear();
@@ -198,6 +233,14 @@ function createScene(){
         const piece_y = piece.type === PAWN_TYPES.master.name ? PAWN_TYPES.master.height : PAWN_TYPES.student.height;
         const rotation = ROTATION[piece.owner][piece.type];
         const pawn = createPieces(model,colorForPlayer,4 - piece.x,piece_y,piece.y,piece_code,game_id,piece_owner,is_alive,rotation);
+        //αν σε αυτο το τετραγωνο υπαρχει πιονι που μολις φαγωθηκε αυτο το πιονι ειναι αυτο που το εφαγε
+        //ξεκιναμε κατα 1.2 πιο ψηλα (οσο και στο drag) και κατεβαινει μαζι με το φαγωμενο πιονι στο renderloop
+        const ateSomething = capturedPawns.some((captured) => captured.position.x === pawn.position.x && captured.position.z === pawn.position.z);
+        if(ateSomething){
+          pawn.userData.groundY = pawn.position.y;
+          pawn.position.y = pawn.position.y + 1.2;
+          pawn.userData.landing = true;
+        }
         pieces.add(pawn.userData.piece_code);
         draggables.push(pawn);
         scene.add(pawn);
@@ -209,8 +252,11 @@ function createScene(){
       if(oldNeutralCard && oldNeutralCard !== data.game.neutral_card_id){
         playSoundEffect(cardExchangeSound);
       }
-      if(data.game.winner_id !== null){
-        showGameWinner(data);
+      if(data.game.status === "finished"){
+        showGameWinner(data,sounds,winnerSoundEffect);
+        //Pername ta draggables kai to function reference ths handleSelectCard oste na akurosoume ton owner tous
+        //Dhladh na mhn mporeis na ta janapiaseis, kai na akurosoume ton event listener ths kartas
+        blockPiecesAndCards(draggables, handleSelectCard);
       }
       showLegalMoves();
     }
@@ -229,6 +275,19 @@ function createScene(){
       //prosoxh prepei na mporei na epilejei mono dikes tou kartes
       //to function auto tha doume pou tha mpei, mallon mesa sto gameTools.js
       setTimeout(pollGame, 2000); //ξεκιναει το polling
+      setTimeout(countDown, 1000); //ξεκιναει η αντιστροφη μετρηση του timer
+    }
+
+    //μειωνουμε τον χρονο ανα 1 δευτερολεπτο και το εμφανιζουμε στο banner (ιδια λογικη με pollGame)
+    function countDown(){
+      if(!canvas.isConnected){ //οταν φευγουμε απ τη σελιδα σταματαμε
+        return;
+      }
+      if(secondsLeft > 0){
+        secondsLeft = secondsLeft - 1;
+      }
+      showTimer(secondsLeft, data);
+      setTimeout(countDown, 1000);
     }
 
     //καθε 2 δευτ. ρωταμε το backend, και αν αλλαξε το game (updated_at) το ξαναζωγραφιζουμε
@@ -236,15 +295,21 @@ function createScene(){
       if(!canvas.isConnected){ //φυγαμε απο τη σελιδα, σταματαμε
         return;
       }
+      if(data.game.status === "finished"){ //με το που τελειωνει το game σταματαμε το polling
+        showGameWinner(data,sounds,winnerSoundEffect);
+        blockPiecesAndCards(draggables, handleSelectCard);
+        return;
+      }
       const newData = await getGameStatus();
       if(newData && newData.game && newData.game.updated_at !== data.game.updated_at){
+        renderResult(newData);
         drawGame(newData);
       }
       setTimeout(pollGame, 2000);
     }
 
     function handleSelectItem(event){
-      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSound);
+      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSound,drawGame);
       showLegalMoves();
     }
 
@@ -327,11 +392,29 @@ function createScene(){
         message: "By clicking this button after the game has already begun you forfeit, meaning you lose the game and your opponent get the win, do you still wish to leave?",
         okText: "Ok",
         cancelText: "Cancel",
-        onOk: () => handleForfeit(data),
+        onOk: () => handleForfeit(startingGameData),
         onCancel: () => console.log("canceled"),
       })
     }
 
+    function handleOpenCameraGuide(){
+      cameraGuide.open({
+        title: "Gamera Guide",
+        message: "Short guide to camera controls in the game scene",
+        okText: "Ok",
+      });
+    }
+
+    function handleOpenInviteList(){
+      inviteList.open({
+        title: "Friends",
+        gameId: startingGameData.game.id,
+        gameMode: startingGameData.game.mode,
+        onCancel: () => console.log("closed")
+      });
+    }
+
+    const clock = new THREE.Clock();
     const renderloop = () => {
       //οταν φυγουμε απο τη σελιδα του game σταματαει η μουσικη και το render
       if(!canvas.isConnected){
@@ -340,6 +423,35 @@ function createScene(){
         }
         return;
       }
+
+      //το πιονι που εφαγε κατεβαινει σε καθε frame με την ιδια ταχυτητα με το φαγωμενο μεχρι να φτασει στο εδαφος
+      for(const pawn of draggables){
+        if(pawn.userData.landing){
+          pawn.position.y -= 0.05;
+          if(pawn.position.y <= pawn.userData.groundY){
+            pawn.position.y = pawn.userData.groundY;
+            pawn.userData.landing = false;
+          }
+        }
+      }
+      //σε καθε frame τα φαγωμενα πιονια κατεβαινουν λιγο πιο κατω και γινονται πιο διαφανα
+      for(const pawn of capturedPawns){
+        pawn.position.y -= 0.05; //ιδια ταχυτητα με το πιονι που το εφαγε, μενουν παντα 1.2 μακρια
+        pawn.userData.fade -= 0.05;
+        pawn.traverse((child) => {
+          if(child.isMesh){
+            child.material.transparent = true;
+            child.material.opacity = pawn.userData.fade;
+          }
+        });
+        if(pawn.userData.fade <= 0){
+          scene.remove(pawn); //οταν σβησει τελειως το πιονι βγαινουμε απο τη σκηνη
+        }
+      }
+
+      uTime.value = clock.getElapsedTime();
+      time.value = clock.getElapsedTime();
+      capturedPawns = capturedPawns.filter((pawn) => pawn.userData.fade > 0); //κραταμε μονο οσα δεν εχουν σβησει ακομα
       controls.update(); //Poly sos, an theloume na kanoume smooth ta orbit controls prepei na kanoume thn update function tous
       renderer.render(scene, camera);
       window.requestAnimationFrame(renderloop);
@@ -357,12 +469,14 @@ function createScene(){
 
 function handleForfeit(data){
   if(data.game.status === "waiting"){
+    handleWaitingExit();
     return;
   }
   else{
     forfeitGame();
   }
 }
+
 
 function renderResult(data){
   const gameMode = data.game.mode;
@@ -374,7 +488,7 @@ function renderResult(data){
   status.classList.add(classOfGameStatus);
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
-  const player2 = playingCurrently === data.game.player2_id;
+  const player2 = playingCurrently === 2;
   const textCurrenltyPlaying = document.getElementById("currently-playing-text");
   const orb = document.getElementById("currently-playing-orb");
   let name = player2 ? data.game.p2_username : data.game.p1_username;
@@ -389,6 +503,29 @@ function renderResult(data){
   }
   document.getElementById("playerblue-username").textContent = data.game.p2_username;
   document.getElementById("playerred-username").textContent = data.game.p1_username;
+}
+
+//ποσα δευτερα μενουν στον γυρο = ποτε ληγει ο γυρος (turn_expires_at) - τι ωρα ειναι στον server (server_time)
+//παιρνουμε την ωρα του server γιατι αν παιρναμε του υπολογιστη μας μπορει να υπηρχε καθυστερηση
+function getSecondsLeft(data){
+  if(!data.game.turn_expires_at){ //πριν το start δεν υπαρχει χρονος
+    return 0;
+  }
+  const expires = new Date(data.game.turn_expires_at.replace(" ", "T")); //απ την ημερομηνια που στελνει το backend κραταμε μονο την ωρα και μετατρεπουμε το κειμενο σε date object
+  const now = new Date(data.server_time.replace(" ", "T")); 
+  return Math.max(0, Math.round((expires - now)/1000)); //μετατροπη απο ms σε δευτερολεπτα και ποτε κατω απο 0
+}
+
+//γραφουμε τον χρονο σε μορφη: λεπτα:δευτερολεπτα
+function showTimer(secondsLeft, data){
+  const timer = document.getElementById("turn-timer");
+  if(!data || data.game.status !== "in_progress"){
+    timer.textContent = "";
+    return;
+  }
+  const minutes = Math.floor(secondsLeft/60); //για να βγει δεκαδικος
+  const seconds = secondsLeft%60;
+  timer.textContent = "Time left: " + minutes + ":" + String(seconds).padStart(2, "0"); //παντα 2 ψηφια στα δευτερολεπτα και αμα δεν υπαρχει 2ο βαζουμε το 0
 }
 
 function decideGameStatusColor(status){
@@ -407,12 +544,27 @@ function decideGameStatusColor(status){
   return styling;
 }
 
-function showGameWinner(data){
+function showGameWinner(data,sounds,winnerSoundEffect){
+  if(sounds.backgroundSound.isPlaying){
+    sounds.backgroundSound.stop();
+  }
+  winnerSoundEffect.setVolume(getMusicVolume()); //εφαρμοζουμε την ενταση μουσικης απ τα settings
+  playSoundEffect(winnerSoundEffect);
   const winnerPopup = returnWinner();
   winnerPopup.open({
-    winner: data.game.winner_id,
+    winner: data.game.winner_username,
     winType: data.game.win_type,
   });
+}
+
+function blockPiecesAndCards(draggables,handleSelectCard){
+  let i = 0;
+  for(i=0;i<draggables.length;i++){
+    draggables[i].userData.owner = null;
+  }
+  window.removeEventListener("pointerdown",selectedPawn);
+  window.removeEventListener("pointerdown",handleSelectCard);
+  window.removeEventListener("pointerdown",movePawn);
 }
 
 window.createScene = createScene;

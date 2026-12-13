@@ -101,6 +101,19 @@ return new class extends Migration
 
             $table->unique(['game_id', 'piece_code']);
         });
+
+        // Lobby_invites
+        Schema::create('lobby_invites', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('game_id')->constrained('games')->cascadeOnDelete();
+            $table->foreignId('sender_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('receiver_id')->constrained('users')->cascadeOnDelete();
+            $table->enum('status', ['pending', 'accepted', 'rejected'])->default('pending');
+            $table->timestamps();
+
+            $table->unique(['game_id', 'receiver_id']);
+            $table->index(['receiver_id', 'status']);
+        });
     }
 
     public function down(): void
@@ -110,6 +123,7 @@ return new class extends Migration
         Schema::dropIfExists('card_moves');
         Schema::dropIfExists('cards');
         Schema::dropIfExists('friends');
+        Schema::dropIfExists('lobby_invites');
         Schema::dropIfExists('leaderboard');
         Schema::dropIfExists('users');
     }
