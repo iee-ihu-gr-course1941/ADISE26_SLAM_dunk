@@ -307,17 +307,17 @@ async function createScene(){
         return;
       }
       const newData = await getGameStatus();
-      if(newData && newData.game){
-        const updateChanged = newData.game.updated_at !== data.game.updated_at;
+      if(newData && newData.game){ //Elegxoume an exoume nea dedomen
+        const updateChanged = newData.game.updated_at !== data.game.updated_at; //Metablhtes gia ta updated at ton neon data boolean
         const statusChanged = newData.game.status !== data.game.status;
-        if(updateChanged || statusChanged){
-          if(newData.game.status === "in_progress"){
-            startGameButton.removeEventListener("click", handleStartGame);
-            startGameButton.disabled = true;
+        if(updateChanged || statusChanged){ //An allaje katholou to updated at (exoume pali allagh sthn bash dhladh)
+          if(newData.game.status === "in_progress"){ //an to paixnidi paizei 
+            startGameButton.removeEventListener("click", handleStartGame); //Bgale to start game (dhladh na mhn kaneis reset)
+            startGameButton.disabled = true; //epishs to button
             await modelsLoaded;
           }
-          renderResult(newData);
-          drawGame(newData);
+          renderResult(newData); //an allajan ta dedomena kane render to result (grapse sto hud dhladh)
+          drawGame(newData); //kane draw ta nea data tou game
         }
       }
       setTimeout(pollGame, 2000);
