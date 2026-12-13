@@ -19,7 +19,7 @@ Play at: http://10.100.98.151/
 ---
 ## Tech Stack
 - **Backend:** PHP 8, Laravel, MySQL
-- **Frontend:** Javascript, Three.JS, AJAX / jQuery 
+- **Frontend:** Javascript, Three.js, AJAX / jQuery 
 - **Authentication:** Token-based authentication (via OAuth2 at apps)
 
 ---
