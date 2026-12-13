@@ -9,6 +9,9 @@ let data = null;
 let draggable = null;
 let previousX = null; 
 let previousZ = null;
+let errorTimeout = null;
+let errorMessage = null;
+let exists;
 
 export async function startGame(){
   try{
@@ -21,13 +24,14 @@ export async function startGame(){
       },
     });
     if(!response.ok){
-      throw new Error("Failed to load game state");
+      let text = await response.json();
+      throw new Error(text.message);
     }
     data = await response.json();
     console.log(data);
     return data;
   } catch(error){
-    console.log(error);
+    show_error_message(error);
   }
 }
 
@@ -50,7 +54,7 @@ async function move(piece_code,card_id,x,y){
     }
     await getGameStatus();
   } catch(error){
-    console.log(error);
+    show_error_message(error);
   }
 }
 
@@ -70,7 +74,7 @@ export async function getGameStatus() {
     }
     return await response.json();
   } catch(error){
-    console.log(error);
+    show_error_message(error);
     return null; //και σε σφαλμα επιστρεφουμε null
   }
 }
@@ -188,6 +192,35 @@ export function handleWaitingExit(){
     credentials: 'include',
     success: changeWindow
   })
+}
+
+function show_error_message(data){
+  const gameScreen = document.getElementById("root-window");
+  console.log(gameScreen);
+  if(errorTimeout !==null){
+    //An to timeoute den einai null, svise to timeout
+    clearTimeout(errorTimeout);
+  }
+  //An uparxei to error message div mesa sto DOM
+  if(exists){
+      exists = false;
+      errorMessage.remove();
+      //Svisto kai bale to exists false, dhladh oti pleon den uparxei
+  }
+  console.log(data.message);
+  
+  errorMessage = document.createElement("div");
+  exists = true;//metablhth gia na doume an uparxei to errormessage div mesa sto DOM
+  //profanos otan to dhmiourgoume to thetoume iso me true
+  var x = data;
+  errorMessage.textContent = x.message;
+  errorMessage.classList.add("error-message");
+  gameScreen.append(errorMessage);
+  //Setaroume 2 deuterolepta timer event oste na kanoume remove to error message
+  errorTimeout = setTimeout(() => {
+    errorMessage.remove();
+    errorTimeout = null;
+  }, 2000);
 }
 
 function changeWindow(){
