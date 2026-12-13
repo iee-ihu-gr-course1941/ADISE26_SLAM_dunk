@@ -58,6 +58,7 @@ async function createScene(){
     let playingCurrently = null;
 
     let startingGameData = await getGameStatus();
+    data = startingGameData;
     
     //Button event listeners kai ids edo
     const startGameButton = document.getElementById("start-game-button");
@@ -295,15 +296,29 @@ async function createScene(){
       if(!canvas.isConnected){ //φυγαμε απο τη σελιδα, σταματαμε
         return;
       }
+      if(!data || !data.game){
+        data = await getGameStatus();
+        setTimeout(pollGame,2000);
+        return;
+      }
       if(data.game.status === "finished"){ //με το που τελειωνει το game σταματαμε το polling
         showGameWinner(data,sounds,winnerSoundEffect);
         blockPiecesAndCards(draggables, handleSelectCard);
         return;
       }
       const newData = await getGameStatus();
-      if(newData && newData.game && newData.game.updated_at !== data.game.updated_at){
-        renderResult(newData);
-        drawGame(newData);
+      if(newData && newData.game){
+        const updateChanged = newData.game.updated_at !== data.game.updated_at;
+        const statusChanged = newData.game.status !== data.game.status;
+        if(updateChanged || statusChanged){
+          if(newData.game.status === "in_progress"){
+            startGameButton.removeEventListener("click", handleStartGame);
+            startGameButton.disabled = true;
+            await modelsLoaded;
+          }
+          renderResult(newData);
+          drawGame(newData);
+        }
       }
       setTimeout(pollGame, 2000);
     }
@@ -465,6 +480,7 @@ async function createScene(){
 
     renderloop();
     loadExistingGame(); //αν το game τρεχει ηδη (πχ μετα απο refresh) το φορτωνουμε
+    startListening(); //Gia na mhn kanei refresh o 2os paikths pou den jekinaei to game
 }
 
 function handleForfeit(data){
