@@ -79,7 +79,7 @@ export async function getGameStatus() {
   }
 }
 
-export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect, drawGame){
+export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSoundEffect, drawGame,renderer){
   if(draggable){ //An exoume kapoio pioni epilegemeno, to afhnoume
     playSoundEffect(movePawnSoundEffect);
     const convertedX = 4 - draggable.position.x;
@@ -102,8 +102,17 @@ export function selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggable
   //O parakato kodikas einai gia na metatrepsoume tis suntetagmenes tou mouse se kanonikpoihmenes anamesa sto -1 kai 1
   //Mhn me rotate giati douleuei mathimatika, apla douleuei
   //An theloume na allajoume megethos tou canvas profanos to window.innerWidth/innerHeight prepei na to kanoume analogo tou megethous tou canvas mas
-  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+  //mouse.x = (event.clientX / window.innerWidth) * 2 - 1; //Auto edo tha doulepsei alla den tha doulepsei an kapoios den paizei to paixnidi se plhrh analush othonis
+  //mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  // o logos pou auto einai gia tis 99.9% ton periptoseon einai epeidh anti na pairnoume tou event.clientX/Y dimensions
+  //pairnoume to domElement (canvas) megethos (ara ekei pou trexei ontos h skhnh mas)
+  const rect = renderer.domElement.getBoundingClientRect();
+  const x = event.clientX - rect.left; //afairoume ta pano kai aristera tou canvas mexri thn thesi tou pontikiou mas
+  const y = event.clientY - rect.top;
+  mouse.x = (x / window.innerWidth) * 2 - 1;
+  mouse.y = -(y / window.innerHeight) * 2 + 1;
+
   raycaster.setFromCamera(mouse,camera);
   const found = raycaster.intersectObjects(draggables, true); //Leme ston raycaster na epistrepsei enan pinaka me ola ta paidia tou scene (dhladh ola ta objects) epano sta opoia petuxe to ray
   //tajinomimeno apo to pio kontino (poio xtuphse to array proto)

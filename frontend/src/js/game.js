@@ -324,7 +324,7 @@ async function createScene(){
     }
 
     function handleSelectItem(event){
-      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSound,drawGame);
+      selected = selectedPawn(event,mouse,camera,raycaster,canvas,scene,draggables,playingCurrently,selectedCard,movePawnSound,drawGame,renderer);
       showLegalMoves();
     }
 
@@ -373,8 +373,14 @@ async function createScene(){
     //επιλογη καρτας (μονο του παικτη που παιζει) με glow και ηχο, οταν ξαναπαταμε την ιδια καρτα "ξε-επιλεγεται"
     function handleSelectCard(event){
       const myCards = playerCards[playingCurrently] || [];
-      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+      //mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      //mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+      const rect = renderer.domElement.getBoundingClientRect();
+      const x = event.clientX - rect.left; //afairoume ta pano kai aristera tou canvas mexri thn thesi tou pontikiou mas
+      const y = event.clientY - rect.top;
+      mouse.x = (x / window.innerWidth) * 2 - 1;
+      mouse.y = -(y / window.innerHeight) * 2 + 1;
+      
       raycaster.setFromCamera(mouse, camera);
       const found = raycaster.intersectObjects(myCards, false);
       if(found.length === 0){
