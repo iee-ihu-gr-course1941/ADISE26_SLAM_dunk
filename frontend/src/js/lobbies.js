@@ -18,6 +18,12 @@ let confirmButton;
 let inputError;
 let hideTimeout;
 let currentMode;
+let prevLob;
+let nextLob;
+let prevInv;
+let nextInv;
+let lobbyPageNumber=1;
+let invitePageNumber=1;
 const GAME_MODES = {
   pvc: "pvc",
   pvp: "pvp"
@@ -35,7 +41,14 @@ function initializeLobbies(){
   confirmButton = document.getElementById("confirm-create-lobby");
   confirmButton.addEventListener("click",confirmation); //Confirm button gia koino popup apla analoga me to game mode pou exoume auto tha kalesei thn antistoixh methodo dhmiourgeias game eite PVP eite CPU
   inputError = document.getElementById("input-error");
-
+  prevLob = document.getElementById("prev-page-button");
+  nextLob = document.getElementById("next-page-button");
+  prevLob.addEventListener("click", handleLobbyPage);
+  nextLob.addEventListener("click", handleLobbyPage);
+  prevInv = document.getElementById("prev-page-button-invites");
+  nextInv = document.getElementById("prev-page-button-invites");
+  nextInv.addEventListener("click",handleInvitePage);
+  nextInv.addEventListener("click",handleInvitePage);
   cancelButton.addEventListener("click",closeLobbyCreation);
 
   //To create lobby button anoigei to popup pernontas mesa to pvp game mode apla san string
@@ -50,6 +63,14 @@ function initializeLobbies(){
   timer = null;
   initFriendslist();
   updateState();
+}
+
+function handleLobbyPage(){
+
+}
+
+function handleInvitePage(){
+
 }
 
 //Anoigei to lobby popup me pvp sto currentmode perasmeno
@@ -122,9 +143,9 @@ function showInputError(message){
   }, 3000);
 }
 
-function updateState(){
+function updateState(lobbiesPage,invitesPage){
    $.ajax({
-    url: GET_LOBBIES_ENDPOINT,
+    url: `${GET_LOBBIES_ENDPOINT}?page=${lobbiesPage}`,
     accepts: "application/json",
     method: 'GET',
     credentials: 'include',
@@ -134,7 +155,7 @@ function updateState(){
   });
 
   $.ajax({
-    url: GET_INVITES_ENDPOINT,
+    url: `${GET_INVITES_ENDPOINT}?page=${invitesPage}`,
     method: 'GET',
     accepts: "application/json",
     credentials: 'include',
@@ -144,9 +165,9 @@ function updateState(){
   });
 }
 
-function getLobbies(){
+function getLobbies(lobbiesPage){
   $.ajax({
-    url: GET_LOBBIES_ENDPOINT,
+    url: `${GET_LOBBIES_ENDPOINT}?page=${lobbiesPage}`,
     accepts: "application/json",
     method: 'GET',
     credentials: 'include',
@@ -203,9 +224,9 @@ function deleteLobby(){
   });
 }
 
-function getAllMyLobbyInvites(){
+function getAllMyLobbyInvites(invitesPage){
   $.ajax({
-    url: GET_INVITES_ENDPOINT,
+    url: `${GET_INVITES_ENDPOINT}?page=${invitesPage}`,
     method: 'GET',
     accepts: "application/json",
     credentials: 'include',
@@ -291,6 +312,7 @@ function joinLobby(id){
 
 function createLobbiesList(data){
   listOfLobbies.empty();
+  updateLobbyPages(data);
   if(data.length === 0){
     show_message("No Lobbies to join!");
     return;
@@ -301,8 +323,10 @@ function createLobbiesList(data){
   listOfLobbies.append(elements);
 }
 
+
 function createInvitesList(data){
   listOfLobbyInvites.empty();
+  updateInvitePages(data);
   if(data.invites.length === 0){
     show_message_invites("No invites to join!");
     return;
@@ -311,6 +335,14 @@ function createInvitesList(data){
     return createInviteElements(invite);
   });
   listOfLobbyInvites.append(elements);
+}
+
+function updateLobbyPages(data){
+
+}
+
+function updateInvitePages(data){
+
 }
 
 
