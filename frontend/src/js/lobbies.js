@@ -24,6 +24,8 @@ let prevInv;
 let nextInv;
 let lobbyPageNumber=1;
 let invitePageNumber=1;
+let lobbyText;
+let inviteText;
 const GAME_MODES = {
   pvc: "pvc",
   pvp: "pvp"
@@ -43,12 +45,14 @@ function initializeLobbies(){
   inputError = document.getElementById("input-error");
   prevLob = document.getElementById("prev-page-button");
   nextLob = document.getElementById("next-page-button");
-  prevLob.addEventListener("click", handleLobbyPage);
-  nextLob.addEventListener("click", handleLobbyPage);
+  prevLob.addEventListener("click", handleLobbyPageIncrease);
+  nextLob.addEventListener("click", handleLobbyPageDecrease);
   prevInv = document.getElementById("prev-page-button-invites");
   nextInv = document.getElementById("next-page-button-invites");
-  nextInv.addEventListener("click",handleInvitePage);
-  prevInv.addEventListener("click",handleInvitePage);
+  nextInv.addEventListener("click",handleInvitePageIncrease);
+  prevInv.addEventListener("click",handleInvitePageDecrease);
+  inviteText = document.getElementById("invite-page-number");
+  lobbyText = document.getElementById("lobby-page-number");
   cancelButton.addEventListener("click",closeLobbyCreation);
 
   //To create lobby button anoigei to popup pernontas mesa to pvp game mode apla san string
@@ -65,12 +69,24 @@ function initializeLobbies(){
   updateState();
 }
 
-function handleLobbyPage(){
-
+function handleLobbyPageIncrease(){
+  lobbyPageNumber = lobbyPageNumber + 1;
+  getLobbies(lobbyPageNumber);
 }
 
-function handleInvitePage(){
+function handleLobbyPageDecrease(){
+  lobbyPageNumber = lobbyPageNumber - 1;
+  getLobbies(lobbyPageNumber);
+}
 
+function handleInvitePageIncrease(){
+  invitePageNumber = invitePageNumber + 1;
+  getAllMyLobbyInvites(invitePageNumber);
+}
+
+function handleInvitePageDecrease(){
+  invitePageNumber = invitePageNumber - 1;
+  getAllMyLobbyInvites(invitePageNumber);
 }
 
 //Anoigei to lobby popup me pvp sto currentmode perasmeno
@@ -338,13 +354,13 @@ function createInvitesList(data){
 }
 
 function updateLobbyPages(data){
-  lobbyPageNumber.textContent=`${data.current_page}/${data.last_page}`;
+  lobbyText.textContent=`${data.current_page}/${data.last_page}`;
   prevLob.disabled=data.prev_page_url===null;
   nextLob.disabled=data.next_page_url===null;
 }
 
 function updateInvitePages(data){
-  invitePageNumber.textContent=`${data.current_page}/${data.last_page}`;
+  inviteText.textContent=`${data.current_page}/${data.last_page}`;
   prevInv.disabled=data.prev_page_url===null;
   nextInv.disabled=data.next_page_url===null;
 }
