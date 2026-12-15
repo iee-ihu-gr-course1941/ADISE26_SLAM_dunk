@@ -45,8 +45,8 @@ function initializeLobbies(){
   inputError = document.getElementById("input-error");
   prevLob = document.getElementById("prev-page-button");
   nextLob = document.getElementById("next-page-button");
-  prevLob.addEventListener("click", handleLobbyPageIncrease);
-  nextLob.addEventListener("click", handleLobbyPageDecrease);
+  nextLob.addEventListener("click", handleLobbyPageIncrease);
+  prevLob.addEventListener("click", handleLobbyPageDecrease);
   prevInv = document.getElementById("prev-page-button-invites");
   nextInv = document.getElementById("next-page-button-invites");
   nextInv.addEventListener("click",handleInvitePageIncrease);
@@ -333,7 +333,7 @@ function createLobbiesList(data){
     show_message("No Lobbies to join!");
     return;
   }
-  let elements = data.map(function (lobby){
+  let elements = data.data.map(function (lobby){
     return createLobbyListElement(lobby);
   });
   listOfLobbies.append(elements);
@@ -342,12 +342,12 @@ function createLobbiesList(data){
 
 function createInvitesList(data){
   listOfLobbyInvites.empty();
-  updateInvitePages(data);
+  updateInvitePages(data.invites);
   if(data.invites.length === 0){
     show_message_invites("No invites to join!");
     return;
   }
-  let elements = data.invites.map(function (invite){
+  let elements = data.invites.data.map(function (invite){
     return createInviteElements(invite);
   });
   listOfLobbyInvites.append(elements);
@@ -453,7 +453,7 @@ function createLobbyListElement(lobby){
 
 function scheduleStateUpdate(){
   clearTimeout(timer);
-  timer = setTimeout(updateState,newLobbies() ? 2000 : 15000);
+  timer = setTimeout(() => updateState(lobbyPageNumber,invitePageNumber),newLobbies() ? 10000 : 15000);
 }
 
 function newLobbies(){
