@@ -58,7 +58,7 @@ class LobbyController extends Controller
                 'games.created_at'
             )
             ->orderByDesc('games.created_at')
-            ->get();
+            ->paginate(3);
 
         return response()->json($lobbies);
     }

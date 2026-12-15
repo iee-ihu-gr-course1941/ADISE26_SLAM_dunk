@@ -33,7 +33,7 @@ class LobbyInviteController extends Controller
                 'li.created_at'
             )
             ->orderByDesc('li.created_at')
-            ->get();
+            ->paginate(3);
         return response()->json(['invites' => $invites,]);
     }
 
