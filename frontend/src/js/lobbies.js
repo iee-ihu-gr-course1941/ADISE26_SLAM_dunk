@@ -46,9 +46,9 @@ function initializeLobbies(){
   prevLob.addEventListener("click", handleLobbyPage);
   nextLob.addEventListener("click", handleLobbyPage);
   prevInv = document.getElementById("prev-page-button-invites");
-  nextInv = document.getElementById("prev-page-button-invites");
+  nextInv = document.getElementById("next-page-button-invites");
   nextInv.addEventListener("click",handleInvitePage);
-  nextInv.addEventListener("click",handleInvitePage);
+  prevInv.addEventListener("click",handleInvitePage);
   cancelButton.addEventListener("click",closeLobbyCreation);
 
   //To create lobby button anoigei to popup pernontas mesa to pvp game mode apla san string
@@ -338,11 +338,15 @@ function createInvitesList(data){
 }
 
 function updateLobbyPages(data){
-
+  lobbyPageNumber.textContent=`${data.current_page}/${data.last_page}`;
+  prevLob.disabled=data.prev_page_url===null;
+  nextLob.disabled=data.next_page_url===null;
 }
 
 function updateInvitePages(data){
-
+  invitePageNumber.textContent=`${data.current_page}/${data.last_page}`;
+  prevInv.disabled=data.prev_page_url===null;
+  nextInv.disabled=data.next_page_url===null;
 }
 
 
