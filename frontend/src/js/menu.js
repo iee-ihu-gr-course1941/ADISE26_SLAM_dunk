@@ -67,12 +67,21 @@ async function logout() {
         },
       });
     } catch (error) {
+      show_error_message(error);
       console.log(error); //αν δεν τρεχει το backend βγαινουμε παλι απο το frontend
     }
   }
   setTimeout(() => { //περιμενουμε λιγο για να ακουστει ο ηχος πριν φυγουμε απο τη σελιδα
     window.location.replace("/");   //replace για να μην γυρναει το back στο menu μετα το logout
   }, 200);
+}
+
+function show_error_message(error){
+  const menu = document.getElementById("main-menu");
+  const errorMessage = document.createElement("div");
+  errorMessage.textContent = error;
+  errorMessage.classList.add("error");
+  menu.appendChild(errorMessage);
 }
 
 initMenu(); //αν η σελιδα εχει ηδη μπει απο τον router πριν φορτωσει αυτο το αρχειο την ξεκιναμε εδω
