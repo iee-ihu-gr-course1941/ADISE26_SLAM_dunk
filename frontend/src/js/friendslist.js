@@ -338,8 +338,11 @@ function doIhavePending(){
   return Array.from(requestlist.children).some(element => element.textContent.includes('pending'));
 }
 
-function show_error_message(){
-
+function show_error_message(error){
+  const errorMessage = document.createElement("div");
+  errorMessage.textContent = error;
+  errorMessage.classList.add("error");
+  friendslist.appendChild(errorMessage);
 }
 
 initFriendslist();
