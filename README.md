@@ -1,6 +1,11 @@
 # Onitama Game 
 Browser-based multiplayer implementation of **Onitama**
-Play at: http://10.100.98.151/
+#How to play
+- Step 1: Download the vpn config from this link https://1941.iee.ihu.gr/site/index.php?p=InstructionsCloud2026
+- Step 2: Download openVPN (if you have it already skip this part) from here https://openvpn.net/client/
+- Step 3: Place the config file you downloaded in the vpn config files, it should be visible in your desktop as "users-new2026"
+- Step 4: Once Loged in the vpn go to this url: Play at: http://10.100.98.151/
+- Step 5: Enjoy :)
 ---
 # Features
 - **Game Modes:** Player vs Player (PvP) and Player vs Computer (PvC)
