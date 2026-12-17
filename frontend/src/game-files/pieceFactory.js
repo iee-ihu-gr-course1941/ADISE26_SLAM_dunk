@@ -22,6 +22,9 @@ export const modelsLoaded = Promise.all([
   studentTemplate = student;
 });
 
+const DEG_ROTATION_MINUS_PI_OVER_TWO = -Math.PI/2;
+const scaleOfPawns = 0.02;
+const yPosition = -0.5;
 
 const pieces = {
     "pawn-master":(color,x,y,z, piece_code, game_id, owner, is_alive,rotation) => {
@@ -40,10 +43,10 @@ const pieces = {
      
       if(masterTemplate){
         const masterPawnGeometry = masterTemplate.clone(true);
-        masterPawnGeometry.rotateX(-Math.PI/2);
+        masterPawnGeometry.rotateX(DEG_ROTATION_MINUS_PI_OVER_TWO);
         masterPawnGeometry.rotateZ(rotation);
-        masterPawnGeometry.position.y = -0.5;
-        masterPawnGeometry.scale.setScalar(0.02);
+        masterPawnGeometry.position.y = yPosition;
+        masterPawnGeometry.scale.setScalar(scaleOfPawns);
         masterPawnGeometry.traverse((child) => {
           if(child.isMesh){
             child.material = masterPawnMaterial;
@@ -85,10 +88,10 @@ const pieces = {
 
       if(studentTemplate){
         const studentPawnGeometry = studentTemplate.clone(true);
-        studentPawnGeometry.rotateX(-Math.PI/2);
+        studentPawnGeometry.rotateX(DEG_ROTATION_MINUS_PI_OVER_TWO);
         studentPawnGeometry.rotateZ(rotation);
-        studentPawnGeometry.position.y = -0.5;
-        studentPawnGeometry.scale.setScalar(0.02);
+        studentPawnGeometry.position.y = yPosition;
+        studentPawnGeometry.scale.setScalar(scaleOfPawns);
         studentPawnGeometry.traverse((child) => {
           if(child.isMesh){
             child.material = studentPawnMaterial;

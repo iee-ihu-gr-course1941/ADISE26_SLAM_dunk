@@ -33,9 +33,14 @@ export function createGrass(){
   for(i=0;i<parameter.count;i++){
     const x = randomBetween(-parameter.areaWidth/2,parameter.areaWidth/2);
     const z = randomBetween(-parameter.areaLength/2,parameter.areaLength/2);
-    positions[i*3]=x+2;
-    positions[i*3+1]=-0.91;
-    positions[i*3+2]=z+2;
+    const positionsOfGrass = {
+      x: x+2,
+      y: -0.91,
+      z: z+2
+    }
+    positions[i*3]=positionsOfGrass.x;
+    positions[i*3+1]=positionsOfGrass.y;
+    positions[i*3+2]=positionsOfGrass.z;
     darknessRandomness[i]=randomBetween(parameter.darknessRandomnessRange[0],parameter.darknessRandomnessRange[1]);
     heightRandomness[i]=randomBetween(parameter.heightRandomnessRange[0],parameter.heightRandomnessRange[1]);
     speedRandomness[i]=randomBetween(parameter.speedRandomnessRange[0],parameter.speedRandomnessRange[1]);
