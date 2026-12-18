@@ -14,6 +14,7 @@ Browser-based multiplayer implementation of **Onitama**
 - **Friend System:** Send, accept/reject, and manage friend requests
 - **Leaderboard:** Track player rankings based on ELO, wins and losses
 - **Authentication:** Secure login via login.iee OAuth2 platform
+- **3D Gameplay:** 3D Gameplay: 3D textures, shaders, and models deliver a richer, more immersive experience.
 ---
 ## Created By:
 - Athanasiadis Sotirios
