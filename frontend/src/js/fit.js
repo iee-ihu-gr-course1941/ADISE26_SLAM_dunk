@@ -50,7 +50,9 @@ document.documentElement.style.height = '100%';
 //ο router καλει συναρτηση μετα απο καθε αλλαγη σελιδας
 window.fitSetup = function () {
   const frame = page.querySelector(':scope > div');
-  if (frame) frame.style.overflow = 'visible';
+  if (frame && !noFitPages.includes(window.location.pathname)) {
+    frame.style.overflow = 'visible';
+  }
   images = collectImages();
   fit();
 };
