@@ -329,7 +329,7 @@ function joinLobby(id){
 function createLobbiesList(data){
   listOfLobbies.empty();
   updateLobbyPages(data);
-  if(data.length === 0){
+  if(data.data.length === 0){
     show_message("No Lobbies to join!");
     return;
   }
@@ -343,7 +343,7 @@ function createLobbiesList(data){
 function createInvitesList(data){
   listOfLobbyInvites.empty();
   updateInvitePages(data.invites);
-  if(data.invites.length === 0){
+  if(data.invites.data.length === 0){
     show_message_invites("No invites to join!");
     return;
   }
