@@ -213,7 +213,6 @@ function createNewFriendsListItem(item){
 }
 
 function createIncomingRequestList(data){
-  console.log(data.incoming);
   requestlist.replaceChildren();
   if(data.incoming.length === 0){
     const message = showMessage("You have no incoming requests");
@@ -229,7 +228,6 @@ function createIncomingRequestList(data){
 }
 
 function createOutgoingRequestList(data){
-  console.log(data.outgoing);
   outgoingRequestList.replaceChildren();
   if(data.outgoing.length === 0){
     const message = showMessage("You have no outgoing requests");

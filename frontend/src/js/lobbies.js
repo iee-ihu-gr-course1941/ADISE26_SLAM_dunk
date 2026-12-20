@@ -315,7 +315,6 @@ function show_error_message(data){
 
 //AJAX function gia na kanei kapoios join to lobby me bash to id tou lobby pou pathsame
 function joinLobby(id){
-  console.log(id);
   $.ajax({
     url: `/api/v1/lobbies/${id}/join`,
     method: 'POST',
