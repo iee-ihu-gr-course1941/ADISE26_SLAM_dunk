@@ -66,7 +66,7 @@ function initializeLobbies(){
   backButton = document.getElementById("back");
   timer = null;
   initFriendslist();
-  updateState();
+  updateState(lobbyPageNumber,invitePageNumber);
 }
 
 function handleLobbyPageIncrease(){
