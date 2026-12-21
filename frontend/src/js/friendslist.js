@@ -194,7 +194,9 @@ function createNewFriendsListItem(item){
   const friendLobby = document.createElement("div");
   friendLobby.textContent = item.lobby_id === null ? "No Lobby" : item.lobby_id;
   const friendActivity = document.createElement("div");
-  friendActivity.textContent = item.presence;
+  const friendPresence = item.presence;
+  const convertedFriendActivity = friendPresence.replace("_"," ");
+  friendActivity.textContent = convertedFriendActivity;
   friendInfo.append(friendUsername,friendLobby,friendActivity);
   friendInfo.classList.add("friendInfo");
   const buttonsRow = document.createElement("div");
