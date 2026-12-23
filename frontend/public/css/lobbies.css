@@ -527,6 +527,13 @@ html, body {
   transform: translateY(-1px);
 }
 
+.friendBox{
+  background: linear-gradient(to bottom, #d56502, #c58700);
+  border: 1px solid rgba(7,6,6,1);
+  color: black;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
 .friendInfo{
   display: flex;
   flex-direction: row;

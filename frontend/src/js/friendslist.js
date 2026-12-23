@@ -183,6 +183,7 @@ function createFriendsList(data){
 
 function createNewFriendsListItem(item){
   const friendBox = document.createElement("li");
+  friendBox.classList.add("friendBox");
   const friendInfo = document.createElement("div");
   friendInfo.classList.add("friendInfo");
   const friendUsername = document.createElement("div");
