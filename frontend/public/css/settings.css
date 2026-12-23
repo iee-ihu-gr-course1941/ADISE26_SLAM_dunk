@@ -36,9 +36,29 @@
   padding: 28px 32px;
 }
 
+#settings-page .settings-heading-div {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#settings-page .settings-heading-div img {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 40px !important;
+  flex-shrink: 0;
+}
+
+#settings-page .settings-heading-div .settings-heading {
+  margin: 0 !important;
+}
+
 /*οι επικεφαλιδες Sound και Game μεσα στο πλαισιο*/
 .settings-heading {
-  margin: 0 0 16px;
   font-size: 36px;
   font-weight: 600;
   color: #1a0b00;
