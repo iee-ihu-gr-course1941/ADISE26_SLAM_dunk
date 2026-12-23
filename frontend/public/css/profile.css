@@ -283,7 +283,7 @@ html, body {
   width: 50px;
 }
 
-.profile-back-button a {
+.profile-back-button {
   text-decoration: none;
   color: var(--text-black);
   font-family: var(--font-family-inter);
@@ -301,7 +301,7 @@ html, body {
   gap: 12px;
 }
 
-.profile-back-button a:hover {
+.profile-back-button:hover {
   filter: brightness(1.1);
   transform: translateY(-2px);
 }
