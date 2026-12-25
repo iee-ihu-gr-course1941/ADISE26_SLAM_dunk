@@ -94,7 +94,7 @@
   box-sizing: border-box;
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.25);
-  color: #1a0b00;
+  color: white;
   font-size: 32px;
   white-space: nowrap;
 }
@@ -102,6 +102,11 @@
 /*κενο αναμεσα στις γραμμες*/
 .leaderboard-row + .leaderboard-row {
   margin-top: 6px;
+}
+
+.leaderboard-rank{
+  display: flex;
+  align-items: center;
 }
 
 .leaderboard-username {
@@ -157,4 +162,70 @@
 .leaderboard-arrow:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+.gold{
+  background-color: #EFBF04;
+  padding: 2px;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.silver{
+  background-color: #C4C4C4;
+  padding: 1px;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.bronze{
+  background-color: #CE8946;
+  padding: 2px;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.gold-row{
+  background-color: #EFBF04;
+}
+
+.silver-row{
+  background-color: #C4C4C4;
+}
+
+.bronze-row{
+  background-color: #CE8946;
+}
+
+.normal{
+  padding: 2px;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.icon-gold{
+  position: relative !important;
+  left: 15px !important;
+  top: 0px !important;
+  transform: none !important;
+  width: 40px !important;
+  flex-shrink: 0;
+}
+
+.icon-silver{
+  position: relative !important;
+  left: 17px !important;
+  top: 0px !important;
+  transform: none !important;
+  width: 30px !important;
+  flex-shrink: 0;
+}
+
+.icon-bronze{
+  position: relative !important;
+  left: 17px !important;
+  top: 0px !important;
+  transform: none !important;
+  width: 30px !important;
+  flex-shrink: 0;
 }

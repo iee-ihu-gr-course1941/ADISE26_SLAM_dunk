@@ -62,15 +62,18 @@ function showPlayers(data) {
   for (let i=0; i < ROWS_PER_PAGE; i++) {
     const player=data.data[i];
     const row=document.createElement("li");
+    let position = data.from;
+    let leaderboardRank;
     row.className="leaderboard-row";
     if (player) {
       //το "from" ειναι η θεση του 1ου παικτη της σελιδας (π.χ. 14 στην 2η σελιδα)
       row.append(
-        createCell("leaderboard-rank", "#" + (data.from + i)),
+        leaderboardRank = createCell("leaderboard-rank", "#" + (data.from + i)),
         createCell("leaderboard-username", player.username),
         createCell("leaderboard-elo", player.elo + " ELO"),
         createCell("leaderboard-record", `${player.wins}W ${player.losses}L`),
       );
+      allocateColorBasedOnRank(row,leaderboardRank,position + i);
     }
     list.append(row);
   }
@@ -82,6 +85,35 @@ function createCell(className, text) {
   cell.className=className;
   cell.textContent=text;
   return cell;
+}
+
+function allocateColorBasedOnRank(row,cell,rank){
+  const icon = document.createElement("img");
+  icon.classList.add('icon');
+  if(rank===1){
+    icon.src = '/css/images/trophygold.png';
+    row.classList.add('gold-row');
+    //cell.classList.add('gold');
+    icon.classList.add('icon-gold');
+    cell.append(icon);
+  }
+  else if(rank===2){
+    icon.src = '/css/images/medalsilver.png';
+    row.classList.add('silver-row');
+    //cell.classList.add('silver');
+    icon.classList.add('icon-silver');
+    cell.append(icon);
+  }
+  else if(rank===3){
+    icon.src = '/css/images/medalbronze.png';
+    row.classList.add('bronze-row');
+    //cell.classList.add('bronze');
+    icon.classList.add('icon-bronze');
+    cell.append(icon);
+  }
+  else{
+    //cell.classList.add('normal');
+  }
 }
 
 //γραφει "σελιδα/συνολο σελιδων" και απενεργοποιει τα βελακια οταν δεν υπαρχει αλλη σελιδα
