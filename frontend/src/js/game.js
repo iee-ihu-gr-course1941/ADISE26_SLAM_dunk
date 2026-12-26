@@ -413,7 +413,7 @@ async function createScene(){
         message: "By clicking this button after the game has already begun you forfeit, meaning you lose the game and your opponent get the win, do you still wish to leave?",
         okText: "Ok",
         cancelText: "Cancel",
-        onOk: () => handleForfeit(startingGameData),
+        onOk: () => handleForfeit(data),
         onCancel: () => console.log("canceled"),
       })
     }
