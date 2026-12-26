@@ -129,7 +129,7 @@
 .leaderboard-pagination {
   position: absolute;
   right: 215px;
-  top: 958px;
+  top: 1005px;
   display: flex;
   align-items: center;
   gap: 21px;
@@ -137,16 +137,16 @@
 
 .leaderboard-page-number {
   margin-right: 12px;
-  font-size: 40px;
+  font-size: 25px;
 }
 
 /*.leaderboard-pagination μπροστα για να κερδιζει το μεγεθος του app-button*/
 .leaderboard-pagination .leaderboard-arrow {
-  width: 96px;
-  height: 78px;
+  width: 45px;
+  height: 55px;
   padding: 0;
   justify-content: center;
-  font-size: 64px;
+  font-size:25px;
   line-height: 1;
 }
 
@@ -228,4 +228,62 @@
   transform: none !important;
   width: 30px !important;
   flex-shrink: 0;
+}
+
+.leaderboard-header,
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 280px 180px 180px;
+  align-items: center;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.leaderboard-header {
+  height: 40px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 1.75rem;
+  color: #000;
+  opacity: 0.85;
+  pointer-events: none;
+  user-select: none;
+}
+
+.leaderboard-elo,
+.leaderboard-wins,
+.leaderboard-losses {
+  text-align: center;
+}
+
+.leaderboard-rank {
+  display: flex;
+  align-items: left;
+}
+
+.leaderboard-username {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 150px;
+  align-items: center;
+}
+
+.leaderboard-header + .leaderboard-rows {
+  margin-top: 6px;
+}
+
+.leaderboard-panel {
+  position: absolute;
+  left: 260px;
+  top: 126px;
+  width: 1445px;
+  padding: 14px;
+  box-sizing: border-box;
+}
+.leaderboard-rows {
+  position: static;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }

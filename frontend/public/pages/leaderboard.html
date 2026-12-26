@@ -14,7 +14,16 @@
   <h1 class="leaderboard-title">Leaderboard</h1>
 
   <!--οι 13 γραμμες με τους παικτες τις φτιαχνει το leaderboard.js-->
-  <ol id="leaderboard-list" class="leaderboard-list app-panel"></ol>
+  <div class="leaderboard-panel app-panel">
+    <div class="leaderboard-header" aria-hidden="true">
+      <span class="leaderboard-rank">Rank</span>
+      <span class="leaderboard-username">Player</span>
+      <span class="leaderboard-elo">Elo</span>
+      <span class="leaderboard-wins">Wins</span>
+      <span class="leaderboard-losses">Losses</span>
+    </div>
+    <ol id="leaderboard-list" class="leaderboard-rows"></ol>
+</div>
 
   <!--σελιδα και βελακια για την προηγουμενη/επομενη σελιδα του leaderboard-->
   <div class="leaderboard-pagination">

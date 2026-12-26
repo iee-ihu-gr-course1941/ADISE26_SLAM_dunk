@@ -70,8 +70,9 @@ function showPlayers(data) {
       row.append(
         leaderboardRank = createCell("leaderboard-rank", "#" + (data.from + i)),
         createCell("leaderboard-username", player.username),
-        createCell("leaderboard-elo", player.elo + " ELO"),
-        createCell("leaderboard-record", `${player.wins}W ${player.losses}L`),
+        createCell("leaderboard-elo", player.elo),
+        createCell("leaderboard-wins", `${player.wins}`),
+        createCell("leaderboard-losses", `${player.losses}`)
       );
       allocateColorBasedOnRank(row,leaderboardRank,position + i);
     }
