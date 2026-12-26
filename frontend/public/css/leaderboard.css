@@ -97,6 +97,7 @@
   color: white;
   font-size: 32px;
   white-space: nowrap;
+  animation: fade-up 0.4s ease-out;
 }
 
 /*κενο αναμεσα στις γραμμες*/
