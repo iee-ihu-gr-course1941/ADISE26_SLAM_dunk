@@ -507,6 +507,7 @@ function renderResult(data){
   const convertedStatusText = gameStatus.replace("_"," ");
   status.textContent = convertedStatusText;
   const classOfGameStatus = decideGameStatusColor(gameStatus);
+  status.classList.remove("in_progress","waiting","finished");
   status.classList.add(classOfGameStatus);
   document.getElementById("game-mode").textContent = gameMode;
   const playingCurrently = data.game.current_turn;
@@ -556,6 +557,9 @@ function decideGameStatusColor(status){
     case 'in_progress':
       styling = 'in_progress';
       break;
+    case 'in progress':
+      styling = 'in_progress';
+      break;
     case 'waiting':
       styling = 'waiting';
       break;
@@ -563,6 +567,7 @@ function decideGameStatusColor(status){
       styling = 'finished';
       break;
   }
+  console.log(styling,status);
   return styling;
 }
 
