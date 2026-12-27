@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createBoardBlocks } from '../game-files/createBoardBlocks.js';
 import { createGrid } from '../game-files/createBoardGrid.js';
+import { launchFireworks } from '../game-files/fireworks.js';
 import { forfeitGame, getGameStatus, handleWaitingExit, movePawn, selectedPawn, startGame } from '../game-files/gameTools.js';
 import { createGrass, uTime } from '../game-files/grass.js';
 import { createAmbientLights, createSun } from '../game-files/lighting.js';
@@ -582,6 +583,7 @@ function showGameWinner(data,sounds,winnerSoundEffect){
     winner: data.game.winner_username,
     winType: data.game.win_type,
   });
+  launchFireworks();
 }
 
 function blockPiecesAndCards(draggables,handleSelectCard){
