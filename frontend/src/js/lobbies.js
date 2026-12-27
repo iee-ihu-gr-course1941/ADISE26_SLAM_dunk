@@ -67,6 +67,7 @@ function initializeLobbies(){
   timer = null;
   initFriendslist();
   updateState(lobbyPageNumber,invitePageNumber);
+  console.log(lobbyPageNumber);
 }
 
 function handleLobbyPageIncrease(){
@@ -354,14 +355,22 @@ function createInvitesList(data){
 
 function updateLobbyPages(data){
   lobbyText.textContent=`${data.current_page}/${data.last_page}`;
-  prevLob.disabled=data.prev_page_url===null;
-  nextLob.disabled=data.next_page_url===null;
+  if(data.prev_page_url===null){
+    prevLob.disabled = true;
+  }
+  if(data.next_page_url===null){
+    nextLob.disabled = true;
+  }
 }
 
 function updateInvitePages(data){
   inviteText.textContent=`${data.current_page}/${data.last_page}`;
-  prevInv.disabled=data.prev_page_url===null;
-  nextInv.disabled=data.next_page_url===null;
+  if(data.prev_page_url===null){
+    prevInv.disabled = true;
+  }
+  if(data.next_page_url===null){
+    nextInv.disabled = true;
+  }
 }
 
 
