@@ -92,8 +92,11 @@ export function initSettings() {
 }
 
 function decideMusicIcon(volume){
-  if(volume==0){
+  if(volume == 0){
     return "/css/images/mute.png";
+  }
+  else if(volume > 0 && volume < 50){
+    return "/css/images/lowsound.png";
   }
   else{
     return "/css/images/speaker.png";
@@ -101,8 +104,11 @@ function decideMusicIcon(volume){
 }
 
 function decideSfxIcon(sfxvolume){
-  if(sfxvolume==0){
+  if(sfxvolume == 0){
     return "/css/images/mute.png";
+  }
+  else if(sfxvolume > 0 && sfxvolume < 50){
+    return "/css/images/lowsound.png";
   }
   else{
     return "/css/images/speaker.png";
