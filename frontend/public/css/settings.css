@@ -114,3 +114,23 @@
   justify-content: center;
   font-size: 34px;
 }
+
+.music-icon,.sfx-icon{
+  width: 40px;
+}
+
+.settings-row .settings-label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 15px;
+}
+
+.settings-label img{
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 40px !important;
+  flex-shrink: 0;
+}

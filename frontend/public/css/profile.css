@@ -130,7 +130,7 @@ html, body {
 .losses-text,
 .draws-text {
   font-family: var(--font-family-inter);
-  font-size: 25px;
+  font-size: 29px;
   font-weight: 500;
   display: flex;
   justify-content: space-between;
@@ -142,9 +142,9 @@ html, body {
   color: var(--text-black);
 }
 
-.wins-text #profile-wins { color: #00b86b; font-weight: 700; font-size: 23px; }
-.losses-text #profile-losses { color: #ff224e; font-weight: 700; font-size: 23px; }
-.draws-text #profile-draws { color: #ffa116; font-weight: 700; font-size: 23px; }
+.wins-text #profile-wins { color: #00b86b; font-weight: 700; font-size: 27px; }
+.losses-text #profile-losses { color: #ff224e; font-weight: 700; font-size: 27px; }
+.draws-text #profile-draws { color: #ffa116; font-weight: 700; font-size: 27px; }
 
 .elo-div,
 .win-percentage-div {

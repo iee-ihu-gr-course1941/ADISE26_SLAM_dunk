@@ -33,6 +33,11 @@ export function initSettings() {
   mute.checked = localStorage.getItem("muteAll") === "true";
   hideInfo.checked = getHideInfo();
 
+  const musicIcon = document.getElementById("music-icon");
+  const sfxIcon = document.getElementById("sfx-icon");
+  musicIcon.src = decideMusicIcon(music.value);
+  sfxIcon.src = decideSfxIcon(sfx.value);
+
   //διπλα σε καθε slider φαινεται η τιμη του σε %
   const musicValue = document.getElementById("music-value");
   const sfxValue = document.getElementById("sfx-value");
@@ -45,6 +50,8 @@ export function initSettings() {
   if (mute.checked) {
     music.value = 0;
     sfx.value = 0;
+    musicIcon.src = decideMusicIcon(music.value);
+    sfxIcon.src = decideSfxIcon(sfx.value);
   }
   showValues();
 
@@ -52,11 +59,15 @@ export function initSettings() {
   mute.addEventListener("change", () => {
     music.value = mute.checked ? 0 : 100;
     sfx.value = mute.checked ? 0 : 100;
+    musicIcon.src = decideMusicIcon(music.value);
+    sfxIcon.src = decideSfxIcon(sfx.value);
     showValues();
   });
 
   //οταν κουναμε μια μπαρα αλλαζει το % και, αν ηταν mute, φευγει το Mute all
   function onSliderMove(slider) {
+    musicIcon.src = decideMusicIcon(music.value);
+    sfxIcon.src = decideSfxIcon(sfx.value);
     showValues();
     if (mute.checked && Number(slider.value) > 0) {
       mute.checked = false;
@@ -78,6 +89,24 @@ export function initSettings() {
     playClickSound();
   });
   //το Back (ηχος και αλλαγη σελιδας) το συνδεει ο router, οπως ολα τα router-link
+}
+
+function decideMusicIcon(volume){
+  if(volume==0){
+    return "/css/images/mute.png";
+  }
+  else{
+    return "/css/images/speaker.png";
+  }
+}
+
+function decideSfxIcon(sfxvolume){
+  if(sfxvolume==0){
+    return "/css/images/mute.png";
+  }
+  else{
+    return "/css/images/speaker.png";
+  }
 }
 
 initSettings();
