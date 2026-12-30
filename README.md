@@ -38,8 +38,8 @@ Endpoints marked with **Auth: Yes** require a valid 'api_token' cookie.
 | **Auth** | `GET` / `POST` | `/api/v1/apps-login` | No | Redirect the user to the IEE OAuth2 authorization endpoint. |
 | **Auth** | `GET` | `/api/v1/apps-callback` | No | Handle the IEE OAuth2 callback, create/update the user, and issue the session cookie. |
 | **Auth** | `POST` | `/api/v1/dev-login` | No | Authenticate or create a local test account and issue an `api_token` cookie. |
-| **Auth** | `GET` | `/api/v1/profile` | Yes | Retrieve the currently authenticated user's profile details. |
 | **Auth** | `POST` | `/api/v1/logout` | Yes | Invalidate the current session token and clear the authentication cookie. |
+| **Profile** | `GET` | `/api/v1/profile` | Yes | Retrieve the currently authenticated user's profile details. |
 | **Lobbies** | `GET` | `/api/v1/lobbies` | Yes | List all open (`waiting`) PvP game lobbies available to join. |
 | **Lobbies** | `POST` | `/api/v1/lobbies` | Yes | Create a new PvP or PvC game lobby. |
 | **Lobbies** | `POST` | `/api/v1/lobbies/{id}/join` | Yes | Join an existing open PvP lobby as Player 2. |
