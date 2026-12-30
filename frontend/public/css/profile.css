@@ -165,12 +165,16 @@ html, body {
 .win-percentage-heading {
   font-family: var(--font-family-inter);
   font-weight: 600;
-  font-size: 29px;
+  font-size: 33px;
   color: var(--text-muted);
   margin-bottom: 12px;
   position: relative;
   left: auto;
   top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .elo-text,
@@ -184,7 +188,7 @@ html, body {
 }
 
 .elo-text { color: #3b82f6; }
-.win-percentage-text { color: #9968f5; }
+.win-percentage-text { color: #5e0ff2; }
 
 .elo-text span, 
 .win-percentage-text span {
@@ -365,4 +369,16 @@ html, body {
   justify-self: center;
   grid-column: 1 / -1;
   z-index: 1;
+}
+
+#rank-icon{
+  width: 35px;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#percent-icon{
+  width: 35px;
+  gap: 10px;
+  margin-bottom: 0px;
 }
