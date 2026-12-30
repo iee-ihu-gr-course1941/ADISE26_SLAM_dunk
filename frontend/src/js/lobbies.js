@@ -123,10 +123,10 @@ function confirmation(){
 }
 
 function handleKeypress(event){
-  if(event.code === "Escape" && overlay.classList.contains("is-hidden")){
+  if(event.code === "Escape"){
     closeLobbyCreation();
   }
-  else if(event.code === "Enter" && !overlay.classList.contains("is-hidden")){
+  else if(event.code === "Enter"){
     confirmation();
   }
 }
