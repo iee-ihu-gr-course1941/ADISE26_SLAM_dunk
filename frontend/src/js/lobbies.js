@@ -54,6 +54,7 @@ function initializeLobbies(){
   inviteText = document.getElementById("invite-page-number");
   lobbyText = document.getElementById("lobby-page-number");
   cancelButton.addEventListener("click",closeLobbyCreation);
+  document.body.addEventListener("keydown",handleKeypress);
 
   //To create lobby button anoigei to popup pernontas mesa to pvp game mode apla san string
   $("#create-lobby-button").click(openPvPLobbyCreation);
@@ -118,6 +119,15 @@ function confirmation(){
   }
   else{
     handlePvPLobbyCreation();
+  }
+}
+
+function handleKeypress(event){
+  if(event.code === "Escape" && overlay.classList.contains("is-hidden")){
+    closeLobbyCreation();
+  }
+  else if(event.code === "Enter" && !overlay.classList.contains("is-hidden")){
+    confirmation();
   }
 }
 
