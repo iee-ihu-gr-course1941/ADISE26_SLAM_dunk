@@ -34,6 +34,11 @@
   filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
 }
 
+.camera-icon {
+  width: 85px;
+  height: auto;
+}
+
 .guide-row span {
   color: #ffffff;
   font-family: sans-serif;

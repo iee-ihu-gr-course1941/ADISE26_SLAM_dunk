@@ -33,9 +33,21 @@ const controlsGuide ={
     imageRightMouse.className = "guide-icon";
     imageRightMouse.src = "/css/images/rightmouse.png";
 
-    leftMouseInfo.append(imageLeftMouse,leftMouseText);
-    RightMouseInfo.append(imageRightMouse,RightMouseText);
-    MiddleMouseInfo.append(imageMiddleMouse,MiddleMouseText);
+    const moveAngelImage = document.createElement("img");
+    moveAngelImage.className = "camera-icon";
+    moveAngelImage.src = "/css/images/rotate.png";
+
+    const moveCameraImage = document.createElement("img");
+    moveCameraImage.className = "camera-icon";
+    moveCameraImage.src = "/css/images/pan.png";
+
+    const zoomImage = document.createElement("img");
+    zoomImage.className = "camera-icon";
+    zoomImage.src = "/css/images/zoom.png";
+
+    leftMouseInfo.append(imageLeftMouse,leftMouseText,moveAngelImage);
+    RightMouseInfo.append(imageRightMouse,RightMouseText,moveCameraImage);
+    MiddleMouseInfo.append(imageMiddleMouse,MiddleMouseText,zoomImage);
 
     const okButton = document.createElement("button");
     okButton.className = "guide-ok-button";
