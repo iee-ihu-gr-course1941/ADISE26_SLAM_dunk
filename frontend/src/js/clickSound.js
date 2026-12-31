@@ -4,6 +4,7 @@ import { getSfxVolume } from "./settings.js";
 
 const clickSound = new Audio("/audios/user-click.mp3");
 
+//EN Comments: Plays the click sound effect in the app
 export function playClickSound() {
   clickSound.volume = getSfxVolume();
   clickSound.currentTime = 0; //αυτο γινεται ετσι ωστε αν πατηθει πολυ γρηγορα 2,3 κλπ φορες να παιζει απ την αρχη

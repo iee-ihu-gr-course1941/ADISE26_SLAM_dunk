@@ -11,14 +11,12 @@ let full_name; // metablhth gia to plhrh onoma tou xrhsth sto apps
 let iee_id; // metablhth gia to iee_id tou xrhsth sto apps
 let win_percentage;
 let backButton;
+//EN comments: Variable Declarations
 window.initializePlayerProfile = initializePlayerProfile;
 const audio = new Audio();
 audio.src = "/audios/user-click.mp3";
 
-//Logos pou janastelno get gia to player profile info
-//Epeidh ta data (px to token kai to username) ta apothikeuoume arxika sto session storage
-//otan kapoios kanei succesfull login, alla auto to info den ginete update (dioti den kaneis kapoios monimos login)
-//ara oi nikes,httes,isopalies kai to elo menei idio me auth thn methodo, ara ta janazhtame apo to server pou epikoinonei me thn bash dedomenon mas
+//EN comments: Init profile function loads the profile components
 function initializePlayerProfile() {
   profile = document.getElementById("profile");
   //An den eimaste sthn selida tou profil stamatame
@@ -38,6 +36,7 @@ function initializePlayerProfile() {
   getUserInfo();
 }
 
+//EN comments: Play the click sound
 function playSound(e){
   e.preventDefault();
   audio.currentTime = 0;
@@ -46,6 +45,7 @@ function playSound(e){
   window.route(e);
 }
 
+//EN comments: API Call to the backend for the user info
 async function getUserInfo() {
   try {
     const response = await fetch(APPS_USER_PROFILE_ENDPOINT, {
@@ -64,6 +64,7 @@ async function getUserInfo() {
   }
 }
 
+//EN comments: Put the info into the html
 function inputUserData(me) {
   console.log(me);
   username.textContent = me.username;
@@ -75,6 +76,7 @@ function inputUserData(me) {
   win_percentage.textContent = me.leaderboard.win_rate;
 }
 
+//EN comments: In case of error display it
 function displayError(error){
   const errorMessage = document.createElement("div");
   errorMessage.textContent = error;

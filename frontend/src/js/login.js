@@ -13,11 +13,14 @@ let users_name;
 window.onload = getLoginReady;
 //Poly sos na kanoume initialize ta pragmata mas me to window on load
 //να μπορει να την καλει ο router οταν φορτωνει την αρχικη
+//EN comments: Call the router
 window.getLoginReady = getLoginReady;
 
+//EN comments: Init the login page
 export function getLoginReady() {
   loginButton = document.getElementById("test-iee-login-button");
   //αν ο router δεν εχει βαλει ακομα την σελιδα το κουμπι πρακτικα δεν υπαρχει και σταματαμε (θα την καλεσει ο router στην ουσια)
+  //EN comments: Stop init if the page isnt loaded
   if (!loginButton) return;
   errorMessage = document.getElementById("error-message");
   info = document.getElementById("info");
@@ -34,6 +37,7 @@ export function getLoginReady() {
 //Pairnei san parametro to API endpoint pou theloume na xtuphsoume kai options, synithos mesa se auta einai kai h methodos, px POST,PUT,DELETE
 //h GET einai proairetikh
 
+//EN comments: Redirect to apps login page
 function loginAppsRedirect() {
   playClickSound(); //click sound effect
   setTimeout(() => { //περιμενουμε λιγο για να ακουστει ο ηχος πριν φυγουμε απο τη σελιδα
@@ -41,7 +45,8 @@ function loginAppsRedirect() {
   }, 200);
 }
 
-//Fetch function
+
+//EN comments: Fetch function
 export async function getUserInfo() {
   try {
     const response = await fetch(APPS_USER_INFORMATION_ENDPOINT, {
@@ -64,6 +69,7 @@ export async function getUserInfo() {
 
 //Dev login mono gia testing
 //Tha bgei meta apo to testing
+//EN Comments: Dev login for testing
 function dev_login(){
   const name = document.getElementById("dev-login").value;
   let data = {username:name};
@@ -77,6 +83,7 @@ function dev_login(){
 }
 
 //anti na kanoume 3 then, exoume extra functions
+//EN comments: instead of 3 thens in the response
 export function readResponse(response) {
   if (!response.ok) {
     throw new Error("Http " + response.status);
@@ -95,7 +102,7 @@ function showUserInfo(me) {
   //to data.x => opou x prepei na einai idio akrivos me to xarakthristiko pou theloume na paroume apo to json
 }
 
-//Error handling
+//EN Comments: Error handling
 export function showError(error) {
   console.log(error);
   //errorMessage.textContent = "Error from server: " + error;

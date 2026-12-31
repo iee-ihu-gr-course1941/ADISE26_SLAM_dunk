@@ -1,5 +1,6 @@
 import { getMusicVolume, getSfxVolume } from "./settings.js";
-const LOGOUT_ENDPOINT = "/api/v1/logout"; //συνδεουμε τα κουμπια της σελιδας με τον router και γινεται logout οταν παταμε το exit
+const LOGOUT_ENDPOINT = "/api/v1/logout"; 
+//συνδεουμε τα κουμπια της σελιδας με τον router και γινεται logout οταν παταμε το exit
 
 window.initMenu = initMenu; //για να μπορει να την καλει ο router οταν φορτωνει την σελιδα menu
 
@@ -13,11 +14,14 @@ menuMusic.loop = true;
 menuMusic.preload = "none";
 
 //η μουσικη ξεκιναει με την αναλογη ενταση που οριστηκε στα settings
+//EN comments: Plays the music when the page loads with the settings
 function playMenuMusic() {
   menuMusic.volume = getMusicVolume();
   if (!menuMusic.paused) return; //αν παιζει ηδη συνεχιζει απο εκει που ηταν
+  //EN comments: if it is already playing start from that point
   menuMusic.play().catch(() => {
     //ο browser δεν αφηνει να παιχτει ενας ηχος πριν κανει ο χρηστης καποιο κλικ, οποτε η μουσικη ξεκιναει στο πρωτο κλικ
+    //EN comments: Browser dosent let user make any sound before the first click
     window.addEventListener("pointerdown", () => {
       if (window.location.pathname !== "/game") menuMusic.play();
     }, { once: true });
@@ -35,6 +39,7 @@ window.updateMenuMusicVolume = () => {
   menuMusic.volume = getMusicVolume();
 };
 
+//EN comments: Initialiaze the menu components
 export function initMenu() {
   const menu = document.getElementById("main-menu");
   if (!menu) return; //αν δεν ειμαστε στην σελιδα menu σταματαμε
@@ -52,6 +57,7 @@ export function initMenu() {
 }
 
 //οταν παταμε exit σβηνει το token του backend (POST /api/v1/logout) και στο sessionStorage και γυρναμε στην αρχικη
+//EN comments: Log out the logged in user
 async function logout() {
   audio.volume = getSfxVolume(); //click sound effect στο Exit
   audio.play();
@@ -76,6 +82,7 @@ async function logout() {
   }, 200);
 }
 
+//EN comments: In case of error show this
 function show_error_message(error){
   const menu = document.getElementById("main-menu");
   const errorMessage = document.createElement("div");
@@ -85,3 +92,4 @@ function show_error_message(error){
 }
 
 initMenu(); //αν η σελιδα εχει ηδη μπει απο τον router πριν φορτωσει αυτο το αρχειο την ξεκιναμε εδω
+//EN comments: if the page is in the router before we load it start here
