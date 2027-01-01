@@ -4,10 +4,10 @@ use App\Http\Controllers\FriendController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LeaderboardController;
-use App\Http\Middleware\PostmanTestUser;
 use App\Http\Controllers\LobbyController;
 use App\Http\Controllers\LobbyInviteController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileHistoryController;
 
 Route::prefix('v1')->group(function () {
 
@@ -22,6 +22,7 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth.token')->group(function () {
         //Profile Endpoints
         Route::get('/profile', [AuthController::class, 'profile']);
+        Route::get('/profile/history', [ProfileHistoryController::class, 'index']);
         Route::post('/logout', [AuthController::class, 'logout']);
 
         //Lobby Endpoints
