@@ -35,3 +35,8 @@
   margin: 0;
   font-size: 56px;
 }
+
+.padded{
+  padding: 20px;
+  font-size: 29px;
+}
