@@ -114,7 +114,7 @@ function createNewGameHistoryItem(item){
   const mode = document.createElement("span");
   mode.textContent = item.mode;
   const date = document.createElement("span");
-  date.textContent = item.update_at;
+  date.textContent = item.updated_at.slice(0,10);
   const gameId = document.createElement("span");
   gameId.textContent = item.game_id;
   const winType = document.createElement("span");
@@ -125,7 +125,8 @@ function createNewGameHistoryItem(item){
   name.textContent = item.opponent;
   const result = document.createElement("span");
   result.textContent = item.result;
-  opponentInfoDiv.append(name,result);
+  const resultingGame = `${result.textContent } vs ${name.textContent}`;
+  opponentInfoDiv.append(resultingGame);
   gameHistoryDiv.append(opponentInfoDiv,gameInfoDiv);
   return gameHistoryDiv;
 }
