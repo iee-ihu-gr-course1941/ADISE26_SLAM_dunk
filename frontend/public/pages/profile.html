@@ -35,10 +35,6 @@
       <span id="iee-id"></span>
     </p>
   </div>
-  <div id="game-history-div">
-    <h3>My Game History</h3>
-    <ul id="game-history-list"></ul>
-  </div>
   <div class="profile-grid">
     <div class="player-stats-div">
       <div>
@@ -71,6 +67,15 @@
         </div>
       </div>
     </div>
-  
+    <div id="game-history-div">
+      <h3>My Game History</h3>
+      <ul id="game-history-list"></ul>
+      <div class="game-history-pagination">
+        <button type="button" id="prev-page-button" class="game-history-arrow app-button" aria-label="previous page">&lt;</button>
+        <button type="button" id="next-page-button" class="game-history-arrow app-button" aria-label="next page">&gt;</button>
+        <span id="game-history-page-number" class="game-history-page-number"></span>
+      </div>
+    </div>
+  </div>
   <script src="../src/js/profile.js"></script>
 </div>

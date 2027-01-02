@@ -15,6 +15,9 @@ let backButton;
 const ROWS_PER_PAGE=8;
 let currentPage=1;
 let list;
+let pageNumber;
+let prevButton;
+let nextButton;
 //EN comments: Variable Declarations
 window.initializePlayerProfile = initializePlayerProfile;
 const audio = new Audio();
@@ -38,6 +41,11 @@ function initializePlayerProfile() {
   win_percentage = document.getElementById("profile-win-percentage");
   backButton.addEventListener("click", playSound);
   list = document.getElementById("game-history-list");
+  pageNumber=document.getElementById("game-history-page-number");
+  prevButton=document.getElementById("prev-page-button");
+  nextButton=document.getElementById("next-page-button");
+  prevButton.addEventListener("click", () => getGameHistory(currentPage - 1));
+  nextButton.addEventListener("click", () => getGameHistory(currentPage + 1));
   getUserInfo();
   getGameHistory(currentPage);
 }
@@ -76,8 +84,8 @@ function getGameHistory(page){
     accepts: "application/json",
     method: 'GET',
     credentials: 'include',
-    success: showGameHistory,
-    error: showError
+    success: [showGameHistory,updatePages],
+    error: showError,
   });
 }
 
@@ -106,6 +114,12 @@ function showGameHistory(game_history){
   games.forEach((game) => {
     list.appendChild(game);
   });
+}
+
+function updatePages(game_history) {
+  pageNumber.textContent=`${game_history.current_page}/${game_history.last_page}`;
+  prevButton.disabled=game_history.prev_page_url===null;
+  nextButton.disabled=game_history.next_page_url===null;
 }
 
 function createNewGameHistoryItem(item){
@@ -156,6 +170,9 @@ function displayError(error){
   errorMessage.textContent = error;
   errorMessage.classList.add("error");
   profile.appendChild(errorMessage);
+  pageNumber.textContent="";
+  prevButton.disabled=true;
+  nextButton.disabled=true;
 }
 
 initializePlayerProfile();
