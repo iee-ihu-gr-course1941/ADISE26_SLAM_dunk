@@ -1,6 +1,7 @@
-import { readResponse } from "./login.js";
+import { readResponse, showError } from "./login.js";
 import { getSfxVolume } from "./settings.js"; //η ενταση των ηχων στα settings
 const APPS_USER_PROFILE_ENDPOINT = "/api/v1/profile";
+const USER_GAME_HISTORY_ENDPOINT = "api/v1/profile/history";
 let me;
 let profile;
 let wins; // metablhth gia ta wins pou tha paroume apo to response tou server
@@ -11,6 +12,9 @@ let full_name; // metablhth gia to plhrh onoma tou xrhsth sto apps
 let iee_id; // metablhth gia to iee_id tou xrhsth sto apps
 let win_percentage;
 let backButton;
+const ROWS_PER_PAGE=8;
+let currentPage=1;
+let list;
 //EN comments: Variable Declarations
 window.initializePlayerProfile = initializePlayerProfile;
 const audio = new Audio();
@@ -33,7 +37,9 @@ function initializePlayerProfile() {
   backButton = document.getElementById("profile-back-button");
   win_percentage = document.getElementById("profile-win-percentage");
   backButton.addEventListener("click", playSound);
+  list = document.getElementById("game-history-list");
   getUserInfo();
+  getGameHistory(currentPage);
 }
 
 //EN comments: Play the click sound
@@ -64,6 +70,17 @@ async function getUserInfo() {
   }
 }
 
+function getGameHistory(page){
+  $.ajax({
+    url: `${USER_GAME_HISTORY_ENDPOINT}?page=${page}`,
+    accepts: "application/json",
+    method: 'GET',
+    credentials: 'include',
+    success: showGameHistory,
+    error: showError
+  });
+}
+
 //EN comments: Put the info into the html
 function inputUserData(me) {
   console.log(me);
@@ -74,6 +91,47 @@ function inputUserData(me) {
   full_name.textContent = me.full_name;
   iee_id.textContent = me.iee_id;
   win_percentage.textContent = me.leaderboard.win_rate;
+}
+
+function showGameHistory(game_history){
+  console.log(game_history.data);
+  list.replaceChildren();
+  if(game_history.data.length === 0){
+    showGameHistoryMessage("No games played!");
+    return;
+  }
+  const games = game_history.data.map((listitem) => {
+    return createNewGameHistoryItem(listitem);
+  });
+  games.forEach((game) => {
+    list.appendChild(game);
+  });
+}
+
+function createNewGameHistoryItem(item){
+  const gameHistoryDiv = document.createElement("div");
+  const gameInfoDiv = document.createElement("div");
+  const mode = document.createElement("span");
+  mode.textContent = item.mode;
+  const date = document.createElement("span");
+  date.textContent = item.update_at;
+  const gameId = document.createElement("span");
+  gameId.textContent = item.game_id;
+  const winType = document.createElement("span");
+  winType.textContent = item.win_type;
+  gameInfoDiv.append(gameId,mode,date,winType);
+  const opponentInfoDiv = document.createElement("div");
+  const name = document.createElement("span");
+  name.textContent = item.opponent;
+  const result = document.createElement("span");
+  result.textContent = item.result;
+  opponentInfoDiv.append(name,result);
+  gameHistoryDiv.append(opponentInfoDiv,gameInfoDiv);
+  return gameHistoryDiv;
+}
+
+function showGameHistoryMessage(message){
+
 }
 
 //EN comments: In case of error display it
