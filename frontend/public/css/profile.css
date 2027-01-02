@@ -30,9 +30,9 @@ html, body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-areas:
-    "back    heading"
-    "username username"
-    "grid    grid";
+    "back     history"
+    "username history"
+    "grid     grid";
   gap: 24px 32px;
   padding: 40px 10%;
   align-items: start;
@@ -396,4 +396,132 @@ html, body {
   width: 35px;
   gap: 10px;
   margin-bottom: 0px;
+}
+
+#game-history-div {
+  grid-area: history;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to bottom, rgba(213, 101, 2, 0.85), rgba(197, 135, 0, 0.85));
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  z-index: 2;
+  min-height: 0;
+  max-height: 550px;
+  overflow: hidden;
+}
+
+#game-history-div h3 {
+  font-family: var(--font-family-inter);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+  color: var(--text-black);
+  text-align: center;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#game-history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0 6px 0 0;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+#game-history-list::-webkit-scrollbar {
+  width: 6px;
+}
+#game-history-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+}
+#game-history-list::-webkit-scrollbar-thumb {
+  background: rgba(60, 30, 0, 0.45);
+  border-radius: 8px;
+}
+
+#game-history-list li {
+  font-family: var(--font-family-inter);
+  color: var(--text-black);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 14px 18px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+#game-history-list li:hover {
+  background: rgba(0, 0, 0, 0.35);
+  transform: translateX(4px);
+}
+
+#game-history-list li > div:first-child {
+  font-size: 21px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+#game-history-list li > div:first-child span {
+  font-size: 21px;
+}
+
+#game-history-list li > div:first-child span:last-child {
+  font-weight: 600;
+}
+
+#game-history-list li > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+#game-history-list li > div:last-child span {
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#game-history-list li .result-win {
+  color: #00b86b;
+  font-weight: 800;
+}
+
+#game-history-list li .result-loss {
+  color: #ff224e;
+  font-weight: 800;
+}
+
+#game-history-list li .result-draw {
+  color: #ffa116;
+  font-weight: 800;
 }

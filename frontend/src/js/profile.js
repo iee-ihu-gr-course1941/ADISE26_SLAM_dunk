@@ -109,7 +109,7 @@ function showGameHistory(game_history){
 }
 
 function createNewGameHistoryItem(item){
-  const gameHistoryDiv = document.createElement("div");
+  const gameHistoryDiv = document.createElement("li");
   const gameInfoDiv = document.createElement("div");
   const mode = document.createElement("span");
   mode.textContent = item.mode;
@@ -125,14 +125,29 @@ function createNewGameHistoryItem(item){
   name.textContent = item.opponent;
   const result = document.createElement("span");
   result.textContent = item.result;
-  const resultingGame = `${result.textContent } vs ${name.textContent}`;
-  opponentInfoDiv.append(resultingGame);
+  result.classList.add(decideResult(result.textContent));
+  opponentInfoDiv.append(result, " vs ", name);
   gameHistoryDiv.append(opponentInfoDiv,gameInfoDiv);
   return gameHistoryDiv;
 }
 
-function showGameHistoryMessage(message){
+function decideResult(text){
+  let css = "";
+  if(text==="loss"){
+    css = "result-loss";
+  }
+  else if(text==="win"){
+    css = "result-win";
+  }
+  return css;
+}
 
+function showGameHistoryMessage(message){
+  list.empty();
+  let noGamesMessage = document.createElement("div");
+  noGamesMessage.textContent = message;
+  noGamesMessage.classList.add("no-lobbies");
+  list.append(noGamesMessage);
 }
 
 //EN comments: In case of error display it
